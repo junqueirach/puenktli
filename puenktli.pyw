@@ -520,10 +520,12 @@ class App(tk.Tk):
             self.fetching = True
             self.last_try = datetime.now()
             t = copy.deepcopy(trip)
-            # the API searches by *scheduled* time: look 30 min back so a bus that
-            # is very late (scheduled long ago, not yet gone) is still shown
+            # the API searches by *scheduled* time: one query from 30 min ago catches
+            # very late vehicles (scheduled long ago, not yet gone); a second one from
+            # now makes sure busy stops still list what is coming next
             limit = 60 if t["mode"] == "board" else 16
-            self.run_bg(lambda: fetch_trip(t, [datetime.now() - timedelta(minutes=30)], limit),
+            now_ = datetime.now()
+            self.run_bg(lambda: fetch_trip(t, [now_ - timedelta(minutes=30), now_], limit),
                         lambda res, err, k=key: self.got(k, res, err))
         self.render(trip, preview, now)
 
