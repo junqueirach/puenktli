@@ -34,18 +34,33 @@ from difflib import SequenceMatcher
 from tkinter import font as tkfont
 from tkinter import messagebox, ttk
 
+FROZEN = getattr(sys, "frozen", False)  # running as the PyInstaller .exe
 HERE = os.path.dirname(os.path.abspath(__file__))
+APP_DIR = os.path.dirname(sys.executable) if FROZEN else HERE  # the folder the user unzipped
+# bundled read-only files (stops, icon, VERSION): inside the exe, or next to the script
+BUNDLE = getattr(sys, "_MEIPASS", HERE)
+# personal files (settings, log): %APPDATA%\Pünktli for the exe, next to the script otherwise
+USER_DIR = (os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "Pünktli")
+            if FROZEN else HERE)
+os.makedirs(USER_DIR, exist_ok=True)
 sys.path.insert(0, HERE)
 import updater  # noqa: E402  (lives next to this file)
 
+try:  # tray icon + icons need pystray/Pillow; without them Pünktli still runs
+    import icons
+    import pystray
+except ImportError:
+    icons = pystray = None
+
 APP_NAME = "Pünktli"
-VERSION = updater.local_version(HERE)
+VERSION = updater.local_version(BUNDLE)
 GITHUB_REPO = "junqueirach/puenktli"
 AUTHORS = "Luiz Junqueira & Claude AI"
 CONTACT = "junqueira.ch@gmail.com"
-CONFIG_FILE = os.path.join(HERE, "config.json")
-STOPS_FILE = os.path.join(HERE, "data", "stops.json")
-LOG_FILE = os.path.join(HERE, "app.log")
+CONFIG_FILE = os.path.join(USER_DIR, "config.json")
+STOPS_FILE = os.path.join(BUNDLE, "data", "stops.json")
+ICON_FILE = os.path.join(BUNDLE, "assets", "puenktli.ico")
+LOG_FILE = os.path.join(USER_DIR, "app.log")
 API = "https://transport.opendata.ch/v1"
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -58,13 +73,15 @@ CATEGORY_NAMES = {"B": "Bus ", "NFB": "Bus ", "BUS": "Bus ", "T": "Tram ", "NFT"
                   "TRAM": "Tram ", "BAT": "Boat ", "FUN": "Funicular "}
 
 NEW_TRIP = {"name": "New trip", "mode": "route", "from": "", "to": "", "stops": [],
-            "time": "08:00", "before": 30, "after": 15, "walk": 0,
+            "time": "08:00", "before": 30, "after": 15, "walk": 0, "buffer": 3,
             "days": [0, 1, 2, 3, 4], "watch": []}
 DEFAULT_CONFIG = {
     "show": 3,               # departures listed in the widget
     "refresh_seconds": 60,   # live-data reload interval while a trip is shown
     "position": None,
     "size": None,
+    "tray": True,            # icon next to the clock (needs pystray + Pillow)
+    "hidden": False,         # widget hidden, tray only
     "trips": [dict(NEW_TRIP, name="Example", **{"from": "Zürich HB", "to": "Zürich Flughafen"})],
 }
 
@@ -80,7 +97,7 @@ def log(msg):
 # ----------------------------------------------------------------- config
 def load_config():
     try:
-        with open(CONFIG_FILE, encoding="utf-8") as f:
+        with open(CONFIG_FILE, encoding="utf-8-sig") as f:  # -sig: tolerate Notepad's BOM
             cfg = json.load(f)
     except (OSError, ValueError):
         return copy.deepcopy(DEFAULT_CONFIG)
@@ -89,6 +106,9 @@ def load_config():
     for t in cfg["trips"]:
         for k, v in NEW_TRIP.items():
             t.setdefault(k, copy.deepcopy(v))
+        if t["mode"] == "route":  # v0.1: ticks were whole routes; now the first vehicle
+            t["watch"] = list(dict.fromkeys(w.split(" | ")[0].split(" > ")[0]
+                                            for w in t["watch"]))
     return cfg
 
 
@@ -201,7 +221,10 @@ def parse_connection(c):
     to = c.get("to") or {}
     arr_planned = ptime(to.get("arrival"))
     arr = ptime((to.get("prognosis") or {}).get("arrival")) or arr_planned
-    return {"sig": " | ".join(f"{l['line']}: {l['from']} > {l['to']}" for l in legs),
+    # A route option is identified by the FIRST vehicle you board and where you board
+    # it ("S11: Zürich Stadelhofen"); whatever change follows is picked per departure.
+    return {"sig": f"{legs[0]['line']}: {legs[0]['from']}",
+            "path": " | ".join(f"{l['line']}: {l['from']} > {l['to']}" for l in legs),
             "lines": " › ".join(l["line"] for l in legs), "start": legs[0]["from"],
             "via": ", ".join(short(l["from"]) for l in legs[1:]), "dest": "",
             "planned": planned, "dep": dep, "delay": delay, "live": live, "arr": arr,
@@ -215,19 +238,24 @@ def parse_board(d, stop_name):
         return None
     planned, dep, delay, live = info
     line = line_name(d.get("category"), d.get("number"))
-    return {"sig": f"{line} → {d.get('to')}", "lines": line, "start": stop_name, "via": "",
+    return {"sig": f"{line} → {d.get('to')}", "path": "", "lines": line, "start": stop_name,
+            "via": "",
             "dest": d.get("to") or "", "planned": planned, "dep": dep, "delay": delay,
             "live": live, "arr": None, "minutes": None, "transfers": 0}
 
 
 def fetch_trip(trip, times, limit):
-    """All departures for a trip, for each start time, de-duplicated and sorted by real time."""
-    seen, out = set(), []
+    """All departures for a trip, for each start time, de-duplicated and sorted by real time.
+    When one departure has several onward connections, the earliest arrival wins."""
+    best = {}
 
     def add(p):
-        if p and (p["sig"], p["planned"]) not in seen:
-            seen.add((p["sig"], p["planned"]))
-            out.append(p)
+        if not p:
+            return
+        key = (p["sig"], p["planned"])
+        old = best.get(key)
+        if old is None or (p["arr"] and old["arr"] and p["arr"] < old["arr"]):
+            best[key] = p
 
     for when in times:
         if trip["mode"] == "board":
@@ -244,8 +272,7 @@ def fetch_trip(trip, times, limit):
                                            "time": when.strftime("%H:%M")})
             for c in data.get("connections") or []:
                 add(parse_connection(c))
-    out.sort(key=lambda p: p["dep"])
-    return out
+    return sorted(best.values(), key=lambda p: p["dep"])
 
 
 def sig_text(sig):
@@ -262,6 +289,16 @@ def trip_window(trip, day):
     target = datetime.combine(day, parse_hhmm(trip["time"])).astimezone()
     return (target - timedelta(minutes=int(trip["before"])), target,
             target + timedelta(minutes=int(trip["after"])))
+
+
+def leave_colour(minutes_left, walk, buffer):
+    """green: time to spare · orange: leave within `buffer` min · red: leave now / run."""
+    slack = minutes_left - walk
+    if slack <= 0:
+        return LATE
+    if slack <= buffer:
+        return WARN
+    return OK
 
 
 def trip_ready(t):
@@ -307,6 +344,18 @@ class App(tk.Tk):
         self.grip.bind("<B1-Motion>", self._resize)
         self.grip.bind("<ButtonRelease-1>", lambda e: self.save_geometry())
         self.place_window()
+        try:  # icon for the settings / about windows
+            self.iconbitmap(default=ICON_FILE)
+        except tk.TclError:
+            pass
+        if FROZEN:
+            updater.cleanup_update(APP_DIR)
+
+        self.tray, self.tray_state, self.shown = None, None, []
+        if self.cfg.get("tray"):
+            self.start_tray()
+        if self.cfg.get("hidden") and self.tray:
+            self.withdraw()
 
         if "--preview" in sys.argv:
             i = int(sys.argv[sys.argv.index("--preview") + 1])
@@ -318,6 +367,77 @@ class App(tk.Tk):
 
     def report_callback_exception(self, exc, val, tb):
         log("".join(traceback.format_exception(exc, val, tb)))
+
+    # ---- tray icon (next to the clock)
+    def start_tray(self):
+        if self.tray or pystray is None:
+            return
+        # pystray hands the icon to Windows as an .ico; load just those Pillow plugins
+        # now, on the main thread, instead of Pillow's lazy "import every format"
+        # (dozens of modules, very slow inside the .exe on antivirus-heavy PCs).
+        from PIL import BmpImagePlugin, IcoImagePlugin, PngImagePlugin  # noqa: F401
+
+        def call(f):  # pystray runs menu actions on its own thread: hand them to Tk
+            return lambda icon=None, item=None: self.q.put((lambda r, e: f(), None, None))
+
+        menu = pystray.Menu(
+            pystray.MenuItem("Show / hide widget", call(self.toggle_widget), default=True),
+            pystray.MenuItem("Trips & routes…", call(self.open_settings)),
+            pystray.MenuItem("Refresh now", call(self.force_refresh)),
+            pystray.MenuItem(f"About {APP_NAME}…", call(self.open_about)),
+            pystray.Menu.SEPARATOR,
+            pystray.MenuItem("Quit", call(self.quit_app)))
+        self.tray = pystray.Icon("puenktli", icons.app_icon(64), APP_NAME, menu)
+        self.tray_state = None
+        threading.Thread(target=self.tray.run, daemon=True).start()
+
+    def stop_tray(self):
+        if self.tray:
+            self.tray.stop()
+            self.tray = None
+        if self.state() == "withdrawn":  # never leave Pünktli invisible
+            self.show_widget()
+
+    def toggle_tray(self):
+        self.cfg["tray"] = not self.cfg.get("tray")
+        save_config(self.cfg)
+        self.start_tray() if self.cfg["tray"] else self.stop_tray()
+
+    def show_widget(self):
+        self.deiconify()
+        self.attributes("-topmost", True)
+        self.cfg["hidden"] = False
+        save_config(self.cfg)
+
+    def toggle_widget(self):
+        if self.state() == "withdrawn":
+            self.show_widget()
+        elif self.tray:
+            self.withdraw()
+            self.cfg["hidden"] = True
+            save_config(self.cfg)
+
+    def update_tray(self, trip):
+        """Between trips: the app icon. During a trip: minutes to the next departure,
+        on a tile in the leave colour; hover text gives line, real time and delay."""
+        if not self.tray:
+            return
+        if trip and self.shown:
+            walk = int(trip["walk"])
+            c, m = next((x for x in self.shown if x[1] - walk > 0), self.shown[0])
+            colour = {LATE: "red", WARN: "orange", OK: "green"}[
+                leave_colour(m, int(trip["walk"]), int(trip["buffer"]))]
+            state = (str(min(m, 99)), colour)
+            delay = f" ({c['delay']:+d})" if c["live"] and c["delay"] else ""
+            title = f"{c['lines']} · {c['dep']:%H:%M}{delay} · in {m}'"
+        else:
+            state = None
+            title = f"{APP_NAME} – {self.header.cget('text')}"
+        if state != self.tray_state:
+            self.tray_state = state
+            self.tray.icon = icons.minutes_icon(*state) if state else icons.app_icon(64)
+        if self.tray.title != title[:120]:
+            self.tray.title = title[:120]
 
     # ---- background work
     def run_bg(self, func, callback):
@@ -352,11 +472,13 @@ class App(tk.Tk):
             line.pack(side="left")
             real = tk.Label(top, bg=BG, fg=FG, font=self.fonts["big"])
             real.pack(side="left", padx=(12, 0))
+            dly = tk.Label(top, bg=BG, fg=LATE, font=self.fonts["line"])
+            dly.pack(side="left", padx=(4, 0))
             mins = tk.Label(top, bg=BG, fg=FG, font=self.fonts["big"])
             mins.pack(side="right", padx=(16, 0))
             detail = tk.Label(f, bg=BG, fg=DIM, font=self.fonts["detail"], anchor="w")
             detail.pack(fill="x")
-            self.rows.append((f, line, real, mins, detail))
+            self.rows.append((f, line, real, dly, mins, detail))
         self.bind_mouse(self.body)
 
     def bind_mouse(self, w):
@@ -426,6 +548,14 @@ class App(tk.Tk):
             m.add_command(label="Stop showing", command=self.stop_preview)
         m.add_command(label="Refresh now", command=self.force_refresh)
         m.add_command(label="Reset size", command=self.reset_size)
+        if pystray is not None:
+            m.add_separator()
+            self._tray_var = tk.BooleanVar(value=bool(self.tray))
+            m.add_checkbutton(label="Icon next to the clock", variable=self._tray_var,
+                              command=self.toggle_tray)
+            if self.tray:
+                m.add_command(label="Hide widget (click the clock icon to show)",
+                              command=self.toggle_widget)
         m.add_separator()
         m.add_command(label=f"About {APP_NAME}…", command=self.open_about)
         m.add_command(label="Quit", command=self.quit_app)
@@ -441,7 +571,11 @@ class App(tk.Tk):
         self.last_try = None
 
     def quit_app(self):
-        self.save_geometry()
+        if self.state() != "withdrawn":
+            self.save_geometry()
+        if self.tray:
+            self.tray.stop()
+            self.tray = None
         self.destroy()
 
     def open_settings(self):
@@ -457,13 +591,16 @@ class App(tk.Tk):
             self.about = About(self)
 
     def restart(self):
-        import subprocess
-        self.save_geometry()
-        subprocess.Popen([sys.executable, os.path.join(HERE, updater.MAIN_FILE)], cwd=HERE)
-        self.destroy()
+        if FROZEN:
+            updater.launch_app(sys.executable)
+        else:
+            import subprocess
+            subprocess.Popen([sys.executable, os.path.join(HERE, updater.MAIN_FILE)], cwd=HERE)
+        self.quit_app()
 
     def apply_config(self, cfg):
-        cfg["position"], cfg["size"] = self.cfg.get("position"), self.cfg.get("size")
+        for k in ("position", "size", "tray", "hidden"):  # changed outside the settings window
+            cfg[k] = self.cfg.get(k)
         self.cfg = cfg
         save_config(cfg)
         self.build_rows()
@@ -528,6 +665,7 @@ class App(tk.Tk):
             self.run_bg(lambda: fetch_trip(t, [now_ - timedelta(minutes=30), now_], limit),
                         lambda res, err, k=key: self.got(k, res, err))
         self.render(trip, preview, now)
+        self.update_tray(trip)
 
     def got(self, key, res, err):
         self.fetching = False
@@ -539,6 +677,7 @@ class App(tk.Tk):
 
     def render(self, trip, preview, now):
         if trip is None:
+            self.shown = []
             for r in self.rows:
                 r[0].pack_forget()
             nxt = self.next_trip(now)
@@ -551,36 +690,41 @@ class App(tk.Tk):
                 self.status.config(text="right-click › Trips & routes", fg=DIM)
             return
 
-        walk = int(trip["walk"])
+        walk, buffer = int(trip["walk"]), int(trip["buffer"])
         watch = set(trip["watch"])
         shown = []
         for c in self.items:
             if watch and c["sig"] not in watch:
                 continue
             m = int((c["dep"] - now).total_seconds() // 60)
-            if m >= walk:
+            if m >= 0:  # still there; unreachable ones stay, in red, until they leave
                 shown.append((c, m))
+        red = [x for x in shown if x[1] - walk <= 0]
+        shown = red[-1:] + [x for x in shown if x[1] - walk > 0]  # at most one red row
+        self.shown = shown
 
         self.header.config(text=f"{trip['name']} · leave {trip['time']}" +
                                 ("  (shown manually)" if preview else ""))
-        for i, (f, line, real, mins, detail) in enumerate(self.rows):
+        for i, (f, line, real, dly, mins, detail) in enumerate(self.rows):
             if i >= len(shown):
                 f.pack_forget()
                 continue
             c, m = shown[i]
             f.pack(fill="x", pady=(0, 4))
             line.config(text=c["lines"])
-            # the REAL departure time is the headline; scheduled time is only a footnote
-            real.config(text=f"{c['dep']:%H:%M}",
-                        fg=LATE if c["delay"] > 0 else (OK if c["live"] else DIM))
+            # the REAL departure time is the headline; the delay sits beside it in red
+            real.config(text=f"{c['dep']:%H:%M}", fg=FG if c["live"] else DIM)
+            if c["live"] and c["delay"]:
+                dly.config(text=f"{c['delay']:+d}", fg=LATE if c["delay"] > 0 else OK)
+            else:
+                dly.config(text="")
+            # countdown colour answers "when do I leave?": walk time + safety buffer
             mins.config(text="now" if m <= 0 else f"in {m}'",
-                        fg=WARN if m - walk <= 2 else FG)
+                        fg=leave_colour(m, walk, buffer))
             if not c["live"]:
                 state = "timetable only, no live data"
-            elif c["delay"] > 0:
-                state = f"{c['delay']}' late (sched. {c['planned']:%H:%M})"
-            elif c["delay"] < 0:
-                state = f"{-c['delay']}' early (sched. {c['planned']:%H:%M})"
+            elif c["delay"]:
+                state = f"sched. {c['planned']:%H:%M}"
             else:
                 state = "on time"
             bits = [state, short(c["start"])]
@@ -589,7 +733,7 @@ class App(tk.Tk):
             if c["via"]:
                 bits.append(f"via {c['via']}")
             if c["arr"]:
-                bits.append(f"arr {c['arr']:%H:%M}")
+                bits.append(f"arr {c['arr']:%H:%M} ({int((c['arr'] - c['dep']).total_seconds() // 60)} min)")
             detail.config(text="  ·  ".join(bits))
 
         if self.err:
@@ -672,14 +816,21 @@ class About(tk.Toplevel):
             return
         self.check_btn.state(["disabled"])
         self.say("Checking GitHub…")
-        self.app.run_bg(lambda: updater.remote_version(GITHUB_REPO), self.checked)
+        if FROZEN:  # the .exe updates from the latest GitHub Release
+            self.app.run_bg(lambda: updater.latest_release(GITHUB_REPO), self.checked)
+        else:       # the script updates from the VERSION file on main
+            self.app.run_bg(lambda: (updater.remote_version(GITHUB_REPO), None), self.checked)
 
-    def checked(self, remote, err):
+    def checked(self, result, err):
         if not self.winfo_exists():
             return
         self.check_btn.state(["!disabled"])
+        remote, self.download_url = result if result else (None, None)
         if err:
-            self.say(f"Could not reach GitHub ({err}).")
+            if "404" in str(err) and FROZEN:
+                self.say("No release has been published on GitHub yet.")
+            else:
+                self.say(f"Could not reach GitHub ({err}).")
         elif updater.parse_version(remote) > updater.parse_version(VERSION):
             self.say(f"Version {remote} is available (you have {VERSION}).")
             self.install_btn.pack(side="left", padx=8)
@@ -694,14 +845,27 @@ class About(tk.Toplevel):
         self.install_btn.state(["disabled"])
         self.check_btn.state(["disabled"])
         self.say("Downloading and installing…")
-        self.app.run_bg(lambda: updater.install(GITHUB_REPO, HERE), self.installed)
+        if FROZEN:
+            url = self.download_url
+            self.app.run_bg(lambda: updater.stage_update(url, APP_DIR), self.installed)
+        else:
+            self.app.run_bg(lambda: updater.install(GITHUB_REPO, HERE), self.installed)
 
     def installed(self, backup, err):
         if err:
-            self.say(f"Update failed: {err}\nIf any files were already replaced, the "
+            self.say(f"Update failed: {err}\nYour current version was kept."
+                     if FROZEN else
+                     f"Update failed: {err}\nIf any files were already replaced, the "
                      f"previous version is in the .backup folder.")
             if self.winfo_exists():
                 self.check_btn.state(["!disabled"])
+            return
+        if FROZEN:  # `backup` is the unpacked new version: let it swap itself in
+            log(f"update staged in {backup}; handing over to the new version")
+            self.say("Downloaded. Restarting with the new version…")
+            updater.launch_app(os.path.join(backup, updater.EXE_NAME), "--apply-update",
+                               APP_DIR, str(os.getpid()))
+            self.app.after(500, self.app.quit_app)
             return
         log(f"updated; previous version backed up to {backup}")
         self.say("Installed. Restarting…")
@@ -824,7 +988,7 @@ class Settings(tk.Toplevel):
         form = ttk.Frame(self, padding=8)
         form.grid(row=0, column=1, sticky="nsew")
         self.vars = {k: tk.StringVar() for k in
-                     ("name", "from", "to", "time", "before", "after", "walk")}
+                     ("name", "from", "to", "time", "before", "after", "walk", "buffer")}
         self.mode = tk.StringVar(value="route")
 
         r = 0
@@ -849,11 +1013,14 @@ class Settings(tk.Toplevel):
         self.to_label.grid(row=r, column=0, sticky="w", **pad)
         self.to_entry = StopEntry(form, app.stops, self.vars["to"], width=44)
         self.to_entry.grid(row=r, column=1, sticky="w", **pad)
+        self.swap_btn = ttk.Button(form, text="⇅ Swap", width=8, command=self.swap)
+        self.swap_btn.grid(row=r - 1, column=2, rowspan=2, sticky="w", padx=(0, 6))
         r += 1
         for k, label in (("time", "I want to leave at (HH:MM)"),
                          ("before", "Start showing … min before"),
                          ("after", "Keep showing … min after"),
-                         ("walk", "Walk to the stop (min)")):
+                         ("walk", "Walk to the stop (min)"),
+                         ("buffer", "Orange warning … min before I must go")):
             ttk.Label(form, text=label).grid(row=r, column=0, sticky="w", **pad)
             ttk.Entry(form, textvariable=self.vars[k], width=8).grid(
                 row=r, column=1, sticky="w", **pad)
@@ -893,9 +1060,22 @@ class Settings(tk.Toplevel):
         self.from_label.config(text="Stop(s), separate with ;" if board else "From")
         self.from_entry.multi = board
         self.to_entry.state(["disabled"] if board else ["!disabled"])
+        self.swap_btn.state(["disabled"] if board else ["!disabled"])
         self.watch_label.config(
             text=("Tick the lines to watch (nothing ticked = every line):" if board else
-                  "Tick the routes to watch (nothing ticked = every route):"))
+                  "Tick the options to watch, by first vehicle (nothing ticked = all):"))
+
+    def swap(self):
+        """Origin <-> destination, e.g. turn the morning trip into the evening one."""
+        a, b = self.vars["from"].get(), self.vars["to"].get()
+        self.vars["from"].set(b)
+        self.vars["to"].set(a)
+        # ticked options belong to the old origin, so they no longer apply
+        self.route_vars = {}
+        if self.cur is not None:
+            self.cfg["trips"][self.cur]["watch"] = []
+        self.show_options(None)
+        self.info.config(text="swapped – press “Find options”")
 
     def mode_changed(self):
         self.route_vars = {}
@@ -923,7 +1103,7 @@ class Settings(tk.Toplevel):
         self.vars["name"].set(t["name"])
         self.vars["from"].set("; ".join(t["stops"]) if board else t["from"])
         self.vars["to"].set(t["to"])
-        for k in ("time", "before", "after", "walk"):
+        for k in ("time", "before", "after", "walk", "buffer"):
             self.vars[k].set(str(t[k]))
         for d, var in enumerate(self.dayvars):
             var.set(d in t["days"])
@@ -969,7 +1149,7 @@ class Settings(tk.Toplevel):
             t["from"] = text.split(";")[0].strip()
             t["to"] = self.vars["to"].get().strip()
         t["time"] = self.vars["time"].get().strip()
-        for k in ("before", "after", "walk"):
+        for k in ("before", "after", "walk", "buffer"):
             try:
                 t[k] = max(0, int(self.vars[k].get()))
             except ValueError:
@@ -988,15 +1168,19 @@ class Settings(tk.Toplevel):
             if self.mode.get() == "board":
                 text = f"{g['sig']}    (from {g['start']})\nleaves {times}"
             else:
-                changes = "direct" if g["transfers"] == 0 else \
-                    f"{g['transfers']} change{'s' if g['transfers'] > 1 else ''}"
-                text = (f"{g['lines']}    {g['minutes']} min, {changes}\n"
-                        f"{sig_text(g['sig'])}\nleaves {times}")
+                lo, hi = min(g["mins"]), max(g["mins"])
+                dur = f"{lo} min" if lo == hi else f"{lo}–{hi} min"
+                ways = "\n".join("   " + ("direct" if "|" not in p else
+                                          "then " + sig_text(p.split(" | ", 1)[1]))
+                                 for p in g["paths"])
+                text = (f"{g['sig'].replace(': ', ' from ')}    journey {dur}\n"
+                        f"{ways}\nleaves {times}")
             entries.append((g["sig"], text))
         found = {g["sig"] for g in groups or []}
         for s in watched:
             if s not in found:
-                entries.append((s, sig_text(s) + ("  (not seen in this search)" if groups else "")))
+                entries.append((s, s.replace(": ", " from ") +
+                                ("  (not seen in this search)" if groups else "")))
         self.route_vars = {}
         for s, text in entries:
             v = tk.BooleanVar(value=s in watched)
@@ -1038,8 +1222,14 @@ class Settings(tk.Toplevel):
         in_window = [c for c in res if start <= c["planned"] <= end] or res
         groups = {}
         for c in in_window:
-            g = groups.setdefault(c["sig"], dict(c, times=[]))
+            g = groups.setdefault(c["sig"], dict(c, times=[], mins=[], paths=[]))
             g["times"].append(f"{c['planned']:%H:%M}")
+            if c["minutes"] is not None:
+                g["mins"].append(c["minutes"])
+            if c["path"] and c["path"] not in g["paths"]:
+                g["paths"].append(c["path"])
+        for g in groups.values():
+            g["mins"] = g["mins"] or [0]
         self.info.config(text=f"{day:%a %d %b}, {start:%H:%M}–{end:%H:%M}: "
                               f"{len(groups)} option(s)")
         self.show_options(sorted(groups.values(), key=lambda g: g["planned"]))
@@ -1062,6 +1252,13 @@ class Settings(tk.Toplevel):
 
 
 if __name__ == "__main__":
+    if FROZEN and "--apply-update" in sys.argv:  # we are the freshly downloaded version
+        i = sys.argv.index("--apply-update")
+        try:
+            updater.apply_update(APP_DIR, sys.argv[i + 1], sys.argv[i + 2])
+        except Exception:
+            log("update failed, previous version restored: " + traceback.format_exc())
+        sys.exit(0)
     if sys.platform == "win32":
         try:  # crisp text and correct positions on scaled (HiDPI) displays
             import ctypes

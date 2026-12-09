@@ -1,17 +1,18 @@
 <div align="center">
 
-# 🚏 Pünktli
+<img src="assets/puenktli.png" alt="Pünktli icon: a bus inside a countdown ring" width="96">
+
+# Pünktli
 
 **Know when your bus *really* leaves.**
 
 A tiny always-on-top desktop window for Swiss public transport that shows the
-**real, live departure time** of your next bus, tram or train and counts down to it.
+**real, live departure time** of your next bus, tram or train, and tells you when to leave.
 
-![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
+[![Download](https://img.shields.io/github/v/release/junqueirach/puenktli?label=download&color=EB0000)](https://github.com/junqueirach/puenktli/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
-![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![Data](https://img.shields.io/badge/data-transport.opendata.ch-red)
-![Version](https://img.shields.io/badge/version-0.1.1-blue)
 
 <img src="docs/widget-board.png" alt="Pünktli showing live tram departures at Zürich Bellevue" width="370">
 
@@ -42,17 +43,16 @@ only as a footnote.
 
 ## Features
 
-- ⏱️ **Real departure time first.** Live predictions from the operators, with the countdown based on them.
-- 🎨 **Colour at a glance.** <span>🟢</span> on time · <span>🔴</span> late · <span>🟠</span> leave now · grey = timetable only, no live data.
-- 🗺️ **Route trips (A → B).** Every connection the journey planner finds: bus, tram, S-Bahn and train, including nearby stops and changes.
+- ⏱️ **Real departure time first.** Live predictions from the operators; the delay sits next to it as a small red `+11`.
+- 🚦 **Tells you when to leave.** The countdown uses your walking time: 🟢 time to spare · 🟠 leave soon · 🔴 leave now (or run).
+- 🕒 **Lives next to the clock.** A tray icon shows the minutes left in the same colours; hover it for the line, real time and delay. Hide the widget completely if you like.
+- 🗺️ **Route trips (A → B).** Options are grouped by the first vehicle you board, e.g. *Tram 9*, *S11* or *Bus 31*. Pünktli picks the fastest change for each departure and shows the journey time.
 - 🚏 **Departure-board trips.** The next departures at one or more stops you pick.
-- ☑️ **Watch only what you take.** Tick the routes or lines you care about and ignore the rest.
+- ⇅ **Swap button.** Turn the morning trip into the evening one in one click.
 - 📅 **Shows up on its own.** From *N* minutes before your leave time, on the days you choose.
-- 🚶 **Walking time.** Hides departures you can no longer catch.
 - 🔎 **Offline stop autocomplete** for all 2,600+ stops in Canton Zürich. Tolerates typos and missing umlauts (`buelach`, `oerlikon nord`).
 - ↘️ **Resizable.** Drag the corner and the text scales with it. Drag anywhere else to move it.
-- 🔄 **Self-updating.** Checks this GitHub repository and installs new versions in one click.
-- 📦 **Zero dependencies.** Plain Python standard library.
+- 🔄 **Self-updating.** *About → Check for updates* installs new versions in one click.
 
 ## Screenshots
 
@@ -60,64 +60,95 @@ only as a footnote.
 |:---:|:---:|
 | <img src="docs/widget-route.png" width="330" alt="Route trip in the widget"> | <img src="docs/settings.png" width="460" alt="Trips and routes settings"> |
 
-## Getting started
+## Getting started (Windows)
 
-### 1. Install Python
+1. Download **`Puenktli-<version>-windows.zip`** from the
+   [latest release](https://github.com/junqueirach/puenktli/releases/latest).
+2. Unzip it into a folder of your own, e.g. `Documents\Pünktli`. Avoid `Program Files`,
+   because Pünktli needs to be able to update its own folder.
+3. Double-click **`Puenktli\Puenktli.exe`**. On first start the **Trips & routes**
+   window opens so you can set up your commute.
 
-Install **Python 3.9 or newer** from [python.org](https://www.python.org/downloads/).
-The standard installer already includes everything Pünktli needs (Tkinter).
+> **"Windows protected your PC"?** Pünktli isn't code-signed, so SmartScreen may warn
+> the first time. Click **More info → Run anyway**.
+>
+> **Tray icon hidden?** Windows 11 puts new icons under the **^** arrow next to the
+> clock. Drag the red Pünktli icon from there onto the taskbar once.
+>
+> **Start with Windows:** press `Win + R`, type `shell:startup`, and put a shortcut to
+> `Puenktli.exe` in the folder that opens.
 
-### 2. Get Pünktli
+<details>
+<summary><b>Run from source instead</b></summary>
 
-**Download:** click **Code → Download ZIP** above and unzip it anywhere, e.g. `Documents\Pünktli`.
-
-**Or clone:**
+Install **Python 3.9 or newer** from [python.org](https://www.python.org/downloads/), then:
 
 ```bash
 git clone https://github.com/junqueirach/puenktli.git
+cd puenktli
+pip install -r requirements.txt   # optional: tray icon (pystray, Pillow)
+pythonw puenktli.pyw
 ```
 
-### 3. Run it
+Without the optional packages, everything works except the tray icon.
 
-Double-click **`puenktli.pyw`**. The `.pyw` extension runs without a console window.
-
-On first start the **Trips & routes** window opens so you can set up your commute.
-
-> **Start with Windows:** press `Win + R`, type `shell:startup`, and put a shortcut to
-> `puenktli.pyw` in the folder that opens.
+</details>
 
 ## How to use it
 
 ### Set up a trip
 
-Right-click the widget → **Trips & routes…**
+Right-click the widget (or the tray icon) → **Trips & routes…**
 
 | Field | What it means |
 |---|---|
 | **Show** | *Routes from A to B* (journey planner) or *Departures at stop(s)* (departure board) |
-| **From / To** | Start typing and pick a stop from the list. For a departure board, list several stops separated by `;` (e.g. a train station and the bus stop in front of it). |
+| **From / To** | Start typing and pick a stop from the list. **⇅ Swap** exchanges them. For a departure board, list several stops separated by `;` (e.g. a train station and the bus stop in front of it). |
 | **I want to leave at** | Your usual departure time, e.g. `07:30` |
 | **Start showing … min before** | When the widget wakes up (default 30) |
 | **Keep showing … min after** | When it goes back to sleep (default 15) |
-| **Walk to the stop** | Minutes you need to reach the stop; departures you can't make are hidden |
+| **Walk to the stop** | Minutes you need to reach the stop |
+| **Orange warning … min before I must go** | How early the countdown turns orange (default 3) |
 | **Days** | Which weekdays the trip applies to |
 
-Then press **Find options**. Pünktli lists every route (or every line and direction)
-running in that time window. Tick the ones you want to watch; if nothing is ticked,
-everything is shown. Press **Save**.
+Then press **Find options**. For a route, Pünktli lists each first vehicle you can
+board (e.g. *S11 from Zürich Stadelhofen · journey 16 min · direct*, or
+*S15 · journey 31 min · then S8 from Zürich HB*) with the departure times in that
+window. Tick the ones you want to watch; if nothing is ticked, everything is shown.
+Press **Save**.
 
 Add as many trips as you like, e.g. *To work* in the morning and *Home* in the evening.
 
 ### Reading the widget
 
 ```
-Bus 33    18:20                in 7'
-11' late (sched. 18:09) · Bahnhof Wiedikon · arr 18:37
+Bus 33    18:20 +11               in 9'
+sched. 18:09 · Bahnhof Wiedikon · arr 18:37 (17 min)
 ```
 
-- **`18:20`**: the real predicted departure. Red if late, green if on time, grey if there is no live data.
-- **`in 7'`**: minutes until it actually leaves. It turns orange when it's time to go.
-- The small line shows the scheduled time, the stop, any change points and the arrival time.
+- **`18:20`**: the real predicted departure (grey if there is no live data). **`+11`** is the delay.
+- **`in 9'`**: minutes until it actually leaves, coloured by when *you* must go. With a
+  4-minute walk and a 3-minute warning:
+
+  | Countdown | Colour | Meaning |
+  |---|---|---|
+  | more than 7' | 🟢 green | time to spare |
+  | 5'–7' | 🟠 orange | get ready, leave soon |
+  | 4' or less | 🔴 red | leave now, or run |
+
+- The small line shows the scheduled time, the stop, any change, and the arrival time with the journey length.
+
+At most one red departure is listed, so the ones you can still catch stay visible.
+
+### The tray icon
+
+| Between trips | During a trip |
+|:---:|:---:|
+| <img src="assets/puenktli.png" width="48" alt="App icon"> | <img src="assets/tray-example.png" width="48" alt="Tray icon showing 7 minutes"> |
+| the app icon | minutes until the next departure you can catch, in the leave colour |
+
+Left-click shows or hides the widget; right-click opens the menu. Hovering shows
+e.g. *Tram 9 · 07:31 (+3) · in 7'*.
 
 ### Right-click menu
 
@@ -127,31 +158,26 @@ Bus 33    18:20                in 7'
 | Show trip now (30 min) | Show a trip immediately, outside its usual time |
 | Refresh now | Reload live data |
 | Reset size | Back to the default size |
+| Icon next to the clock | Turn the tray icon on or off |
+| Hide widget | Keep only the tray icon (click it to bring the widget back) |
 | About Pünktli… | Version, credits and **Check for updates** |
 | Quit | Close Pünktli |
 
 ## Updates
 
-Right-click → **About Pünktli…** → **Check for updates**.
-
-Pünktli compares its local `VERSION` file with the one on this repository's `main`
-branch. If a newer version exists, **Install and restart** will:
-
-1. download it and check that it's valid,
-2. back up the current files to `.backup/<old version>/`,
-3. install the new files and restart.
-
-Your personal settings (`config.json`) are never touched.
+Right-click → **About Pünktli…** → **Check for updates**. If a newer release exists,
+**Install and restart** downloads it, checks it, swaps it in and restarts. If anything
+goes wrong, the previous version is put back. Your settings are never touched.
 
 <details>
 <summary><b>For maintainers: publishing an update</b></summary>
 
-1. Commit your changes.
-2. Raise the number in `VERSION` (e.g. `0.1.0` → `0.2.0`).
-3. Push to `main`.
+1. Commit your changes and raise the number in `VERSION` (e.g. `0.2.0` → `0.3.0`).
+2. Build: `python tools/build_exe.py`. This creates `dist/Puenktli-<version>-windows.zip`.
+3. Push to `main`, then create a GitHub Release tagged `v<version>` and attach the zip.
 
-Every installed copy will offer the update the next time someone clicks **Check for updates**.
-The repository must stay public, and `GITHUB_REPO` at the top of `puenktli.pyw` must name it.
+The Windows app updates from the latest release's zip; copies run from source
+compare `VERSION` on `main`. The repository must stay public.
 
 </details>
 
@@ -169,16 +195,18 @@ Stops that aren't in the list can still be typed in by hand. Pünktli works anyw
 
 ## Configuration
 
-Settings live in `config.json` next to the script. It's created on first start and
-ignored by git. Besides your trips, it holds:
+Settings live in `%APPDATA%\Pünktli\config.json` for the Windows app, or next to
+`puenktli.pyw` when run from source. Besides your trips, it holds:
 
 | Key | Default | Meaning |
 |---|---|---|
 | `show` | `3` | Number of departures listed |
 | `refresh_seconds` | `60` | How often live data is reloaded while a trip is shown |
+| `tray` | `true` | Icon next to the clock |
+| `hidden` | `false` | Widget hidden, tray icon only |
 | `position`, `size` | – | Remembered window position and size |
 
-Errors are written to `app.log`.
+Errors are written to `app.log` in the same folder.
 
 ## Privacy
 
@@ -190,20 +218,24 @@ Pünktli has no account, no tracking and no analytics. It only talks to:
 ## Project structure
 
 ```
-puenktli.pyw          the app (widget, settings, about)
+puenktli.pyw          the app (widget, tray, settings, about)
 updater.py            self-update from GitHub
+icons.py              draws the app and tray icons
 VERSION               current version number
+assets/               icon files
 data/stops.json       offline stop list for autocomplete
 tools/build_stops.py  rebuilds the stop list from official data
+tools/build_exe.py    builds the Windows app and release zip
 docs/                 screenshots
 ```
 
 ## Known limitations
 
-- Developed and tested on **Windows**. It may run on macOS or Linux, but that hasn't been tried.
+- Developed and tested on **Windows**. The source may run on macOS or Linux, but that hasn't been tried.
 - Only one trip is shown at a time. If two trip windows overlap, the first one in the list wins.
-- A ticked route is an exact combination of lines and change points.
+- The journey planner may skip a departure when another option leaves later but arrives earlier.
 - Live predictions are only as good as the operators' data; some departures are timetable-only.
+- The Windows app is a folder (about 40 MB unzipped). A single-file exe started far too slowly on PCs with strict antivirus.
 
 ## Data sources & credits
 
