@@ -87,6 +87,48 @@ class Badges(unittest.TestCase):
         self.assertEqual(pk.badge("BAT", "", "ZSG")[0], "boat")
 
 
+def _conn(legs, arr):
+    """A journey-planner connection; legs = [(category, number, from, to, departure)]."""
+    sections = [{"journey": {"category": c, "number": n, "operator": "VBZ"},
+                 "departure": {"station": {"name": a}, "departure": f"2026-12-09T{t}:00+0100",
+                               "prognosis": {}},
+                 "arrival": {"station": {"name": b}}} for c, n, a, b, t in legs]
+    return pk.parse_connection({"sections": sections,
+                                "to": {"arrival": f"2026-12-09T{arr}:00+0100"}})
+
+
+class Choosing(unittest.TestCase):
+    """What a route trip lists, from the 17:16 connections Zürich Altstetten -> Regensdorf-Watt."""
+    def setUp(self):
+        self.direct = _conn([("B", "485", "Zürich Altstetten, Bahnhof N", "Regensdorf-Watt", "17:16")],
+                            "17:36")
+        self.detour = _conn([("B", "80", "Zürich Altstetten, Bahnhof", "Zürich, Tüffenwies", "17:16"),
+                             ("B", "485", "Zürich, Tüffenwies", "Regensdorf-Watt", "17:18")], "17:36")
+        self.s11 = _conn([("S", "11", "Zürich Altstetten", "Zürich Hardbrücke", "17:24"),
+                          ("S", "6", "Zürich Hardbrücke", "Regensdorf-Watt", "17:33")], "17:48")
+        self.items = [self.direct, self.detour, self.s11]
+
+    def trip(self, **kw):
+        return dict(pk.NEW_TRIP, **{"from": "Zürich Altstetten", "to": "Regensdorf-Watt"}, **kw)
+
+    def test_detour_dropped(self):
+        self.assertEqual(pk.visible(self.items, self.trip()), [self.direct, self.s11])
+
+    def test_ticked_detour_stays(self):
+        self.assertEqual(pk.visible(self.items, self.trip(watch=[self.detour["sig"]])), [self.detour])
+
+    def test_a_faster_change_is_no_detour(self):
+        self.assertFalse(pk.is_detour(self.s11, self.items))
+
+    def test_direct_only(self):
+        self.assertEqual(pk.visible(self.items, self.trip(direct=True)), [self.direct])
+
+    def test_old_trips_without_the_setting(self):
+        t = self.trip()
+        del t["direct"]
+        self.assertEqual(len(pk.visible(self.items, t)), 2)
+
+
 class TripWindow(unittest.TestCase):
     def test_window(self):
         t = dict(pk.NEW_TRIP, time="17:30", before=30, after=15)

@@ -134,12 +134,21 @@ Right-click the widget (or the tray icon) → **Trips & routes…**
 | **Walk to the stop** | Minutes you need to reach the stop |
 | **Orange warning … min before I must go** | How early the countdown turns orange (default 3) |
 | **Days** | Which weekdays the trip applies to |
+| **Direct connections only** | Routes: list only connections without a change |
 
 Then press **Find options**. For a route, Pünktli lists each first vehicle you can
 board (e.g. *S11 from Zürich Stadelhofen · journey 16 min · direct*, or
 *S15 · journey 31 min · then S8 from Zürich HB*) with the departure times in that
 window. Tick the ones you want to watch; if nothing is ticked, everything is shown.
 Press **Save**.
+
+Detours are left out: an option with a change is dropped when another one leaves no
+earlier and arrives no later with fewer changes (e.g. *Bus 80, then Bus 485* next to
+the direct *Bus 485*). An option you ticked is always kept. Changing **From** or **To**
+clears the ticks, because they belong to the old stops.
+
+> **Tip:** with several trips, the one shown between trips is the next to start. Tick
+> the options in every trip you keep, or remove trips you don't use.
 
 Add as many trips as you like, e.g. *To work* in the morning and *Home* in the evening.
 

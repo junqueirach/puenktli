@@ -180,3 +180,14 @@ VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
   - The headline is now the real time alone, and the small line reads
     "sched. 17:31 +2" with the delay in colour.
   - Same in the tray tooltip.
+- [x] The user's report (2026-12-09): "B 80 › B 485" listed although Bus 485 goes all
+  the way.
+  - It came from the "Home" trip, which has no ticks. Since the always-show-next
+    change, "Home" (from 17:00) is the trip shown most of the day.
+  - The journey planner also offers Bus 80 from Zürich Altstetten, Bahnhof to
+    Tüffenwies, then the same 485: 17:16 → 17:36, like the direct 485.
+  - Fixes:
+    - **Detours are dropped:** another option leaves no earlier, arrives no later,
+      with fewer changes, by the timetable. Ticked options are always kept.
+    - **"Direct connections only"** per trip (the user's idea).
+    - **Ticks are cleared** when From/To change, not only on Swap.

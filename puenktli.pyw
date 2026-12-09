@@ -153,7 +153,7 @@ def badge(category, number, operator=None):
 
 NEW_TRIP = {"name": "New trip", "mode": "route", "from": "", "to": "", "stops": [],
             "time": "08:00", "before": 30, "after": 15, "walk": 0, "buffer": 3,
-            "days": [0, 1, 2, 3, 4], "watch": []}
+            "days": [0, 1, 2, 3, 4], "watch": [], "direct": False}
 DEFAULT_CONFIG = {
     "show": 3,               # departures listed in the widget
     "refresh_seconds": 60,   # live-data reload interval while a trip is shown
@@ -309,6 +309,7 @@ def parse_connection(c):
             "badges": [l["badge"] for l in legs],
             "via": ", ".join(short(l["from"]) for l in legs[1:]), "dest": "",
             "planned": planned, "dep": dep, "delay": delay, "live": live, "arr": arr,
+            "arr_planned": arr_planned,
             "minutes": int((arr_planned - planned).total_seconds() // 60) if arr_planned else None,
             "transfers": len(legs) - 1}
 
@@ -323,7 +324,7 @@ def parse_board(d, stop_name):
             "badges": [badge(d.get("category"), d.get("number"), d.get("operator"))],
             "via": "",
             "dest": d.get("to") or "", "planned": planned, "dep": dep, "delay": delay,
-            "live": live, "arr": None, "minutes": None, "transfers": 0}
+            "live": live, "arr": None, "arr_planned": None, "minutes": None, "transfers": 0}
 
 
 def fetch_trip(trip, times, limit):
@@ -355,6 +356,31 @@ def fetch_trip(trip, times, limit):
             for c in data.get("connections") or []:
                 add(parse_connection(c))
     return sorted(best.values(), key=lambda p: p["dep"])
+
+
+def is_detour(c, items):
+    """True when another option leaves no earlier, arrives no later and changes less
+    often, by the timetable (e.g. Bus 80 to the stop where the same Bus 485 passes,
+    next to the direct 485). Timetable times, so rows don't come and go with delays."""
+    if c.get("arr_planned") is None or not c["transfers"]:
+        return False
+    return any(o is not c and o["transfers"] < c["transfers"] and
+               o["planned"] >= c["planned"] and o.get("arr_planned") is not None and
+               o["arr_planned"] <= c["arr_planned"] for o in items)
+
+
+def drop_detours(items, keep=()):
+    """items without detours; options in `keep` (ticked by the user) always stay."""
+    return [c for c in items if c["sig"] in keep or not is_detour(c, items)]
+
+
+def visible(items, trip):
+    """The departures a trip lists: its ticked options (every option when none is
+    ticked), only direct ones if the trip asks for that, and no detours."""
+    watch = set(trip.get("watch") or [])
+    direct = trip.get("mode") == "route" and trip.get("direct")
+    return drop_detours([c for c in items if (not watch or c["sig"] in watch) and
+                         (not direct or c["transfers"] == 0)], keep=watch)
 
 
 def sig_text(sig):
@@ -873,11 +899,8 @@ class App(tk.Tk):
             return
 
         walk, buffer = int(trip["walk"]), int(trip["buffer"])
-        watch = set(trip["watch"])
         shown = []
-        for c in self.items:
-            if watch and c["sig"] not in watch:
-                continue
+        for c in visible(self.items, trip):
             m = int((c["dep"] - now).total_seconds() // 60)
             if m >= 0:  # still there; unreachable ones stay, in red, until they leave
                 shown.append((c, m))
@@ -1225,6 +1248,11 @@ class Settings(tk.Toplevel):
         for d, v in zip(DAYS, self.dayvars):
             ttk.Checkbutton(dayf, text=d, variable=v).pack(side="left")
         r += 1
+        self.direct = tk.BooleanVar()
+        self.direct_box = ttk.Checkbutton(form, text="Direct connections only (no change)",
+                                          variable=self.direct, command=self.direct_changed)
+        self.direct_box.grid(row=r, column=0, columnspan=2, sticky="w", **pad)
+        r += 1
         self.find_btn = ttk.Button(form, text="Find options", command=self.find)
         self.find_btn.grid(row=r, column=0, sticky="w", **pad)
         self.info = ttk.Label(form, text="", foreground="#666")
@@ -1254,6 +1282,7 @@ class Settings(tk.Toplevel):
         self.from_entry.multi = board
         self.to_entry.state(["disabled"] if board else ["!disabled"])
         self.swap_btn.state(["disabled"] if board else ["!disabled"])
+        self.direct_box.state(["disabled"] if board else ["!disabled"])
         self.watch_label.config(
             text=("Tick the lines to watch (nothing ticked = every line):" if board else
                   "Tick the options to watch, by first vehicle (nothing ticked = all):"))
@@ -1269,6 +1298,10 @@ class Settings(tk.Toplevel):
             self.cfg["trips"][self.cur]["watch"] = []
         self.show_options(None)
         self.info.config(text="swapped – press “Find options”")
+
+    def direct_changed(self):
+        if self.cur is not None and self.routes.winfo_children():
+            self.find()  # list the options again, with or without changes
 
     def mode_changed(self):
         self.route_vars = {}
@@ -1300,6 +1333,7 @@ class Settings(tk.Toplevel):
             self.vars[k].set(str(t[k]))
         for d, var in enumerate(self.dayvars):
             var.set(d in t["days"])
+        self.direct.set(bool(t.get("direct")))
         self.info.config(text="")
         self.apply_mode_labels()
         self.show_options(None)
@@ -1336,11 +1370,16 @@ class Settings(tk.Toplevel):
         t["name"] = self.vars["name"].get().strip() or "Trip"
         t["mode"] = self.mode.get()
         text = self.vars["from"].get()
+        before = (t["mode"], t["from"], t["to"], list(t["stops"]))
         if t["mode"] == "board":
             t["stops"] = [s.strip() for s in text.split(";") if s.strip()]
         else:
             t["from"] = text.split(";")[0].strip()
             t["to"] = self.vars["to"].get().strip()
+        if (t["mode"], t["from"], t["to"], t["stops"]) != before:
+            # ticked options belong to the old stops: they would hide everything now
+            self.route_vars = {}
+        t["direct"] = bool(self.direct.get()) and t["mode"] == "route"
         t["time"] = self.vars["time"].get().strip()
         for k in ("before", "after", "walk", "buffer"):
             try:
@@ -1413,6 +1452,10 @@ class Settings(tk.Toplevel):
             self.info.config(text=f"error: {err}")
             return
         in_window = [c for c in res if start <= c["planned"] <= end] or res
+        if mode == "route" and self.direct.get():
+            in_window = [c for c in in_window if c["transfers"] == 0]
+        watched = set(self.cfg["trips"][cur]["watch"])
+        in_window = drop_detours(in_window, keep=watched)
         groups = {}
         for c in in_window:
             g = groups.setdefault(c["sig"], dict(c, times=[], mins=[], paths=[]))
