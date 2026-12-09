@@ -24,7 +24,7 @@ A tiny always-on-top desktop window for Swiss public transport that shows the
 
 ## Why Pünktli?
 
-Because my bus is **always late**. Zürich traffic jams see to that. And I'd rather
+Because my bus is **always late** (thank you traffic jams). And I'd rather
 not freeze to death at the bus stop waiting for it.
 
 Timetable apps show you **`18:09 +11`**: the scheduled time, with the delay tacked on.
