@@ -60,6 +60,23 @@ These run for the first time on GitHub.
 6. The SHA-256 values above are from the local build. CI's will differ, and only CI's
    count; they are in the draft's notes.
 
+**Also checked:**
+- **0.3.0's own updater** (the one all later updates depend on):
+  - it picks the `-windows.zip` from a release that also lists the Linux files;
+  - it stages the real zip and refuses a wrong checksum.
+- **A first start with no settings**, as for a new user or in CI: the Trips & routes
+  window opens and nothing is logged.
+- **API use:** transport.opendata.ch has no fixed limit per client and only throttles
+  apps that repeat a question every few seconds. Pünktli asks once a minute during a
+  trip and every 5 minutes between trips.
+
+**Waiting for you:**
+- Do the line badges look right in the real app?
+- Keep both "Home" and "To work"? They are almost the same trip, and "Home" has no
+  ticks.
+- Three temporary widget copies (`pythonw`) that Claude started couldn't be closed by
+  Claude. Right-click → Quit on each, then start `dist\Puenktli\Puenktli.exe`.
+
 GitHub had three README edits (made on the website) that this PC didn't have. They
 are merged into the branch (`a4fbbd5`), so `main` fast-forwards and the push in
 step 2 works.
