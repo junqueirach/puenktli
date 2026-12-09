@@ -34,14 +34,38 @@ from difflib import SequenceMatcher
 from tkinter import font as tkfont
 from tkinter import messagebox, ttk
 
-FROZEN = getattr(sys, "frozen", False)  # running as the PyInstaller .exe
+# running as the packaged app: PyInstaller sets sys.frozen, Nuitka defines __compiled__
+FROZEN = bool(getattr(sys, "frozen", False) or "__compiled__" in globals())
+WINDOWS = sys.platform == "win32"
+
+
+def program_path():
+    """The running program's own file. In a Nuitka build sys.executable names a
+    python.exe that doesn't exist, so ask the operating system instead."""
+    if WINDOWS:
+        import ctypes
+        buf = ctypes.create_unicode_buffer(32768)
+        if ctypes.windll.kernel32.GetModuleFileNameW(None, buf, len(buf)):
+            return buf.value
+    if "__compiled__" in globals():
+        return os.path.realpath(sys.argv[0])
+    return os.path.realpath(sys.executable)
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-APP_DIR = os.path.dirname(sys.executable) if FROZEN else HERE  # the folder the user unzipped
-# bundled read-only files (stops, icon, VERSION): inside the exe, or next to the script
-BUNDLE = getattr(sys, "_MEIPASS", HERE)
-# personal files (settings, log): %APPDATA%\Pünktli for the exe, next to the script otherwise
-USER_DIR = (os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "Pünktli")
-            if FROZEN else HERE)
+APP_DIR = os.path.dirname(program_path()) if FROZEN else HERE  # the folder the user unzipped
+# bundled read-only files (stops, icon, VERSION): in the app's _internal folder (PyInstaller
+# sets sys._MEIPASS to it; the Nuitka build puts them there too), next to the script otherwise
+BUNDLE = getattr(sys, "_MEIPASS", None) or (os.path.join(APP_DIR, "_internal") if FROZEN else HERE)
+# personal files (settings, log): %APPDATA%\Pünktli on Windows, ~/.config/Pünktli on Linux
+# for the packaged app; next to the script when run from source
+if not FROZEN:
+    USER_DIR = HERE
+elif WINDOWS:
+    USER_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "Pünktli")
+else:
+    USER_DIR = os.path.join(os.environ.get("XDG_CONFIG_HOME") or
+                            os.path.join(os.path.expanduser("~"), ".config"), "Pünktli")
 os.makedirs(USER_DIR, exist_ok=True)
 sys.path.insert(0, HERE)
 import updater  # noqa: E402  (lives next to this file)
@@ -60,6 +84,7 @@ CONTACT = "junqueira.ch@gmail.com"
 CONFIG_FILE = os.path.join(USER_DIR, "config.json")
 STOPS_FILE = os.path.join(BUNDLE, "data", "stops.json")
 ICON_FILE = os.path.join(BUNDLE, "assets", "puenktli.ico")
+ICON_PNG = os.path.join(BUNDLE, "assets", "puenktli.png")
 LOG_FILE = os.path.join(USER_DIR, "app.log")
 API = "https://transport.opendata.ch/v1"
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -67,11 +92,69 @@ UPCOMING_REFRESH = 300   # between trips: reload the next trip's departures this
 
 BG, FG, DIM, WARN, LATE, OK = "#1e1e1e", "#f0f0f0", "#8a8a8a", "#ffb02e", "#ff5c5c", "#7bd88f"
 BASE_WIDTH = 330
-FONT_SPECS = {"head": ("Segoe UI", 9, "normal"), "line": ("Segoe UI Semibold", 12, "normal"),
-              "big": ("Segoe UI Semibold", 15, "normal"), "detail": ("Segoe UI", 8, "normal"),
-              "status": ("Segoe UI", 8, "normal")}
+# Segoe UI on Windows, DejaVu Sans (on nearly every Linux desktop) elsewhere
+UI_FONT = "Segoe UI" if WINDOWS else "DejaVu Sans"
+STRONG = ("Segoe UI Semibold", "normal") if WINDOWS else ("DejaVu Sans", "bold")
+FONT_SPECS = {"head": (UI_FONT, 9, "normal"), "line": (STRONG[0], 12, STRONG[1]),
+              "big": (STRONG[0], 15, STRONG[1]), "detail": (UI_FONT, 8, "normal"),
+              "status": (UI_FONT, 8, "normal")}
 CATEGORY_NAMES = {"B": "Bus ", "NFB": "Bus ", "BUS": "Bus ", "T": "Tram ", "NFT": "Tram ",
                   "TRAM": "Tram ", "BAT": "Boat ", "FUN": "Funicular "}
+
+# ---- line badges (the line number in a coloured box, as on Swiss signage)
+# VBZ (Zürich) line colours: route_color / route_text_color in the ZVV GTFS published by
+# Stadt Zürich (data.stadt-zuerich.ch, vbz_fahrplandaten_gtfs), identical in FP2026 and
+# FP2027. Used only for lines the API says VBZ runs: tram 4 in Bern is another line.
+VBZ_COLOURS = {
+    ("Tram", "2"): ("#E20A16", "#FFFFFF"), ("Tram", "3"): ("#00892F", "#FFFFFF"),
+    ("Tram", "4"): ("#11296F", "#FFFFFF"), ("Tram", "5"): ("#734522", "#FFFFFF"),
+    ("Tram", "6"): ("#CA7D3C", "#FFFFFF"), ("Tram", "7"): ("#000000", "#FFFFFF"),
+    ("Tram", "8"): ("#8AB51F", "#000000"), ("Tram", "9"): ("#11296F", "#FFFFFF"),
+    ("Tram", "10"): ("#E12472", "#FFFFFF"), ("Tram", "11"): ("#00892F", "#FFFFFF"),
+    ("Tram", "12"): ("#92D6E3", "#000000"), ("Tram", "13"): ("#FFCC00", "#000000"),
+    ("Tram", "14"): ("#008DC5", "#FFFFFF"), ("Tram", "15"): ("#E20A16", "#FFFFFF"),
+    ("Tram", "17"): ("#8E224D", "#FFFFFF"), ("Tram", "20"): ("#8E224D", "#FFFFFF"),
+    ("Bus", "31"): ("#A5A2C6", "#FFFFFF"), ("Bus", "32"): ("#CCB2D1", "#000000"),
+    ("Bus", "33"): ("#DAD69C", "#000000"), ("Bus", "46"): ("#C1D59F", "#000000"),
+    ("Bus", "61"): ("#A9A39B", "#FFFFFF"), ("Bus", "62"): ("#CAC0B6", "#000000"),
+    ("Bus", "72"): ("#C6A693", "#000000"), ("Bus", "80"): ("#CBCFB3", "#000000"),
+    ("Bus", "89"): ("#CAC0B6", "#000000"),
+}
+# How sbb.ch shows a line: a small blue tile with the vehicle (train, bus, tram, boat),
+# then the line. Long-distance trains get SBB's product badge (red box, white text,
+# "IR 36"; RE framed in red; night S-Bahn black with yellow), an S-Bahn its number in a
+# thin frame, a bus "B 485" in bold. Trams: the VBZ line colour (Zürich), else "T 7".
+# The pictograms are Pünktli's own drawings, not SBB's icons.
+LONG_DISTANCE = {"IC", "ICN", "IR", "EC", "ICE", "EN", "NJ", "TGV", "RJ", "RJX", "PE",
+                 "CNL", "GEX", "BEX", "VAE", "RX", "OGV"}
+SBB_RED = "#EB0000"
+TILE = "#2D327D"  # SBB's dark blue for public-transport pictograms
+MODES = {"B": "bus", "NFB": "bus", "BUS": "bus", "EV": "bus", "T": "tram", "NFT": "tram",
+         "TRAM": "tram", "BAT": "boat", "FAE": "boat"}
+MODE_LETTER = {"bus": "B", "tram": "T"}
+
+
+def badge(category, number, operator=None):
+    """(pictogram, text, box colour, text colour, frame colour) for one line. With no
+    box and no frame the line is plain bold text."""
+    cat, num = (category or "").strip().upper(), (number or "").strip()
+    mode = MODES.get(cat, "train")
+    if cat in LONG_DISTANCE:
+        return ("train", f"{cat} {num}".strip(), SBB_RED, "#FFFFFF", None)
+    if cat == "RE":
+        return ("train", f"RE {num}".strip(), "#FFFFFF", SBB_RED, SBB_RED)
+    if cat == "SN":
+        return ("train", f"SN{num}", "#000000", "#EFC800", None)
+    if mode == "train":  # S-Bahn, regional trains: number in a thin frame
+        return ("train", line_name(category, number), None, FG, FG)
+    if mode == "tram" and (operator or "").split()[:1] == ["VBZ"] and ("Tram", num) in VBZ_COLOURS:
+        return ("tram", num, *VBZ_COLOURS["Tram", num], None)
+    if cat == "EV":
+        return ("bus", "EV", None, FG, None)
+    if mode in MODE_LETTER and num:
+        return (mode, f"{MODE_LETTER[mode]} {num}", None, FG, None)
+    return (mode, line_name(category, number).strip(), None, FG, None)
+
 
 NEW_TRIP = {"name": "New trip", "mode": "route", "from": "", "to": "", "stops": [],
             "time": "08:00", "before": 30, "after": 15, "walk": 0, "buffer": 3,
@@ -213,6 +296,7 @@ def parse_connection(c):
         if first is None:
             first = s["departure"]
         legs.append({"line": line_name(j.get("category"), j.get("number")),
+                     "badge": badge(j.get("category"), j.get("number"), j.get("operator")),
                      "from": s["departure"]["station"].get("name") or "?",
                      "to": s["arrival"]["station"].get("name") or "?"})
     info = departure_info(first) if first else None
@@ -227,6 +311,7 @@ def parse_connection(c):
     return {"sig": f"{legs[0]['line']}: {legs[0]['from']}",
             "path": " | ".join(f"{l['line']}: {l['from']} > {l['to']}" for l in legs),
             "lines": " › ".join(l["line"] for l in legs), "start": legs[0]["from"],
+            "badges": [l["badge"] for l in legs],
             "via": ", ".join(short(l["from"]) for l in legs[1:]), "dest": "",
             "planned": planned, "dep": dep, "delay": delay, "live": live, "arr": arr,
             "minutes": int((arr_planned - planned).total_seconds() // 60) if arr_planned else None,
@@ -240,6 +325,7 @@ def parse_board(d, stop_name):
     planned, dep, delay, live = info
     line = line_name(d.get("category"), d.get("number"))
     return {"sig": f"{line} → {d.get('to')}", "path": "", "lines": line, "start": stop_name,
+            "badges": [badge(d.get("category"), d.get("number"), d.get("operator"))],
             "via": "",
             "dest": d.get("to") or "", "planned": planned, "dep": dep, "delay": delay,
             "live": live, "arr": None, "minutes": None, "transfers": 0}
@@ -306,6 +392,46 @@ def trip_ready(t):
     return bool(t["stops"]) if t["mode"] == "board" else bool(t["from"] and t["to"])
 
 
+def draw_pictogram(cv, mode, x, h):
+    """The mode tile: a blue rounded square, h pixels high, at x, with the vehicle
+    in white (bus, tram, train or boat). Returns its width."""
+    u = h / 24.0  # drawn on a 24 x 24 grid
+    P = lambda *v: [x + v[i] * u if i % 2 == 0 else v[i] * u for i in range(len(v))]  # noqa: E731
+    rect = lambda *v, **kw: cv.create_rectangle(*P(*v), width=0, **kw)  # noqa: E731
+    poly = lambda *v, **kw: cv.create_polygon(*P(*v), width=0, **kw)  # noqa: E731
+    W, B = "#FFFFFF", TILE
+    poly(3, 0, 21, 0, 24, 0, 24, 3, 24, 21, 24, 24, 21, 24, 3, 24, 0, 24, 0, 21, 0, 3, 0, 0,
+         fill=B, smooth=True)
+    if mode == "bus":  # front view
+        poly(6, 4, 18, 4, 19, 5, 19, 18, 5, 18, 5, 5, fill=W)
+        rect(6.5, 6.5, 17.5, 11.5, fill=B)               # windscreen
+        rect(7, 14, 9, 15.5, fill=B)
+        rect(15, 14, 17, 15.5, fill=B)                   # lights
+        rect(6, 18, 9, 20.5, fill=W)
+        rect(15, 18, 18, 20.5, fill=W)                   # wheels
+    elif mode == "tram":
+        rect(11.5, 2, 12.5, 5, fill=W)                   # pantograph
+        rect(8.5, 2, 15.5, 3, fill=W)
+        poly(7, 5, 17, 5, 18.5, 6.5, 18.5, 18.5, 5.5, 18.5, 5.5, 6.5, fill=W)
+        rect(7, 7.5, 17, 12, fill=B)                     # window
+        rect(8, 14.5, 10, 16, fill=B)
+        rect(14, 14.5, 16, 16, fill=B)                   # lights
+        poly(7, 18.5, 9, 18.5, 7.5, 21.5, 5.5, 21.5, fill=W)
+        poly(15, 18.5, 17, 18.5, 18.5, 21.5, 16.5, 21.5, fill=W)
+    elif mode == "boat":
+        rect(8, 7, 15, 12, fill=W)                       # cabin
+        poly(3, 12.5, 21, 12.5, 18, 17.5, 6, 17.5, fill=W)
+        rect(3, 19.5, 21, 20.5, fill=W)                  # water
+    else:  # train, front view
+        poly(8, 3.5, 16, 3.5, 18.5, 6, 18.5, 17, 5.5, 17, 5.5, 6, fill=W)
+        rect(7.5, 6, 16.5, 10.5, fill=B)                 # windscreen
+        rect(7.5, 13, 9.5, 14.5, fill=B)
+        rect(14.5, 13, 16.5, 14.5, fill=B)               # lights
+        poly(7, 17, 9, 17, 6.5, 21.5, 4.5, 21.5, fill=W)
+        poly(15, 17, 17, 17, 19.5, 21.5, 17.5, 21.5, fill=W)
+    return round(24 * u)
+
+
 # ================================================================ widget
 class App(tk.Tk):
     def __init__(self):
@@ -339,14 +465,18 @@ class App(tk.Tk):
         self.bind_mouse(self)
 
         self.grip = tk.Label(self, text="◢", bg=BG, fg="#666", cursor="size_nw_se",
-                             font=("Segoe UI", 9))
+                             font=(UI_FONT, 9))
         self.grip.place(relx=1.0, rely=1.0, anchor="se")
         self.grip.bind("<Button-1>", self._resize_start)
         self.grip.bind("<B1-Motion>", self._resize)
         self.grip.bind("<ButtonRelease-1>", lambda e: self.save_geometry())
         self.place_window()
         try:  # icon for the settings / about windows
-            self.iconbitmap(default=ICON_FILE)
+            if WINDOWS:
+                self.iconbitmap(default=ICON_FILE)
+            else:  # X11 takes no .ico
+                self._icon = tk.PhotoImage(file=ICON_PNG)
+                self.iconphoto(True, self._icon)
         except tk.TclError:
             pass
         if FROZEN:
@@ -469,7 +599,7 @@ class App(tk.Tk):
             f = tk.Frame(self.body, bg=BG)
             top = tk.Frame(f, bg=BG)
             top.pack(fill="x")
-            line = tk.Label(top, bg=BG, fg=FG, font=self.fonts["line"])
+            line = tk.Canvas(top, bg=BG, highlightthickness=0, width=1, height=1)
             line.pack(side="left")
             real = tk.Label(top, bg=BG, fg=FG, font=self.fonts["big"])
             real.pack(side="left", padx=(12, 0))
@@ -481,6 +611,34 @@ class App(tk.Tk):
             detail.pack(fill="x")
             self.rows.append((f, line, real, dly, mins, detail))
         self.bind_mouse(self.body)
+
+    def draw_badges(self, cv, badges):
+        """Each leg as a mode pictogram and its line (in a box where the line has a
+        colour of its own), legs joined by a small '›'."""
+        font = self.fonts["line"]
+        h = font.metrics("linespace") + 2
+        pad, r, x = max(4, h // 4), max(2, h // 8), 0
+        cv.delete("all")
+        for i, (mode, text, box, ink, frame) in enumerate(badges):
+            if i:
+                cv.create_text(x + pad, h / 2, text="›", fill=DIM, font=font, anchor="w")
+                x += font.measure("›") + 2 * pad
+            x += draw_pictogram(cv, mode, x, h) + max(2, h // 6)
+            if box is None and frame is None:  # plain line number
+                cv.create_text(x, h / 2, text=text, fill=ink, font=font, anchor="w")
+                x += font.measure(text)
+                continue
+            w = font.measure(text) + 2 * pad
+            if box is not None and frame is None and \
+                    sum(int(box[k:k + 2], 16) for k in (1, 3, 5)) < 90:
+                frame = "#5A5A5A"  # a black box would vanish on the dark widget
+            pts = [x + r, 0, x + w - r, 0, x + w, 0, x + w, r, x + w, h - r, x + w, h,
+                   x + w - r, h, x + r, h, x, h, x, h - r, x, r, x, 0]
+            cv.create_polygon(pts, smooth=True, fill=box or "", outline=frame or box,
+                              width=1)
+            cv.create_text(x + w / 2, h / 2, text=text, fill=ink, font=font)
+            x += w
+        cv.config(width=x + 1, height=h + 1)
 
     def bind_mouse(self, w):
         if w is getattr(self, "grip", None):
@@ -593,7 +751,7 @@ class App(tk.Tk):
 
     def restart(self):
         if FROZEN:
-            updater.launch_app(sys.executable)
+            updater.launch_app(program_path())
         else:
             import subprocess
             subprocess.Popen([sys.executable, os.path.join(HERE, updater.MAIN_FILE)], cwd=HERE)
@@ -732,7 +890,7 @@ class App(tk.Tk):
                 continue
             c, m = shown[i]
             f.pack(fill="x", pady=(0, 4))
-            line.config(text=c["lines"])
+            self.draw_badges(line, c.get("badges") or [("train", c["lines"], None, FG, None)])
             # the REAL departure time is the headline; the delay sits beside it in red
             real.config(text=f"{c['dep']:%H:%M}", fg=FG if c["live"] else DIM)
             if c["live"] and c["delay"]:
@@ -779,8 +937,9 @@ Pünktli is a small always-on-top window for Swiss public transport. It shows th
 real, live departure time of your next bus, tram or train – not the timetable time \
 with a delay tacked on – and counts down to the moment it actually leaves.
 
-Pick your trips once, tick the routes or lines you care about, and Pünktli appears \
-by itself shortly before you need to go.
+Pick your trips once and tick the routes or lines you care about. Pünktli lists your \
+next trip's departures as soon as it starts, and updates them every minute shortly \
+before you need to go.
 
 Departure times are live predictions from the transport operators. Pünktli shows \
 them as they come; it cannot make your bus punctual.
@@ -799,7 +958,7 @@ class About(tk.Toplevel):
         f = ttk.Frame(self, padding=16)
         f.pack(fill="both", expand=True)
 
-        ttk.Label(f, text=APP_NAME, font=("Segoe UI Semibold", 18)).pack(anchor="w")
+        ttk.Label(f, text=APP_NAME, font=(STRONG[0], 18, STRONG[1])).pack(anchor="w")
         ttk.Label(f, text=f"Version {VERSION}", foreground="#666").pack(anchor="w")
         ttk.Label(f, text=ABOUT_TEXT, wraplength=420, justify="left").pack(anchor="w", pady=(10, 10))
 
@@ -807,7 +966,7 @@ class About(tk.Toplevel):
         self.link(f, f"Contact: {CONTACT}", f"mailto:{CONTACT}")
         ttk.Label(f, text="").pack()
 
-        ttk.Label(f, text="Data sources", font=("Segoe UI", 9, "bold")).pack(anchor="w")
+        ttk.Label(f, text="Data sources", font=(UI_FONT, 9, "bold")).pack(anchor="w")
         self.link(f, "Live departures: transport.opendata.ch", "https://transport.opendata.ch")
         self.link(f, "Stops: opentransportdata.swiss (official service points)",
                   "https://opendata.swiss/en/dataset/service-point-v2")
@@ -932,7 +1091,7 @@ class StopEntry(ttk.Entry):
             self.pop.overrideredirect(True)
             self.pop.attributes("-topmost", True)
             self.lb = tk.Listbox(self.pop, activestyle="dotbox", exportselection=False,
-                                 font=("Segoe UI", 10))
+                                 font=(UI_FONT, 10))
             self.lb.pack(fill="both", expand=True)
             self.lb.bind("<ButtonRelease-1>", lambda e: self.pick_selected())
             self.lb.bind("<Return>", lambda e: self.pick_selected())
@@ -1043,8 +1202,8 @@ class Settings(tk.Toplevel):
         self.swap_btn.grid(row=r - 1, column=2, rowspan=2, sticky="w", padx=(0, 6))
         r += 1
         for k, label in (("time", "I want to leave at (HH:MM)"),
-                         ("before", "Start showing … min before"),
-                         ("after", "Keep showing … min after"),
+                         ("before", "Update live from … min before"),
+                         ("after", "Keep live … min after"),
                          ("walk", "Walk to the stop (min)"),
                          ("buffer", "Orange warning … min before I must go")):
             ttk.Label(form, text=label).grid(row=r, column=0, sticky="w", **pad)
@@ -1063,7 +1222,7 @@ class Settings(tk.Toplevel):
         self.info = ttk.Label(form, text="", foreground="#666")
         self.info.grid(row=r, column=1, sticky="w", **pad)
         r += 1
-        self.watch_label = ttk.Label(form, font=("Segoe UI", 9, "bold"))
+        self.watch_label = ttk.Label(form, font=(UI_FONT, 9, "bold"))
         self.watch_label.grid(row=r, column=0, columnspan=2, sticky="w", padx=6, pady=(10, 3))
         r += 1
         self.routes = ttk.Frame(form)
@@ -1285,7 +1444,7 @@ if __name__ == "__main__":
         except Exception:
             log("update failed, previous version restored: " + traceback.format_exc())
         sys.exit(0)
-    if sys.platform == "win32":
+    if WINDOWS:
         try:  # crisp text and correct positions on scaled (HiDPI) displays
             import ctypes
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
