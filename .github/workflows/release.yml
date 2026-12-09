@@ -121,7 +121,10 @@ jobs:
             dist/Puenktli-*-linux-x64.tar.gz.sha256
 
   publish:
+    # Windows decides; a failed Linux job leaves its files out instead of blocking the
+    # release (the Linux build is newer and less tried). The notes then say so.
     needs: [windows, linux]
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -145,6 +148,10 @@ jobs:
             echo '```'
             echo
             echo "VirusTotal (Puenktli.exe): _add the score here before publishing_"
+            if [ "${{ needs.linux.result }}" != "success" ]; then
+              echo
+              echo "**Linux build failed in CI: no Linux download in this release.**"
+            fi
           } > notes.md
           if ! gh release view "$TAG" > /dev/null 2>&1; then
             gh release create "$TAG" --title "Pünktli $v" --generate-notes --notes-file notes.md --draft

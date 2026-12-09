@@ -49,8 +49,20 @@ These run for the first time on GitHub.
 4. In the draft:
    - upload `Puenktli.exe` from the release zip to VirusTotal and add its score;
    - then publish. Installed copies only see published releases.
-5. If a Linux job fails, the Windows part is not affected. Fix it, then re-run the
-   Release workflow by hand ("Run workflow" with tag `v0.3.0`).
+5. **If the Linux job fails,** the draft is still made with the Windows files, and its
+   notes say Linux is missing. You can publish that and fix Linux in 0.3.1. Or fix it
+   now and move the tag to the fix while the release is still a draft:
+   ```
+   git tag -f v0.3.0 && git push -f origin v0.3.0
+   ```
+   This rebuilds from the fixed commit. Re-running the old run would rebuild the old
+   commit. If the **Windows** job fails, no draft is made.
+6. The SHA-256 values above are from the local build. CI's will differ, and only CI's
+   count; they are in the draft's notes.
+
+GitHub had three README edits (made on the website) that this PC didn't have. They
+are merged into the branch (`a4fbbd5`), so `main` fast-forwards and the push in
+step 2 works.
 
 ---
 
