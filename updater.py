@@ -90,12 +90,26 @@ EXE_NAME = "Puenktli.exe"
 
 
 def latest_release(repo):
-    """(version, download url) of the newest release's Windows zip."""
+    """(version, {"zip": url, "sha256": url}) of the newest release's Windows zip.
+    The release must carry <zip name>.sha256 next to the zip (CI publishes both)."""
     data = json.loads(_get(f"https://api.github.com/repos/{repo}/releases/latest", timeout=15))
-    asset = next((a for a in data.get("assets", []) if a["name"].lower().endswith(".zip")), None)
-    if asset is None:
+    assets = {a["name"]: a["browser_download_url"] for a in data.get("assets", [])}
+    zip_name = next((n for n in assets if n.lower().endswith(".zip")), None)
+    if zip_name is None:
         raise ValueError("the latest release has no .zip attached")
-    return data["tag_name"].lstrip("vV"), asset["browser_download_url"]
+    if zip_name + ".sha256" not in assets:
+        raise ValueError("the latest release has no checksum (.sha256) for its zip")
+    return data["tag_name"].lstrip("vV"), {"zip": assets[zip_name],
+                                           "sha256": assets[zip_name + ".sha256"]}
+
+
+def verify_sha256(data, checksum_file):
+    """checksum_file is the text of a .sha256 file: "<hex digest>  <file name>"."""
+    import hashlib
+    expected = checksum_file.split()[0].lower() if checksum_file.split() else ""
+    actual = hashlib.sha256(data).hexdigest()
+    if len(expected) != 64 or actual != expected:
+        raise ValueError("the download does not match its SHA-256 checksum; nothing was changed")
 
 
 def _app_root(folder):
@@ -106,13 +120,14 @@ def _app_root(folder):
     return None
 
 
-def stage_update(url, app_dir):
-    """Download and unpack the release next to app_dir. Returns the new app's folder."""
+def stage_update(asset, app_dir):
+    """Download, verify and unpack the release next to app_dir. Returns the new app's folder."""
     parent = os.path.dirname(os.path.abspath(app_dir))
     if not os.access(parent, os.W_OK):
         raise PermissionError(f"Pünktli can't write to {parent}; move the Pünktli "
                               "folder somewhere of your own (e.g. Documents) and retry")
-    data = _get(url, timeout=600)
+    data = _get(asset["zip"], timeout=600)
+    verify_sha256(data, _get(asset["sha256"], timeout=30).decode("utf-8", "replace"))
     staging = app_dir + ".new"
     shutil.rmtree(staging, ignore_errors=True)
     with zipfile.ZipFile(io.BytesIO(data)) as z:

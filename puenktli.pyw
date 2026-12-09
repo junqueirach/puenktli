@@ -846,8 +846,8 @@ class About(tk.Toplevel):
         self.check_btn.state(["disabled"])
         self.say("Downloading and installing…")
         if FROZEN:
-            url = self.download_url
-            self.app.run_bg(lambda: updater.stage_update(url, APP_DIR), self.installed)
+            asset = self.download_url
+            self.app.run_bg(lambda: updater.stage_update(asset, APP_DIR), self.installed)
         else:
             self.app.run_bg(lambda: updater.install(GITHUB_REPO, HERE), self.installed)
 

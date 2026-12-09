@@ -13,6 +13,7 @@ A tiny always-on-top desktop window for Swiss public transport that shows the
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![Data](https://img.shields.io/badge/data-transport.opendata.ch-red)
+[![Release build](https://github.com/junqueirach/puenktli/actions/workflows/release.yml/badge.svg)](https://github.com/junqueirach/puenktli/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 <img src="docs/widget-board.png" alt="Pünktli showing live tram departures at Zürich Bellevue" width="370">
@@ -174,11 +175,14 @@ goes wrong, the previous version is put back. Your settings are never touched.
 <summary><b>For maintainers: publishing an update</b></summary>
 
 1. Commit your changes and raise the number in `VERSION` (e.g. `0.2.0` → `0.3.0`).
-2. Build: `python tools/build_exe.py`. This creates `dist/Puenktli-<version>-windows.zip`.
-3. Push to `main`, then create a GitHub Release tagged `v<version>` and attach the zip.
+2. Push to `main`, then push a matching tag: `git tag v0.3.0 && git push origin v0.3.0`.
+3. The **Release** workflow builds the Windows app on GitHub, checks that it starts,
+   and attaches `Puenktli-<version>-windows.zip` plus its `.sha256` checksum to the
+   release for that tag. Review the release notes and publish it.
 
-The Windows app updates from the latest release's zip; copies run from source
-compare `VERSION` on `main`. The repository must stay public.
+The Windows app updates from the latest release's zip and refuses a download whose
+SHA-256 doesn't match. Copies run from source compare `VERSION` on `main`.
+To build locally instead: `python tools/build_exe.py`. The repository must stay public.
 
 </details>
 
@@ -227,6 +231,7 @@ assets/               icon files
 data/stops.json       offline stop list for autocomplete
 tools/build_stops.py  rebuilds the stop list from official data
 tools/build_exe.py    builds the Windows app and release zip
+.github/workflows/    CI: builds and attaches release files on each v* tag
 docs/                 screenshots
 ```
 
