@@ -155,6 +155,9 @@ VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
   - window after 0.9–1.4 s, against 2.1–11.6 s for the 0.2.0 PyInstaller build;
   - the 0.2.0 → 0.3.0 handover (`--apply-update`) swapped the folder, started the new
     version and cleaned up `.new` / `.old`;
+  - the real `Puenktli-0.3.0-windows.zip` from `tools/build_exe.py` (21.2 MB) went
+    through **0.2.0's own** `stage_update`: checksum verified, layout accepted; then the
+    handover ran as above;
   - nothing in app.log.
 - Still to do at release: the VirusTotal score of the CI-built exe.
 
