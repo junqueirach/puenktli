@@ -4,7 +4,7 @@
 
 # Pünktli
 
-**Know when your bus *really* leaves.**
+**Know when your bus/train/tram *really* leaves.**
 
 A tiny always-on-top desktop window for Swiss public transport that shows the
 **real, live departure time** of your next bus, tram or train, and tells you when to leave.
@@ -24,12 +24,12 @@ A tiny always-on-top desktop window for Swiss public transport that shows the
 
 ## Why Pünktli?
 
-Because my bus is **always late**. Zürich traffic jams see to that. And I'd rather
+Because my bus is **always late** (thank you traffic jams). And I'd rather
 not freeze to death at the bus stop waiting for it.
 
 Timetable apps show you **`18:09 +11`**: the scheduled time, with the delay tacked on.
 You still have to do the maths, open the app again, and guess when to really walk out
-the door.
+the door. And you need to keep updating it to see real time info.
 
 I wanted a **small window in the corner of my screen** that just tells me the truth:
 
