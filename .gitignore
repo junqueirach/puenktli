@@ -1,0 +1,8 @@
+# personal settings (your stops, times, window position) and logs
+config.json
+app.log
+__pycache__/
+*.pyc
+
+# updater backups
+.backup/

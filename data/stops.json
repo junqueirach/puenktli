@@ -1,0 +1,13118 @@
+{
+"cantons": [
+"ZH"
+],
+"source": "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/64456f8b-87d0-4230-a024-668485888332/download/actual-date-swiss-service-point.csv",
+"stops": [
+{
+"name": "Aathal",
+"id": "8503124",
+"modes": "train"
+},
+{
+"name": "Aathal, Bahnhof",
+"id": "8595395",
+"modes": "bus"
+},
+{
+"name": "Aathal, Zürichstrasse",
+"id": "8510933",
+"modes": "bus"
+},
+{
+"name": "Adetswil, Frowiesstrasse",
+"id": "8575988",
+"modes": "bus"
+},
+{
+"name": "Adetswil, Sunneberg",
+"id": "8503622",
+"modes": "bus"
+},
+{
+"name": "Adlikon b. Andelfingen",
+"id": "8587717",
+"modes": "bus"
+},
+{
+"name": "Adlikon b. R., Dorf",
+"id": "8576253",
+"modes": "bus"
+},
+{
+"name": "Adlikon b. R., Leematten",
+"id": "8590462",
+"modes": "bus"
+},
+{
+"name": "Adlikon b. R., Pächterried",
+"id": "8590461",
+"modes": "bus"
+},
+{
+"name": "Adlikon b. R., Sonnhalde",
+"id": "8576255",
+"modes": "bus"
+},
+{
+"name": "Adlikon b. R., Sonnhalde West",
+"id": "8576256",
+"modes": "bus"
+},
+{
+"name": "Adlikon b. R., Ziegelhütte",
+"id": "8576281",
+"modes": "bus"
+},
+{
+"name": "Adliswil",
+"id": "8503096",
+"modes": "train"
+},
+{
+"name": "Adliswil (Luftseilbahnstation)",
+"id": "8503082",
+"modes": "cable_car"
+},
+{
+"name": "Adliswil, Ahornweg",
+"id": "8590476",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Badstrasse",
+"id": "8590463",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Bahnhof",
+"id": "8590464",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Baldernstrasse",
+"id": "8590471",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Bodenacker",
+"id": "8590466",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Büchel",
+"id": "8590467",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Dietlimoos",
+"id": "8506549",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Feldblumenstrasse",
+"id": "8590469",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Friedhof",
+"id": "8590470",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Grundstrasse",
+"id": "8595717",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Grüt",
+"id": "8590472",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Hofackerstrasse",
+"id": "8590473",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Krone",
+"id": "8590474",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Landolt-Junker-Str.",
+"id": "8590475",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Moos",
+"id": "8590477",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Poststrasse",
+"id": "8590478",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Rifertstrasse",
+"id": "8590480",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Rütistrasse/Wacht",
+"id": "8590481",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Schulhaus Kopfholz",
+"id": "8590482",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Sihlau",
+"id": "8511413",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Sood",
+"id": "8511412",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Sunnau",
+"id": "8506636",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Tiefacker",
+"id": "8590484",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Tobelhof",
+"id": "8590485",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Wanneten-/Haldenstr.",
+"id": "8590486",
+"modes": "bus"
+},
+{
+"name": "Adliswil, Zopf",
+"id": "8590479",
+"modes": "bus"
+},
+{
+"name": "Aesch (Neftenbach)",
+"id": "8573680",
+"modes": "bus"
+},
+{
+"name": "Aesch ZH, Gemeindehaus",
+"id": "8502876",
+"modes": "bus"
+},
+{
+"name": "Aesch ZH, Heligenmattstrasse",
+"id": "8583755",
+"modes": "bus"
+},
+{
+"name": "Aesch bei Maur, Hellstrasse",
+"id": "8512137",
+"modes": "bus"
+},
+{
+"name": "Aesch bei Maur, Im Brünneli",
+"id": "8590487",
+"modes": "bus"
+},
+{
+"name": "Aesch bei Maur, Zollingerheim",
+"id": "8590488",
+"modes": "bus"
+},
+{
+"name": "Aeugst a.A., Dorf",
+"id": "8502771",
+"modes": "bus"
+},
+{
+"name": "Aeugst a.A., Grossacher",
+"id": "8583047",
+"modes": "bus"
+},
+{
+"name": "Aeugst a.A., Höchweg",
+"id": "8573733",
+"modes": "bus"
+},
+{
+"name": "Aeugstertal, Kloster",
+"id": "8503697",
+"modes": "bus"
+},
+{
+"name": "Aeugstertal, Landhus",
+"id": "8573717",
+"modes": "bus"
+},
+{
+"name": "Aeugstertal, Müliberg",
+"id": "8573732",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Bahnhof",
+"id": "8573178",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Bezirksspital",
+"id": "8580268",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Blitzgbach",
+"id": "8582723",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Friedhof",
+"id": "8581015",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Kronenplatz",
+"id": "8502953",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Lilienberg",
+"id": "8573734",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Lindenmoos",
+"id": "8557097",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Moosbach",
+"id": "8583890",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Stigeli",
+"id": "8502574",
+"modes": "bus"
+},
+{
+"name": "Affoltern a.A., Weinberg",
+"id": "8582763",
+"modes": "bus"
+},
+{
+"name": "Affoltern am Albis",
+"id": "8502224",
+"modes": "train"
+},
+{
+"name": "Agasul",
+"id": "8575930",
+"modes": "bus"
+},
+{
+"name": "Airside Center",
+"id": "8531480",
+"modes": "cable_railway"
+},
+{
+"name": "Altikon, Brückenwaage",
+"id": "8576302",
+"modes": "bus"
+},
+{
+"name": "Altikon, Herten",
+"id": "8582021",
+"modes": "bus"
+},
+{
+"name": "Andelfingen",
+"id": "8506047",
+"modes": "train"
+},
+{
+"name": "Andelfingen, Bahnhof",
+"id": "8573196",
+"modes": "bus"
+},
+{
+"name": "Andelfingen, Thurbrücke Alten",
+"id": "8512143",
+"modes": "bus"
+},
+{
+"name": "Au ZH",
+"id": "8503205",
+"modes": "train"
+},
+{
+"name": "Au ZH, Alte Landstrasse",
+"id": "8590489",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Appital",
+"id": "8590490",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Aubrücke",
+"id": "8590491",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Austrasse",
+"id": "8590492",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Bahnhof",
+"id": "8590493",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Grundstein",
+"id": "8590494",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Gwad",
+"id": "8590495",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Moosacher",
+"id": "8590496",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Naglikonerweg",
+"id": "8590497",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Schützenhaus",
+"id": "8590498",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Seeguet",
+"id": "8590499",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Stoffelstrasse",
+"id": "8590500",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Strandbad",
+"id": "8590501",
+"modes": "bus"
+},
+{
+"name": "Au ZH, Unter Ort",
+"id": "8590502",
+"modes": "bus"
+},
+{
+"name": "Auslikon, Ober Balm",
+"id": "8595261",
+"modes": "bus"
+},
+{
+"name": "Auslikon, Schulhausstrasse",
+"id": "8583486",
+"modes": "bus"
+},
+{
+"name": "Bachenbülach, Bramenländli",
+"id": "8580619",
+"modes": "bus"
+},
+{
+"name": "Bachenbülach, Bramenstrasse",
+"id": "8580620",
+"modes": "bus"
+},
+{
+"name": "Bachenbülach, Schmiede",
+"id": "8573206",
+"modes": "bus"
+},
+{
+"name": "Bachenbülach, alte Post",
+"id": "8503781",
+"modes": "bus"
+},
+{
+"name": "Bachs, Alt-Bachs",
+"id": "8573268",
+"modes": "bus"
+},
+{
+"name": "Bachs, Milchhütte",
+"id": "8573269",
+"modes": "bus"
+},
+{
+"name": "Bachs, Neu-Bachs",
+"id": "8573270",
+"modes": "bus"
+},
+{
+"name": "Bachs, Weiherbach",
+"id": "8573271",
+"modes": "bus"
+},
+{
+"name": "Baltenswil",
+"id": "8588313",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf",
+"id": "8503307",
+"modes": "train"
+},
+{
+"name": "Bassersdorf, Bahnhof",
+"id": "8503700",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Bahnhof Süd",
+"id": "8510517",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Bächli",
+"id": "8588317",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Chlupfgasse",
+"id": "8590503",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Dietlikonerstr.",
+"id": "8588316",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Gemeindehaus",
+"id": "8576161",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Grindel",
+"id": "8588315",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Löwen",
+"id": "8576160",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Rietli",
+"id": "8576163",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Schmitte",
+"id": "8576159",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Sportanlage",
+"id": "8596100",
+"modes": "bus"
+},
+{
+"name": "Bassersdorf, Talgüetli",
+"id": "8576158",
+"modes": "bus"
+},
+{
+"name": "Bauma",
+"id": "8503134",
+"modes": "train"
+},
+{
+"name": "Bauma, Bahnhof",
+"id": "8573278",
+"modes": "bus"
+},
+{
+"name": "Bauma, Dorfmitti",
+"id": "8575993",
+"modes": "bus"
+},
+{
+"name": "Bauma, Giesserei",
+"id": "8575992",
+"modes": "bus"
+},
+{
+"name": "Bauma, Holderbaum",
+"id": "8587931",
+"modes": "bus"
+},
+{
+"name": "Bauma, Hörnen",
+"id": "8573279",
+"modes": "bus"
+},
+{
+"name": "Bauma, Lipperschwändi",
+"id": "8587932",
+"modes": "bus"
+},
+{
+"name": "Bauma, Musterplatz",
+"id": "8573281",
+"modes": "bus"
+},
+{
+"name": "Bauma, Schindlet",
+"id": "8573280",
+"modes": "bus"
+},
+{
+"name": "Bauma, Seewadel",
+"id": "8511744",
+"modes": "bus"
+},
+{
+"name": "Bauma, Widen",
+"id": "8573548",
+"modes": "bus"
+},
+{
+"name": "Benglen, Bodenacher",
+"id": "8591825",
+"modes": "bus"
+},
+{
+"name": "Benglen, Gerlisbrunnen",
+"id": "8590504",
+"modes": "bus"
+},
+{
+"name": "Benglen, Langwis",
+"id": "8594249",
+"modes": "bus"
+},
+{
+"name": "Benken ZH, Dorf",
+"id": "8503952",
+"modes": "bus"
+},
+{
+"name": "Berg am Irchel",
+"id": "8573688",
+"modes": "bus"
+},
+{
+"name": "Bergfrieden",
+"id": "8502270",
+"modes": "train"
+},
+{
+"name": "Bertschikon b. G., Dorf",
+"id": "8503267",
+"modes": "bus"
+},
+{
+"name": "Bertschikon b. G., Müselacher",
+"id": "8575981",
+"modes": "bus"
+},
+{
+"name": "Bertschikon bei Attikon",
+"id": "8587004",
+"modes": "bus"
+},
+{
+"name": "Binz bei Maur, Bautacher",
+"id": "8594250",
+"modes": "bus"
+},
+{
+"name": "Binz bei Maur, Fridlimatt",
+"id": "8590505",
+"modes": "bus"
+},
+{
+"name": "Binz bei Maur, Gassacher",
+"id": "8591826",
+"modes": "bus"
+},
+{
+"name": "Binz bei Maur, Twäracher",
+"id": "8596005",
+"modes": "bus"
+},
+{
+"name": "Birchwil (Nürensdorf)",
+"id": "8576168",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH",
+"id": "8502221",
+"modes": "train"
+},
+{
+"name": "Birmensdorf ZH, Aescherstrasse",
+"id": "8573719",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Altenberg",
+"id": "8572595",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Bahnhof",
+"id": "8573718",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Bahnhof Süd",
+"id": "8583870",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Landikon Bach",
+"id": "8503551",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Landikon Dorf",
+"id": "8583731",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Obere Risi",
+"id": "8503579",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Ristet",
+"id": "8583214",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Sternen/WSL",
+"id": "8503578",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Untere Risi",
+"id": "8503698",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Weissenbrunnen",
+"id": "8582752",
+"modes": "bus"
+},
+{
+"name": "Birmensdorf ZH, Zentrum",
+"id": "8502950",
+"modes": "bus"
+},
+{
+"name": "Bisikon, Dorf",
+"id": "8503351",
+"modes": "bus"
+},
+{
+"name": "Bonstetten, Dorfplatz",
+"id": "8502885",
+"modes": "bus"
+},
+{
+"name": "Bonstetten, Dorfstrasse",
+"id": "8583805",
+"modes": "bus"
+},
+{
+"name": "Bonstetten, Isenbach",
+"id": "8573729",
+"modes": "bus"
+},
+{
+"name": "Bonstetten, Lärchenhof",
+"id": "8573730",
+"modes": "bus"
+},
+{
+"name": "Bonstetten, Lätten",
+"id": "8581666",
+"modes": "bus"
+},
+{
+"name": "Bonstetten, Sunnenberg",
+"id": "8579991",
+"modes": "bus"
+},
+{
+"name": "Bonstetten-Wettswil",
+"id": "8502222",
+"modes": "train"
+},
+{
+"name": "Bonstetten-Wettswil, Bahnhof",
+"id": "8573726",
+"modes": "bus"
+},
+{
+"name": "Boppelsen, Dorf",
+"id": "8576238",
+"modes": "bus"
+},
+{
+"name": "Boppelsen, Hand",
+"id": "8576239",
+"modes": "bus"
+},
+{
+"name": "Breite b. N'dorf, W'thurerstr.",
+"id": "8576173",
+"modes": "bus"
+},
+{
+"name": "Breite b. N'dorf,Grünenwaldstr",
+"id": "8576172",
+"modes": "bus"
+},
+{
+"name": "Breite b. Nürensdorf, Sternen",
+"id": "8576171",
+"modes": "bus"
+},
+{
+"name": "Brütten, Harossen",
+"id": "8576176",
+"modes": "bus"
+},
+{
+"name": "Brütten, Hofacher",
+"id": "8576174",
+"modes": "bus"
+},
+{
+"name": "Brütten, Zelgli",
+"id": "8590506",
+"modes": "bus"
+},
+{
+"name": "Brütten, Zentrum",
+"id": "8506960",
+"modes": "bus"
+},
+{
+"name": "Brüttisellen, Gemeindehaus",
+"id": "8510277",
+"modes": "bus"
+},
+{
+"name": "Brüttisellen, Gsellhof",
+"id": "8590507",
+"modes": "bus"
+},
+{
+"name": "Brüttisellen, Haldenbrücke",
+"id": "8590508",
+"modes": "bus"
+},
+{
+"name": "Brüttisellen, Neuwisen",
+"id": "8594338",
+"modes": "bus"
+},
+{
+"name": "Brüttisellen, Ob. Wangenstr.",
+"id": "8588318",
+"modes": "bus"
+},
+{
+"name": "Brüttisellen, Zentrum",
+"id": "8588319",
+"modes": "bus"
+},
+{
+"name": "Bubikon",
+"id": "8503122",
+"modes": "train"
+},
+{
+"name": "Bubikon, Bad Kämmoos",
+"id": "8503161",
+"modes": "bus"
+},
+{
+"name": "Bubikon, Bahnhof",
+"id": "8576102",
+"modes": "bus"
+},
+{
+"name": "Bubikon, Bahnhof Nord",
+"id": "8512393",
+"modes": "bus"
+},
+{
+"name": "Bubikon, Dorf",
+"id": "8503195",
+"modes": "bus"
+},
+{
+"name": "Bubikon, Platte",
+"id": "8587963",
+"modes": "bus"
+},
+{
+"name": "Bubikon, Ritterhaus",
+"id": "8503159",
+"modes": "bus"
+},
+{
+"name": "Bubikon, Tafleten",
+"id": "8576068",
+"modes": "bus"
+},
+{
+"name": "Bubikon, Wihalde",
+"id": "8576052",
+"modes": "bus"
+},
+{
+"name": "Buch am Irchel, Bebikon",
+"id": "8557081",
+"modes": "bus"
+},
+{
+"name": "Buch am Irchel, Desibach",
+"id": "8573682",
+"modes": "bus"
+},
+{
+"name": "Buch am Irchel, Irchelhof",
+"id": "8580691",
+"modes": "bus"
+},
+{
+"name": "Buch am Irchel, Oberbuch",
+"id": "8573684",
+"modes": "bus"
+},
+{
+"name": "Buch am Irchel, Sägerei",
+"id": "8573683",
+"modes": "bus"
+},
+{
+"name": "Buch am Irchel, Unterbuch",
+"id": "8573685",
+"modes": "bus"
+},
+{
+"name": "Buch am Irchel, Wiler",
+"id": "8573686",
+"modes": "bus"
+},
+{
+"name": "Buchs ZH, Furttalstrasse",
+"id": "8595356",
+"modes": "bus"
+},
+{
+"name": "Buchs ZH, Industrie",
+"id": "8576277",
+"modes": "bus"
+},
+{
+"name": "Buchs ZH, Linde",
+"id": "8576258",
+"modes": "bus"
+},
+{
+"name": "Buchs ZH, Petermoos",
+"id": "8576257",
+"modes": "bus"
+},
+{
+"name": "Buchs ZH, Post",
+"id": "8576259",
+"modes": "bus"
+},
+{
+"name": "Buchs-Dällikon",
+"id": "8503527",
+"modes": "train"
+},
+{
+"name": "Buchs-Dällikon, Bahnhof",
+"id": "8576260",
+"modes": "bus"
+},
+{
+"name": "Burghalden",
+"id": "8503287",
+"modes": "train"
+},
+{
+"name": "Bänk (Dägerlen), Hanfland",
+"id": "8583415",
+"modes": "bus"
+},
+{
+"name": "Bäretswil",
+"id": "8503132",
+"modes": "train"
+},
+{
+"name": "Bäretswil, Bahnhof",
+"id": "8575987",
+"modes": "bus"
+},
+{
+"name": "Bäretswil, Bussental",
+"id": "8503219",
+"modes": "bus"
+},
+{
+"name": "Bäretswil, Bärenplatz",
+"id": "8575986",
+"modes": "bus"
+},
+{
+"name": "Bäretswil, Eishalle",
+"id": "8575984",
+"modes": "bus"
+},
+{
+"name": "Bäretswil, Gemeindehaus",
+"id": "8587681",
+"modes": "bus"
+},
+{
+"name": "Bäretswil, Oberdorf",
+"id": "8575985",
+"modes": "bus"
+},
+{
+"name": "Bülach",
+"id": "8503400",
+"modes": "train"
+},
+{
+"name": "Bülach, Bahnhof",
+"id": "8503702",
+"modes": "bus"
+},
+{
+"name": "Bülach, Bahnhof Ost",
+"id": "8580622",
+"modes": "bus"
+},
+{
+"name": "Bülach, Berglistrasse",
+"id": "8580635",
+"modes": "bus"
+},
+{
+"name": "Bülach, Berufswahlschule",
+"id": "8581965",
+"modes": "bus"
+},
+{
+"name": "Bülach, Cholplatz",
+"id": "8582739",
+"modes": "bus"
+},
+{
+"name": "Bülach, Einkaufszentrum Süd",
+"id": "8582005",
+"modes": "bus"
+},
+{
+"name": "Bülach, Gewerbehaus",
+"id": "8580583",
+"modes": "bus"
+},
+{
+"name": "Bülach, Glasi",
+"id": "8511312",
+"modes": "bus"
+},
+{
+"name": "Bülach, Grampenweg",
+"id": "8581780",
+"modes": "bus"
+},
+{
+"name": "Bülach, Güterbahnhof",
+"id": "8580636",
+"modes": "bus"
+},
+{
+"name": "Bülach, Hinterbirch",
+"id": "8573255",
+"modes": "bus"
+},
+{
+"name": "Bülach, Hirslen",
+"id": "8573254",
+"modes": "bus"
+},
+{
+"name": "Bülach, Hohfuri",
+"id": "8580626",
+"modes": "bus"
+},
+{
+"name": "Bülach, Kaffeestrasse",
+"id": "8580617",
+"modes": "bus"
+},
+{
+"name": "Bülach, Kantonsschule",
+"id": "8503856",
+"modes": "bus"
+},
+{
+"name": "Bülach, Kaserne",
+"id": "8503771",
+"modes": "bus"
+},
+{
+"name": "Bülach, Kreuzstrasse",
+"id": "8580621",
+"modes": "bus"
+},
+{
+"name": "Bülach, Mettmenriet",
+"id": "8503772",
+"modes": "bus"
+},
+{
+"name": "Bülach, Moritz-Meyer-Weg",
+"id": "8580632",
+"modes": "bus"
+},
+{
+"name": "Bülach, Niederflachs",
+"id": "8573259",
+"modes": "bus"
+},
+{
+"name": "Bülach, Obere Frohalde",
+"id": "8580628",
+"modes": "bus"
+},
+{
+"name": "Bülach, Pfarrgässli",
+"id": "8557119",
+"modes": "bus"
+},
+{
+"name": "Bülach, Schuemacher",
+"id": "8580625",
+"modes": "bus"
+},
+{
+"name": "Bülach, Soliboden",
+"id": "8580623",
+"modes": "bus"
+},
+{
+"name": "Bülach, Soligänter",
+"id": "8580624",
+"modes": "bus"
+},
+{
+"name": "Bülach, Sonnenhof",
+"id": "8573257",
+"modes": "bus"
+},
+{
+"name": "Bülach, Spital",
+"id": "8573256",
+"modes": "bus"
+},
+{
+"name": "Bülach, Stadthalle",
+"id": "8580614",
+"modes": "bus"
+},
+{
+"name": "Bülach, Stubenchlaus",
+"id": "8580630",
+"modes": "bus"
+},
+{
+"name": "Bülach, Tiefengasse",
+"id": "8580615",
+"modes": "bus"
+},
+{
+"name": "Bülach, Untere Frohalde",
+"id": "8580629",
+"modes": "bus"
+},
+{
+"name": "Bülach, Untertor",
+"id": "8503850",
+"modes": "bus"
+},
+{
+"name": "Bülach, Witenwisen",
+"id": "8580631",
+"modes": "bus"
+},
+{
+"name": "Dachsen",
+"id": "8506049",
+"modes": "train"
+},
+{
+"name": "Dachsen, Bahnhof",
+"id": "8573455",
+"modes": "bus"
+},
+{
+"name": "Dachsen, Lindenstrasse",
+"id": "8573454",
+"modes": "bus"
+},
+{
+"name": "Dettenried",
+"id": "8575932",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf",
+"id": "8503315",
+"modes": "train"
+},
+{
+"name": "Dielsdorf, Altmoos",
+"id": "8576282",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf, Bahnhof",
+"id": "8573277",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf, Bezirksgebäude",
+"id": "8576285",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf, Dorfzentrum",
+"id": "8576283",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf, Erlen",
+"id": "8573265",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf, Gesundheitszentrum",
+"id": "8596003",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf, Ruchwiesen",
+"id": "8594552",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf, Spitalstrasse",
+"id": "8576286",
+"modes": "bus"
+},
+{
+"name": "Dielsdorf, Wehntalerstrasse",
+"id": "8573276",
+"modes": "bus"
+},
+{
+"name": "Dietikon",
+"id": "8503508",
+"modes": "train"
+},
+{
+"name": "Dietikon Schöneggstrasse",
+"id": "8517376",
+"modes": "train"
+},
+{
+"name": "Dietikon Stoffelbach",
+"id": "8502186",
+"modes": "train"
+},
+{
+"name": "Dietikon, Bahnhof",
+"id": "8587020",
+"modes": "bus,tram"
+},
+{
+"name": "Dietikon, Bahnhofstrasse",
+"id": "8590217",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Bergfrieden Bahnhof",
+"id": "8511428",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Birmensdorferstrasse",
+"id": "8590512",
+"modes": "bus,tram"
+},
+{
+"name": "Dietikon, Dörfli",
+"id": "8590513",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Gjuchstrasse",
+"id": "8590218",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Gyrhalden",
+"id": "8591893",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Hagackerstrasse",
+"id": "8590515",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Heimstrasse",
+"id": "8595511",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Hofacker",
+"id": "8590517",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Hätschen",
+"id": "8590516",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Kirchplatz",
+"id": "8590219",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Lerzen",
+"id": "8590519",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Lätten",
+"id": "8590518",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Maienweg",
+"id": "8509643",
+"modes": "tram"
+},
+{
+"name": "Dietikon, Marmori-Weiher",
+"id": "8590220",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Moosmatt",
+"id": "8590520",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Niderfeld",
+"id": "8511226",
+"modes": "tram"
+},
+{
+"name": "Dietikon, Oberdorf",
+"id": "8590521",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Oetwilerstrasse",
+"id": "8590222",
+"modes": "bus,tram"
+},
+{
+"name": "Dietikon, Pestalozzi",
+"id": "8590523",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Rapidplatz",
+"id": "8590514",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Schäflibach",
+"id": "8590525",
+"modes": "bus,tram"
+},
+{
+"name": "Dietikon, Schöneggstrasse Bhf",
+"id": "8511431",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Schönenwerd",
+"id": "8590526",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Silbern",
+"id": "8590528",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Sommerau",
+"id": "8590529",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Stadthalle Ost",
+"id": "8590531",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Stadthaus",
+"id": "8590223",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Staffelackerstrasse",
+"id": "8590532",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Stelzenacker",
+"id": "8590533",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Stoffelbach Bahnhof",
+"id": "8511433",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Vorstadt",
+"id": "8590535",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Wasserburg",
+"id": "8509644",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Weidstrasse",
+"id": "8590536",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Weinberg",
+"id": "8590537",
+"modes": "bus"
+},
+{
+"name": "Dietikon, Zentrum",
+"id": "8509645",
+"modes": "bus,tram"
+},
+{
+"name": "Dietlikon",
+"id": "8503306",
+"modes": "train"
+},
+{
+"name": "Dietlikon, Aegert",
+"id": "8590538",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Bahnhof Ost",
+"id": "8511476",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Bahnhof West",
+"id": "8588314",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Brandbachstrasse",
+"id": "8590540",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Dornenstrasse",
+"id": "8590541",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Dübendorferstrasse",
+"id": "8590542",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Fuchshalde",
+"id": "8595073",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Haldensteig",
+"id": "8510516",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Hinentalstrasse",
+"id": "8595074",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Hofwiesen",
+"id": "8590543",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Hörnligraben",
+"id": "8590544",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, In Lampitzäckern",
+"id": "8595075",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Industriestrasse",
+"id": "8590545",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Kath. Kirche",
+"id": "8510515",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Klimmweg",
+"id": "8595076",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Lettenstrasse",
+"id": "8595077",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Lindenstrasse",
+"id": "8595078",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Mäenriet",
+"id": "8505363",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Pünten",
+"id": "8595128",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Rebackerweg",
+"id": "8595129",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Riedenerstrasse",
+"id": "8595080",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Schwimmbad",
+"id": "8590539",
+"modes": "bus"
+},
+{
+"name": "Dietlikon, Zentrum",
+"id": "8595081",
+"modes": "bus"
+},
+{
+"name": "Dinhard",
+"id": "8506021",
+"modes": "train"
+},
+{
+"name": "Dinhard, Bahnhof/Welsikon",
+"id": "8576298",
+"modes": "bus"
+},
+{
+"name": "Dinhard, Gemeindehaus",
+"id": "8587551",
+"modes": "bus"
+},
+{
+"name": "Dinhard, Grüt",
+"id": "8574474",
+"modes": "bus"
+},
+{
+"name": "Dock Midfield",
+"id": "8531481",
+"modes": "cable_railway"
+},
+{
+"name": "Dorf, Gemeindehaus",
+"id": "8506989",
+"modes": "bus"
+},
+{
+"name": "Dägerlen, Berg",
+"id": "8581537",
+"modes": "bus"
+},
+{
+"name": "Dägerlen, Lindenhof",
+"id": "8573700",
+"modes": "bus"
+},
+{
+"name": "Dägerlen, Oberwil",
+"id": "8581536",
+"modes": "bus"
+},
+{
+"name": "Dällikon, Dorf",
+"id": "8576272",
+"modes": "bus"
+},
+{
+"name": "Dällikon, Industrie",
+"id": "8576276",
+"modes": "bus"
+},
+{
+"name": "Dällikon, Seitenacker",
+"id": "8576271",
+"modes": "bus"
+},
+{
+"name": "Dänikon, Gemeindehaus",
+"id": "8576273",
+"modes": "bus"
+},
+{
+"name": "Dänikon, Rotflue",
+"id": "8588094",
+"modes": "bus"
+},
+{
+"name": "Dättlikon",
+"id": "8576149",
+"modes": "bus"
+},
+{
+"name": "Dübendorf",
+"id": "8503128",
+"modes": "train"
+},
+{
+"name": "Dübendorf, Alterszentrum",
+"id": "8590547",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Am Ring",
+"id": "8590561",
+"modes": "tram"
+},
+{
+"name": "Dübendorf, Bahnhof",
+"id": "8587653",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Bahnhof Nord",
+"id": "8590548",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Bauhof",
+"id": "8590549",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Bettlistrasse",
+"id": "8590550",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Branzenäsch",
+"id": "8590551",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Breitibach",
+"id": "8590552",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Chriesmatt",
+"id": "8590553",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, City Center",
+"id": "8590554",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Claridenstrasse",
+"id": "8590555",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, EMPA",
+"id": "8590557",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Flugplatz",
+"id": "8590558",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Gfenn",
+"id": "8590559",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Glärnischstrasse",
+"id": "8590562",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Grüzenstrasse",
+"id": "8590563",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Heidenrietstrasse",
+"id": "8590565",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Hochbord Nord",
+"id": "8594261",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Hochbord Süd",
+"id": "8596113",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Hoffnung",
+"id": "8590566",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Högler",
+"id": "8590567",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Im Grund",
+"id": "8590568",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Innovationspark",
+"id": "8590556",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Kirche Wil",
+"id": "8590570",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Kreuzbühl",
+"id": "8590571",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Kunsteisbahn",
+"id": "8590573",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Kämmaten",
+"id": "8590569",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Lindenbühl",
+"id": "8590574",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Lindenplatz",
+"id": "8590575",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Meiershofstrasse",
+"id": "8590576",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Memphis",
+"id": "8590577",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Neugut Süd",
+"id": "8590579",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Post",
+"id": "8590580",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Raubbühl",
+"id": "8590581",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Ringstrasse",
+"id": "8590582",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Ringwiesen",
+"id": "8590583",
+"modes": "tram"
+},
+{
+"name": "Dübendorf, Schossacher",
+"id": "8590584",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Schwimmbad",
+"id": "8590586",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Sonnenberg",
+"id": "8590587",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Sonnental",
+"id": "8590588",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Sport Heerenschürli",
+"id": "8590510",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Stadthaus",
+"id": "8590589",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Sunnhalde",
+"id": "8590590",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Unterdorf",
+"id": "8590591",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Wasserfurren",
+"id": "8590592",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Zelglistrasse",
+"id": "8590593",
+"modes": "bus"
+},
+{
+"name": "Dübendorf, Zwinggarten",
+"id": "8590594",
+"modes": "bus"
+},
+{
+"name": "Dürnten, Breitenmattstrasse",
+"id": "8576073",
+"modes": "bus"
+},
+{
+"name": "Dürnten, Etzelstrasse",
+"id": "8576070",
+"modes": "bus"
+},
+{
+"name": "Dürnten, J.-C.-Heerstrasse",
+"id": "8576074",
+"modes": "bus"
+},
+{
+"name": "Dürnten, Kirche",
+"id": "8503192",
+"modes": "bus"
+},
+{
+"name": "Dürnten, Langacher",
+"id": "8576071",
+"modes": "bus"
+},
+{
+"name": "Dürnten, Lättenmoos",
+"id": "8594257",
+"modes": "bus"
+},
+{
+"name": "Dürnten, Oberdürnten",
+"id": "8503191",
+"modes": "bus"
+},
+{
+"name": "Dürnten, Rothus",
+"id": "8576069",
+"modes": "bus"
+},
+{
+"name": "Ebertswil, Schulhaus",
+"id": "8502986",
+"modes": "bus"
+},
+{
+"name": "Ebmatingen, Dorf",
+"id": "8591828",
+"modes": "bus"
+},
+{
+"name": "Ebmatingen, Leeacherstrasse",
+"id": "8590596",
+"modes": "bus"
+},
+{
+"name": "Ebmatingen, Looren",
+"id": "8590597",
+"modes": "bus"
+},
+{
+"name": "Effretikon",
+"id": "8503305",
+"modes": "train"
+},
+{
+"name": "Effretikon, Bahnhof",
+"id": "8575918",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Brüttenerstrasse",
+"id": "8588311",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Eselriet",
+"id": "8503370",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Girhalde",
+"id": "8575946",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Kapelle Rikon",
+"id": "8588312",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Langhag",
+"id": "8575940",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Lindenwiese",
+"id": "8575921",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Moosburg",
+"id": "8576135",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Müselacher",
+"id": "8575920",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Oberkempttal",
+"id": "8595082",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Vogelbuckstrasse",
+"id": "8575909",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Wattspitz",
+"id": "8503372",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Weiherstrasse",
+"id": "8595706",
+"modes": "bus"
+},
+{
+"name": "Effretikon, Zentrum",
+"id": "8575919",
+"modes": "bus"
+},
+{
+"name": "Egetswil, Dorf",
+"id": "8590600",
+"modes": "bus"
+},
+{
+"name": "Egg",
+"id": "8503062",
+"modes": "train"
+},
+{
+"name": "Egg, Station",
+"id": "8590601",
+"modes": "bus"
+},
+{
+"name": "Eglisau",
+"id": "8503402",
+"modes": "train"
+},
+{
+"name": "Eglisau bei der Kirche",
+"id": "8530650",
+"modes": "boat"
+},
+{
+"name": "Eglisau, Altersheim",
+"id": "8579942",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Bahnhof",
+"id": "8510939",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Breitistrasse",
+"id": "8583817",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Kaiserhof",
+"id": "8579939",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Oberseglingen",
+"id": "8579937",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Schlafapfelbaum",
+"id": "8579945",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Steinboden",
+"id": "8581796",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Städtli",
+"id": "8583818",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Tössriederen",
+"id": "8579941",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Viehmarkt",
+"id": "8587333",
+"modes": "bus"
+},
+{
+"name": "Eglisau, Wiler",
+"id": "8579944",
+"modes": "bus"
+},
+{
+"name": "Ehrikon",
+"id": "8573514",
+"modes": "bus"
+},
+{
+"name": "Elgg",
+"id": "8506014",
+"modes": "train"
+},
+{
+"name": "Elgg, Bahnhof",
+"id": "8581613",
+"modes": "bus"
+},
+{
+"name": "Elgg, Heurüti",
+"id": "8511682",
+"modes": "bus"
+},
+{
+"name": "Elgg, Meisenplatz",
+"id": "8581612",
+"modes": "bus"
+},
+{
+"name": "Elgg, Post",
+"id": "8582613",
+"modes": "bus"
+},
+{
+"name": "Elgg, Schloss",
+"id": "8583361",
+"modes": "bus"
+},
+{
+"name": "Elgg, Schwimmbad",
+"id": "8511683",
+"modes": "bus"
+},
+{
+"name": "Elgg, Sennhof",
+"id": "8582673",
+"modes": "bus"
+},
+{
+"name": "Elgg, Städtli",
+"id": "8581611",
+"modes": "bus"
+},
+{
+"name": "Elgg, Torweiher",
+"id": "8511684",
+"modes": "bus"
+},
+{
+"name": "Ellikon a. d. Thur, Dorf",
+"id": "8580761",
+"modes": "bus"
+},
+{
+"name": "Ellikon a.R., Altes Schulhaus",
+"id": "8512142",
+"modes": "bus"
+},
+{
+"name": "Ellikon am Rhein",
+"id": "8530652",
+"modes": "boat"
+},
+{
+"name": "Elsau, Bettli",
+"id": "8582789",
+"modes": "bus"
+},
+{
+"name": "Elsau, Bännebrett",
+"id": "8580260",
+"modes": "bus"
+},
+{
+"name": "Elsau, Dorf",
+"id": "8580258",
+"modes": "bus"
+},
+{
+"name": "Elsau, Ebnet",
+"id": "8580257",
+"modes": "bus"
+},
+{
+"name": "Elsau, Melcher",
+"id": "8502600",
+"modes": "bus"
+},
+{
+"name": "Elsau, Pestalozzistrasse",
+"id": "8580256",
+"modes": "bus"
+},
+{
+"name": "Elsau, Sportplatz",
+"id": "8580259",
+"modes": "bus"
+},
+{
+"name": "Elsau, Tolhusen",
+"id": "8580291",
+"modes": "bus"
+},
+{
+"name": "Embrach, Alterszentrum",
+"id": "8573224",
+"modes": "bus"
+},
+{
+"name": "Embrach, Dreispitz",
+"id": "8506892",
+"modes": "bus"
+},
+{
+"name": "Embrach, Embraport",
+"id": "8573222",
+"modes": "bus"
+},
+{
+"name": "Embrach, Gemeindehaus",
+"id": "8506889",
+"modes": "bus"
+},
+{
+"name": "Embrach, Hard",
+"id": "8573221",
+"modes": "bus"
+},
+{
+"name": "Embrach, Illingerweg",
+"id": "8506891",
+"modes": "bus"
+},
+{
+"name": "Embrach, Im Feld",
+"id": "8583052",
+"modes": "bus"
+},
+{
+"name": "Embrach, Oberdorf",
+"id": "8573225",
+"modes": "bus"
+},
+{
+"name": "Embrach, Post",
+"id": "8506897",
+"modes": "bus"
+},
+{
+"name": "Embrach, Zürcherstrasse",
+"id": "8573226",
+"modes": "bus"
+},
+{
+"name": "Embrach-Rorbas",
+"id": "8506041",
+"modes": "train"
+},
+{
+"name": "Embrach-Rorbas, Bahnhof",
+"id": "8573223",
+"modes": "bus"
+},
+{
+"name": "Emmat",
+"id": "8503070",
+"modes": "train"
+},
+{
+"name": "Erlenbach ZH",
+"id": "8503102",
+"modes": "train"
+},
+{
+"name": "Erlenbach ZH (See)",
+"id": "8503659",
+"modes": "boat"
+},
+{
+"name": "Erlenbach ZH, Allmend",
+"id": "8588205",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Alterswohnheim",
+"id": "8587964",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Bahnhof",
+"id": "8587965",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Bahnhofstrasse",
+"id": "8587966",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Chapf",
+"id": "8587968",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Erlenhöhe",
+"id": "8587969",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Föhrenstrasse",
+"id": "8587970",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Im Bindschädler",
+"id": "8587967",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Im Loo",
+"id": "8587971",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Im Streuli",
+"id": "8587972",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Im Vogelsang",
+"id": "8587973",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Pflugstein",
+"id": "8587975",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Rankstrasse",
+"id": "8587976",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Rebstrasse",
+"id": "8587977",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Sandfelsenstr.",
+"id": "8587978",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Schulhaus",
+"id": "8587979",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH, Trottgatter",
+"id": "8587980",
+"modes": "bus"
+},
+{
+"name": "Erlenbach ZH,Kirchgemeindehaus",
+"id": "8587974",
+"modes": "bus"
+},
+{
+"name": "Esslingen",
+"id": "8503060",
+"modes": "train"
+},
+{
+"name": "Esslingen, Bahnhof",
+"id": "8503198",
+"modes": "bus"
+},
+{
+"name": "Esslingen, Lieburg",
+"id": "8503170",
+"modes": "bus"
+},
+{
+"name": "Esslingen, Loogarten",
+"id": "8587497",
+"modes": "bus"
+},
+{
+"name": "Esslingen, Oberesslingen",
+"id": "8503174",
+"modes": "bus"
+},
+{
+"name": "Ettenhausen-Emmetschloo",
+"id": "8503131",
+"modes": "train"
+},
+{
+"name": "Fahrweid, Au",
+"id": "8591829",
+"modes": "bus"
+},
+{
+"name": "Fahrweid, Brunaustrasse",
+"id": "8590602",
+"modes": "bus"
+},
+{
+"name": "Fahrweid, Limmatbrücke",
+"id": "8590603",
+"modes": "bus"
+},
+{
+"name": "Fehraltorf",
+"id": "8503302",
+"modes": "train"
+},
+{
+"name": "Fehraltorf, Am Wildbach",
+"id": "8583767",
+"modes": "bus"
+},
+{
+"name": "Fehraltorf, Bahnhof",
+"id": "8573507",
+"modes": "bus"
+},
+{
+"name": "Fehraltorf, Grundstrasse",
+"id": "8510191",
+"modes": "bus"
+},
+{
+"name": "Fehraltorf, Halden",
+"id": "8573508",
+"modes": "bus"
+},
+{
+"name": "Fehraltorf, Schrännenbrunnen",
+"id": "8579869",
+"modes": "bus"
+},
+{
+"name": "Fehraltorf, Sennerei",
+"id": "8573509",
+"modes": "bus"
+},
+{
+"name": "Fehraltorf, Undermüli",
+"id": "8581564",
+"modes": "bus"
+},
+{
+"name": "Fehraltorf, Zelgli",
+"id": "8573510",
+"modes": "bus"
+},
+{
+"name": "Feldbach",
+"id": "8503109",
+"modes": "train"
+},
+{
+"name": "Feldbach, Bahnhof",
+"id": "8575971",
+"modes": "bus"
+},
+{
+"name": "Feldbach, Viadukt",
+"id": "8575970",
+"modes": "bus"
+},
+{
+"name": "Felsenegg",
+"id": "8503081",
+"modes": "cable_car"
+},
+{
+"name": "Felsenegg, Restaurant",
+"id": "8512577",
+"modes": "bus"
+},
+{
+"name": "Feuerthalen",
+"id": "8503425",
+"modes": "train"
+},
+{
+"name": "Feuerthalen, Bahnhof",
+"id": "8580596",
+"modes": "bus"
+},
+{
+"name": "Feuerthalen, Bahnhofplatz",
+"id": "8510035",
+"modes": "bus"
+},
+{
+"name": "Feuerthalen, Kirchstrasse",
+"id": "8573445",
+"modes": "bus"
+},
+{
+"name": "Feuerthalen, Lindenbuck",
+"id": "8573450",
+"modes": "bus"
+},
+{
+"name": "Feuerthalen, Rhymarkt",
+"id": "8557042",
+"modes": "bus"
+},
+{
+"name": "Feuerthalen, Stumpenboden",
+"id": "8573449",
+"modes": "bus"
+},
+{
+"name": "Feuerthalen, Zentrum Kohlfirst",
+"id": "8503958",
+"modes": "bus"
+},
+{
+"name": "Fischenthal",
+"id": "8503136",
+"modes": "train"
+},
+{
+"name": "Fischenthal, Bahnhof",
+"id": "8587933",
+"modes": "bus"
+},
+{
+"name": "Fischenthal, Fistel",
+"id": "8589281",
+"modes": "bus"
+},
+{
+"name": "Fischenthal, Schmittenbach",
+"id": "8587935",
+"modes": "bus"
+},
+{
+"name": "Flaach, Ellikerbrücke",
+"id": "8512134",
+"modes": "bus"
+},
+{
+"name": "Flaach, Kirche",
+"id": "8583360",
+"modes": "bus"
+},
+{
+"name": "Flaach, Naturzentrum Thurauen",
+"id": "8512149",
+"modes": "bus"
+},
+{
+"name": "Flaach, Oberdorf",
+"id": "8573703",
+"modes": "bus"
+},
+{
+"name": "Flaach, Unterdorf",
+"id": "8581535",
+"modes": "bus"
+},
+{
+"name": "Flaach, Wesenplatz",
+"id": "8506755",
+"modes": "bus"
+},
+{
+"name": "Flaach, Ziegelhütte",
+"id": "8573705",
+"modes": "bus"
+},
+{
+"name": "Flurlingen, AROVA",
+"id": "8503959",
+"modes": "bus"
+},
+{
+"name": "Forch",
+"id": "8503065",
+"modes": "train"
+},
+{
+"name": "Forch, Bahnhof",
+"id": "8590613",
+"modes": "bus"
+},
+{
+"name": "Freienstein, Alte Brücke",
+"id": "8506894",
+"modes": "bus"
+},
+{
+"name": "Freienstein, Breite",
+"id": "8573218",
+"modes": "bus"
+},
+{
+"name": "Freienstein, Dorf",
+"id": "8557039",
+"modes": "bus"
+},
+{
+"name": "Freienstein, Friedhof Federen",
+"id": "8576750",
+"modes": "bus"
+},
+{
+"name": "Freienstein, Wohnschule",
+"id": "8502493",
+"modes": "bus"
+},
+{
+"name": "Freudwil, Im Dörfli",
+"id": "8503988",
+"modes": "bus"
+},
+{
+"name": "Fällanden (See)",
+"id": "8530647",
+"modes": "boat"
+},
+{
+"name": "Fällanden, Bruggacher",
+"id": "8590604",
+"modes": "bus"
+},
+{
+"name": "Fällanden, Eggler",
+"id": "8590605",
+"modes": "bus"
+},
+{
+"name": "Fällanden, Gemeindehaus",
+"id": "8590606",
+"modes": "bus"
+},
+{
+"name": "Fällanden, Industrie",
+"id": "8590607",
+"modes": "bus"
+},
+{
+"name": "Fällanden, Jugendherberge",
+"id": "8590608",
+"modes": "bus"
+},
+{
+"name": "Fällanden, Neuhus",
+"id": "8590609",
+"modes": "bus"
+},
+{
+"name": "Fällanden, Schützenhaus",
+"id": "8590610",
+"modes": "bus"
+},
+{
+"name": "Fällanden, Wigarten",
+"id": "8590611",
+"modes": "bus"
+},
+{
+"name": "Fällanden, Zil",
+"id": "8590612",
+"modes": "bus"
+},
+{
+"name": "Gattikon, Gattikerhof",
+"id": "8573162",
+"modes": "bus"
+},
+{
+"name": "Gattikon, Gattikerhöhe",
+"id": "8573163",
+"modes": "bus"
+},
+{
+"name": "Gattikon, Obstgarten",
+"id": "8502776",
+"modes": "bus"
+},
+{
+"name": "Geroldswil, Dorfstrasse",
+"id": "8590614",
+"modes": "bus"
+},
+{
+"name": "Geroldswil, Grindlen",
+"id": "8590615",
+"modes": "bus"
+},
+{
+"name": "Geroldswil, Schweizäcker",
+"id": "8590616",
+"modes": "bus"
+},
+{
+"name": "Geroldswil, Welbrig",
+"id": "8590617",
+"modes": "bus"
+},
+{
+"name": "Geroldswil, Zentrum",
+"id": "8590618",
+"modes": "bus"
+},
+{
+"name": "Gibswil",
+"id": "8503137",
+"modes": "train"
+},
+{
+"name": "Gibswil, Bahnhof",
+"id": "8587936",
+"modes": "bus"
+},
+{
+"name": "Glanzenberg",
+"id": "8503512",
+"modes": "train"
+},
+{
+"name": "Glanzenberg, Bahnhof",
+"id": "8590619",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg",
+"id": "8503310",
+"modes": "train"
+},
+{
+"name": "Glattbrugg, Bahnhof",
+"id": "8590620",
+"modes": "bus,tram"
+},
+{
+"name": "Glattbrugg, Frohbühlstrasse",
+"id": "8590621",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Giebeleichstrasse",
+"id": "8590622",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Glatthof",
+"id": "8587654",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Halden",
+"id": "8590623",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Lättenwiesen",
+"id": "8590625",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Mode Center TMC",
+"id": "8590627",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Oberhusen",
+"id": "8590628",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Post",
+"id": "8590629",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Riethofstrasse",
+"id": "8580443",
+"modes": "bus"
+},
+{
+"name": "Glattbrugg, Unterriet",
+"id": "8573244",
+"modes": "bus,tram"
+},
+{
+"name": "Glattbrugg, Zentrum",
+"id": "8590631",
+"modes": "bus"
+},
+{
+"name": "Glattfelden",
+"id": "8503401",
+"modes": "train"
+},
+{
+"name": "Glattfelden, Aarüti",
+"id": "8574203",
+"modes": "bus"
+},
+{
+"name": "Glattfelden, Bahnhof",
+"id": "8575955",
+"modes": "bus"
+},
+{
+"name": "Glattfelden, Eichhölzli",
+"id": "8575953",
+"modes": "bus"
+},
+{
+"name": "Glattfelden, Post",
+"id": "8575949",
+"modes": "bus"
+},
+{
+"name": "Glattfelden, Schulhaus Hof",
+"id": "8575952",
+"modes": "bus"
+},
+{
+"name": "Glattfelden, Schwimmbad",
+"id": "8511677",
+"modes": "bus"
+},
+{
+"name": "Glattfelden, Staltigstrasse",
+"id": "8583115",
+"modes": "bus"
+},
+{
+"name": "Glattfelden, Stationsweg",
+"id": "8575954",
+"modes": "bus"
+},
+{
+"name": "Glattpark, Chavez-Allee",
+"id": "8590633",
+"modes": "bus"
+},
+{
+"name": "Glattpark, Glattpark",
+"id": "8591830",
+"modes": "bus,tram"
+},
+{
+"name": "Glattpark, Lindbergh-Allee",
+"id": "8590634",
+"modes": "bus"
+},
+{
+"name": "Glattpark, Lindberghplatz",
+"id": "8590626",
+"modes": "bus,tram"
+},
+{
+"name": "Glattpark, Wright-Strasse",
+"id": "8594185",
+"modes": "bus"
+},
+{
+"name": "Gockhausen, Dorf",
+"id": "8591831",
+"modes": "bus"
+},
+{
+"name": "Gockhausen, Ursprungstrasse",
+"id": "8590635",
+"modes": "bus"
+},
+{
+"name": "Gossau ZH, Ernst-Brugger-Platz",
+"id": "8503181",
+"modes": "bus"
+},
+{
+"name": "Gossau ZH, Mitteldorf",
+"id": "8503392",
+"modes": "bus"
+},
+{
+"name": "Gossau ZH, Moos",
+"id": "8587937",
+"modes": "bus"
+},
+{
+"name": "Gossau ZH, Oberstufe/Altrüti",
+"id": "8576018",
+"modes": "bus"
+},
+{
+"name": "Gossau ZH, Rigistrasse",
+"id": "8575982",
+"modes": "bus"
+},
+{
+"name": "Gossau ZH, Tannenberg",
+"id": "8576016",
+"modes": "bus"
+},
+{
+"name": "Gossau ZH, Unterhofen",
+"id": "8576030",
+"modes": "bus"
+},
+{
+"name": "Gossau ZH, Zentrum",
+"id": "8576017",
+"modes": "bus"
+},
+{
+"name": "Grafstal, Engelacher",
+"id": "8588735",
+"modes": "bus"
+},
+{
+"name": "Grafstal, Oberdorf",
+"id": "8575943",
+"modes": "bus"
+},
+{
+"name": "Grafstal, Thalegg",
+"id": "8503381",
+"modes": "bus"
+},
+{
+"name": "Grafstal, Unterdorf",
+"id": "8503374",
+"modes": "bus"
+},
+{
+"name": "Greifensee (See)",
+"id": "8530648",
+"modes": "boat"
+},
+{
+"name": "Greifensee, Im Hof",
+"id": "8590640",
+"modes": "bus"
+},
+{
+"name": "Greifensee, Im Langacher",
+"id": "8590636",
+"modes": "bus"
+},
+{
+"name": "Greifensee, Pfisterhölzli",
+"id": "8590637",
+"modes": "bus"
+},
+{
+"name": "Greifensee, Städtli",
+"id": "8590638",
+"modes": "bus"
+},
+{
+"name": "Greifensee, Tumigerstrasse",
+"id": "8590639",
+"modes": "bus"
+},
+{
+"name": "Gräslikon",
+"id": "8573687",
+"modes": "bus"
+},
+{
+"name": "Grüenfeld",
+"id": "8503293",
+"modes": "train"
+},
+{
+"name": "Grüningen, Adler",
+"id": "8576037",
+"modes": "bus"
+},
+{
+"name": "Grüningen, Freihof",
+"id": "8576022",
+"modes": "bus"
+},
+{
+"name": "Grüningen, Heispel",
+"id": "8576023",
+"modes": "bus"
+},
+{
+"name": "Grüningen, Im Haufland",
+"id": "8503264",
+"modes": "bus"
+},
+{
+"name": "Grüningen, Station",
+"id": "8503183",
+"modes": "bus"
+},
+{
+"name": "Grüningen, Stedtli",
+"id": "8576021",
+"modes": "bus"
+},
+{
+"name": "Grüt (Gossau ZH), Bönler",
+"id": "8587985",
+"modes": "bus"
+},
+{
+"name": "Grüt (Gossau ZH), Dorf",
+"id": "8503180",
+"modes": "bus"
+},
+{
+"name": "Grüt (Gossau ZH), Grünau",
+"id": "8576033",
+"modes": "bus"
+},
+{
+"name": "Grüt (Gossau ZH), Hundsruggen",
+"id": "8587990",
+"modes": "bus"
+},
+{
+"name": "Grüt (Gossau ZH), Lindenhof",
+"id": "8576015",
+"modes": "bus"
+},
+{
+"name": "Gundetswil",
+"id": "8587005",
+"modes": "bus"
+},
+{
+"name": "Gundetswil, Hofacker",
+"id": "8512150",
+"modes": "bus"
+},
+{
+"name": "Guntalingen",
+"id": "8506629",
+"modes": "bus"
+},
+{
+"name": "Gutenswil, Grossenacher",
+"id": "8588095",
+"modes": "bus"
+},
+{
+"name": "Gutenswil, Sternen",
+"id": "8588098",
+"modes": "bus"
+},
+{
+"name": "Gutenswil, Unterdorf",
+"id": "8503157",
+"modes": "bus"
+},
+{
+"name": "Gütighausen",
+"id": "8576304",
+"modes": "bus"
+},
+{
+"name": "Hagenbuch ZH, Dorf",
+"id": "8506865",
+"modes": "bus"
+},
+{
+"name": "Hagenbuch ZH, Egghof",
+"id": "8506859",
+"modes": "bus"
+},
+{
+"name": "Hagenbuch ZH, Hagenstal",
+"id": "8502494",
+"modes": "bus"
+},
+{
+"name": "Halbinsel Au",
+"id": "8503671",
+"modes": "boat"
+},
+{
+"name": "Hauptikon, Dorf",
+"id": "8579839",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Albisbrunn",
+"id": "8502961",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Bifang",
+"id": "8573182",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Heisch",
+"id": "8502963",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Post",
+"id": "8502758",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Riedmatt",
+"id": "8502763",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Tüfenbach",
+"id": "8502764",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Türlersee",
+"id": "8503695",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Vollenweid",
+"id": "8573176",
+"modes": "bus"
+},
+{
+"name": "Hausen a.A., Weisbrod-Areal",
+"id": "8573169",
+"modes": "bus"
+},
+{
+"name": "Hedingen",
+"id": "8502223",
+"modes": "train"
+},
+{
+"name": "Hedingen, Güpf",
+"id": "8582722",
+"modes": "bus"
+},
+{
+"name": "Hedingen, Hausacker",
+"id": "8582721",
+"modes": "bus"
+},
+{
+"name": "Henggart",
+"id": "8506046",
+"modes": "train"
+},
+{
+"name": "Henggart, Bahnhof",
+"id": "8573701",
+"modes": "bus"
+},
+{
+"name": "Herrliberg (See)",
+"id": "8503660",
+"modes": "boat"
+},
+{
+"name": "Herrliberg, Alterssiedlung",
+"id": "8587992",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Aryanastrasse",
+"id": "8587993",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Bergstrasse",
+"id": "8587994",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Busenhardstrasse",
+"id": "8590641",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Forchstrasse",
+"id": "8587996",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Freudacherstrasse",
+"id": "8587997",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Gartenstrasse",
+"id": "8587998",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Grundhofstrasse",
+"id": "8587999",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Grüt",
+"id": "8588000",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Harzerstrasse",
+"id": "8588001",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Holzwies",
+"id": "8588002",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Humrigen",
+"id": "8588003",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Kirche Wetzwil",
+"id": "8590642",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Oberdorfweg",
+"id": "8590643",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Pfarrgasse",
+"id": "8588005",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Rain",
+"id": "8590644",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Rebberg",
+"id": "8590645",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Rietli",
+"id": "8588006",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Schulhaus",
+"id": "8588007",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Sportplatz",
+"id": "8588008",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Tennisplätze",
+"id": "8588009",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Vogtei",
+"id": "8588010",
+"modes": "bus"
+},
+{
+"name": "Herrliberg, Wetzwil",
+"id": "8590646",
+"modes": "bus"
+},
+{
+"name": "Herrliberg-Feldmeilen",
+"id": "8503103",
+"modes": "train"
+},
+{
+"name": "Herrliberg-Feldmeilen, Bahnhof",
+"id": "8588011",
+"modes": "bus"
+},
+{
+"name": "Herrliberg-Feldmeilen, Bhf Ost",
+"id": "8595723",
+"modes": "bus"
+},
+{
+"name": "Herrliberg-Feldmeilen,Bhf West",
+"id": "8590647",
+"modes": "bus"
+},
+{
+"name": "Hettlingen",
+"id": "8506045",
+"modes": "train"
+},
+{
+"name": "Hettlingen, Bahnhof",
+"id": "8581532",
+"modes": "bus"
+},
+{
+"name": "Hettlingen, Dorf",
+"id": "8503705",
+"modes": "bus"
+},
+{
+"name": "Hettlingen, Föhrenstrasse",
+"id": "8573697",
+"modes": "bus"
+},
+{
+"name": "Hettlingen, Gemeindehaus",
+"id": "8507307",
+"modes": "bus"
+},
+{
+"name": "Hinteregg",
+"id": "8503063",
+"modes": "train"
+},
+{
+"name": "Hinteregg, Station",
+"id": "8590648",
+"modes": "bus"
+},
+{
+"name": "Hinwil",
+"id": "8503130",
+"modes": "train"
+},
+{
+"name": "Hinwil, Alpenblick",
+"id": "8590649",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Bahnhof",
+"id": "8576104",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Bossikon",
+"id": "8576008",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Dorf",
+"id": "8576013",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Friedhof",
+"id": "8576047",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Girenbad",
+"id": "8503365",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Gstalden",
+"id": "8576046",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Hadlikon",
+"id": "8503190",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Hinwil Center Ost",
+"id": "8576009",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Hinwil Center West",
+"id": "8587939",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Industriestrasse",
+"id": "8576011",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Kreuzplatz",
+"id": "8576012",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Langmatt",
+"id": "8576048",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Ringwil",
+"id": "8587410",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Sportplatz",
+"id": "8576044",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Unterdorf",
+"id": "8511905",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Wässeristrasse",
+"id": "8576010",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Zelgacher",
+"id": "8576045",
+"modes": "bus"
+},
+{
+"name": "Hinwil, Zürichstrasse",
+"id": "8590443",
+"modes": "bus"
+},
+{
+"name": "Hirzel, Kirche",
+"id": "8573563",
+"modes": "bus"
+},
+{
+"name": "Hirzel, Neuhaus",
+"id": "8573560",
+"modes": "bus"
+},
+{
+"name": "Hirzel, Spitzen",
+"id": "8573565",
+"modes": "bus"
+},
+{
+"name": "Hirzel, Strickler",
+"id": "8573561",
+"modes": "bus"
+},
+{
+"name": "Hirzel, Vorderi Siten",
+"id": "8507445",
+"modes": "bus"
+},
+{
+"name": "Hirzel, Wolfisbühl",
+"id": "8503972",
+"modes": "bus"
+},
+{
+"name": "Hirzel, Wässeri",
+"id": "8507447",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Furt",
+"id": "8573541",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Hasel/Schönau",
+"id": "8503559",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Hofhalden",
+"id": "8595262",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Industrie",
+"id": "8582724",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Isikon",
+"id": "8593524",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Luppmen",
+"id": "8573543",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Oberdorf",
+"id": "8573544",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Oberhittnau",
+"id": "8573542",
+"modes": "bus"
+},
+{
+"name": "Hittnau, Sonne",
+"id": "8503852",
+"modes": "bus"
+},
+{
+"name": "Hochfelden, Grabenstrasse",
+"id": "8504802",
+"modes": "bus"
+},
+{
+"name": "Hochfelden, Martinsmühle",
+"id": "8504801",
+"modes": "bus"
+},
+{
+"name": "Hofstetten ZH, Dorf",
+"id": "8582612",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Dörfli",
+"id": "8590444",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Eichberg",
+"id": "8575967",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Eichtal",
+"id": "8575968",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Garstlig",
+"id": "8575969",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Grossacher",
+"id": "8587941",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Grüt",
+"id": "8503164",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Hofacherstrasse",
+"id": "8595329",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Holflüe",
+"id": "8576055",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Krone",
+"id": "8503356",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Niderfeld",
+"id": "8590445",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Plattenhof",
+"id": "8503175",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Post",
+"id": "8503197",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Tobel",
+"id": "8503177",
+"modes": "bus"
+},
+{
+"name": "Hombrechtikon, Wisental",
+"id": "8590446",
+"modes": "bus"
+},
+{
+"name": "Horgen",
+"id": "8503204",
+"modes": "train"
+},
+{
+"name": "Horgen (See)",
+"id": "8503672",
+"modes": "boat"
+},
+{
+"name": "Horgen Autoquai",
+"id": "8530643",
+"modes": "boat"
+},
+{
+"name": "Horgen Oberdorf",
+"id": "8502208",
+"modes": "train"
+},
+{
+"name": "Horgen Oberdorf, Bahnhof",
+"id": "8573554",
+"modes": "bus"
+},
+{
+"name": "Horgen, Aamüli",
+"id": "8595405",
+"modes": "bus"
+},
+{
+"name": "Horgen, Altes Gemeindehaus",
+"id": "8573552",
+"modes": "bus"
+},
+{
+"name": "Horgen, Bahnhof",
+"id": "8503855",
+"modes": "bus"
+},
+{
+"name": "Horgen, Baumgärtlihof",
+"id": "8580724",
+"modes": "bus"
+},
+{
+"name": "Horgen, Bergli",
+"id": "8573555",
+"modes": "bus"
+},
+{
+"name": "Horgen, Bergwerk",
+"id": "8595412",
+"modes": "bus"
+},
+{
+"name": "Horgen, Bocken",
+"id": "8588416",
+"modes": "bus"
+},
+{
+"name": "Horgen, Dorfgasse",
+"id": "8590651",
+"modes": "bus"
+},
+{
+"name": "Horgen, Ebnetstrasse",
+"id": "8573556",
+"modes": "bus"
+},
+{
+"name": "Horgen, Enderholz",
+"id": "8503867",
+"modes": "bus"
+},
+{
+"name": "Horgen, Fischenrüti",
+"id": "8573557",
+"modes": "bus"
+},
+{
+"name": "Horgen, Gehren",
+"id": "8588984",
+"modes": "bus"
+},
+{
+"name": "Horgen, Glärnischhof",
+"id": "8590652",
+"modes": "bus"
+},
+{
+"name": "Horgen, Gumelenstrasse",
+"id": "8589111",
+"modes": "bus"
+},
+{
+"name": "Horgen, Hanegg",
+"id": "8503863",
+"modes": "bus"
+},
+{
+"name": "Horgen, Heubach",
+"id": "8588985",
+"modes": "bus"
+},
+{
+"name": "Horgen, Hüttenstrasse",
+"id": "8593250",
+"modes": "bus"
+},
+{
+"name": "Horgen, Käpfnach",
+"id": "8590653",
+"modes": "bus"
+},
+{
+"name": "Horgen, Meilibach",
+"id": "8590654",
+"modes": "bus"
+},
+{
+"name": "Horgen, Panorama",
+"id": "8590655",
+"modes": "bus"
+},
+{
+"name": "Horgen, Plattenhof",
+"id": "8579190",
+"modes": "bus"
+},
+{
+"name": "Horgen, Reithy",
+"id": "8588986",
+"modes": "bus"
+},
+{
+"name": "Horgen, Rietli",
+"id": "8590656",
+"modes": "bus"
+},
+{
+"name": "Horgen, Risi/Dow",
+"id": "8590657",
+"modes": "bus"
+},
+{
+"name": "Horgen, Rotweg",
+"id": "8590658",
+"modes": "bus"
+},
+{
+"name": "Horgen, Scheller",
+"id": "8579189",
+"modes": "bus"
+},
+{
+"name": "Horgen, Schinzenhof",
+"id": "8590660",
+"modes": "bus"
+},
+{
+"name": "Horgen, Schnegg",
+"id": "8588987",
+"modes": "bus"
+},
+{
+"name": "Horgen, Schärbächli/Fähre",
+"id": "8590659",
+"modes": "bus"
+},
+{
+"name": "Horgen, Spital",
+"id": "8579192",
+"modes": "bus"
+},
+{
+"name": "Horgen, Stocker",
+"id": "8573553",
+"modes": "bus"
+},
+{
+"name": "Horgen, Säntisstrasse",
+"id": "8589109",
+"modes": "bus"
+},
+{
+"name": "Horgen, Teufenbach",
+"id": "8590661",
+"modes": "bus"
+},
+{
+"name": "Horgen, Waidli",
+"id": "8577867",
+"modes": "bus"
+},
+{
+"name": "Horgen, Waldegg",
+"id": "8503899",
+"modes": "bus"
+},
+{
+"name": "Horgen, Waldhof",
+"id": "8590662",
+"modes": "bus"
+},
+{
+"name": "Horgen, Wannenthal",
+"id": "8590663",
+"modes": "bus"
+},
+{
+"name": "Horgen, Wannerstrasse",
+"id": "8594182",
+"modes": "bus"
+},
+{
+"name": "Horgen, Widmerheim",
+"id": "8589110",
+"modes": "bus"
+},
+{
+"name": "Horgen, Zentrum Tödi",
+"id": "8590650",
+"modes": "bus"
+},
+{
+"name": "Horgen, untere Mühle",
+"id": "8577912",
+"modes": "bus"
+},
+{
+"name": "Horgenberg, Hinterklausen",
+"id": "8573558",
+"modes": "bus"
+},
+{
+"name": "Horgenberg, Moorschwand",
+"id": "8503896",
+"modes": "bus"
+},
+{
+"name": "Horgenberg, Nordecke",
+"id": "8590665",
+"modes": "bus"
+},
+{
+"name": "Horgenberg, Vorderklausen",
+"id": "8573559",
+"modes": "bus"
+},
+{
+"name": "Horgenberg, Widenbach",
+"id": "8581674",
+"modes": "bus"
+},
+{
+"name": "Horgenberg, Wührenbach",
+"id": "8503754",
+"modes": "bus"
+},
+{
+"name": "Humlikon, Dorfplatz",
+"id": "8583830",
+"modes": "bus"
+},
+{
+"name": "Höri, Fuhrstrasse",
+"id": "8573260",
+"modes": "bus"
+},
+{
+"name": "Höri, Gemeindehaus",
+"id": "8503782",
+"modes": "bus"
+},
+{
+"name": "Höri, Oberhöri",
+"id": "8503871",
+"modes": "bus"
+},
+{
+"name": "Hünikon (Neftenbach)",
+"id": "8573681",
+"modes": "bus"
+},
+{
+"name": "Hünikon (Neftenbach), Vontobel",
+"id": "8581527",
+"modes": "bus"
+},
+{
+"name": "Hüntwangen, Dorf",
+"id": "8581966",
+"modes": "bus"
+},
+{
+"name": "Hüntwangen-Wil",
+"id": "8503403",
+"modes": "train"
+},
+{
+"name": "Hüntwangen-Wil, Bahnhof",
+"id": "8576290",
+"modes": "bus"
+},
+{
+"name": "Hütten, Friedhof",
+"id": "8579182",
+"modes": "bus"
+},
+{
+"name": "Hütten, Schulhaus",
+"id": "8588508",
+"modes": "bus"
+},
+{
+"name": "Hütten, Schöntal",
+"id": "8502760",
+"modes": "bus"
+},
+{
+"name": "Hütten, Segel",
+"id": "8503865",
+"modes": "bus"
+},
+{
+"name": "Hüttikon",
+"id": "8576274",
+"modes": "bus"
+},
+{
+"name": "Illnau",
+"id": "8503303",
+"modes": "train"
+},
+{
+"name": "Illnau, Bahnhof",
+"id": "8575927",
+"modes": "bus"
+},
+{
+"name": "Illnau, Chrummenacher",
+"id": "8575926",
+"modes": "bus"
+},
+{
+"name": "Illnau, Dorfplatz",
+"id": "8594339",
+"modes": "bus"
+},
+{
+"name": "Illnau, Gemeindehaus",
+"id": "8575922",
+"modes": "bus"
+},
+{
+"name": "Illnau, Horben",
+"id": "8575929",
+"modes": "bus"
+},
+{
+"name": "Illnau, Kirche",
+"id": "8575923",
+"modes": "bus"
+},
+{
+"name": "Illnau, Löwen",
+"id": "8503371",
+"modes": "bus"
+},
+{
+"name": "Illnau, Steinacher",
+"id": "8575924",
+"modes": "bus"
+},
+{
+"name": "Illnau, Weisslingerstrasse",
+"id": "8503382",
+"modes": "bus"
+},
+{
+"name": "Illnau, Wingert",
+"id": "8575925",
+"modes": "bus"
+},
+{
+"name": "Itschnach, Dorf",
+"id": "8576214",
+"modes": "bus"
+},
+{
+"name": "Itschnach, Fallacher",
+"id": "8576215",
+"modes": "bus"
+},
+{
+"name": "Itschnach, Rebweg",
+"id": "8590668",
+"modes": "bus"
+},
+{
+"name": "Itschnach, Tägermoos",
+"id": "8590669",
+"modes": "bus"
+},
+{
+"name": "Kappel a.A., Allenwinden",
+"id": "8573184",
+"modes": "bus"
+},
+{
+"name": "Kappel a.A., Kloster",
+"id": "8502991",
+"modes": "bus"
+},
+{
+"name": "Kempten",
+"id": "8503300",
+"modes": "train"
+},
+{
+"name": "Kempten, Bahnhof",
+"id": "8507908",
+"modes": "bus"
+},
+{
+"name": "Kempten, Emmetschloo",
+"id": "8575983",
+"modes": "bus"
+},
+{
+"name": "Kempten, Kreuzackerstrasse",
+"id": "8576094",
+"modes": "bus"
+},
+{
+"name": "Kempten, Oberkempten",
+"id": "8503252",
+"modes": "bus"
+},
+{
+"name": "Kempten, Ochsen",
+"id": "8503194",
+"modes": "bus"
+},
+{
+"name": "Kempten, Pfadacher",
+"id": "8595263",
+"modes": "bus"
+},
+{
+"name": "Kempten, Schornäglen",
+"id": "8595264",
+"modes": "bus"
+},
+{
+"name": "Kempten, Summerau",
+"id": "8595265",
+"modes": "bus"
+},
+{
+"name": "Kempten, Talhof",
+"id": "8587958",
+"modes": "bus"
+},
+{
+"name": "Kemptthal",
+"id": "8503304",
+"modes": "train"
+},
+{
+"name": "Kemptthal, Bahnhof",
+"id": "8575944",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH",
+"id": "8503200",
+"modes": "train"
+},
+{
+"name": "Kilchberg ZH (See)",
+"id": "8503677",
+"modes": "boat"
+},
+{
+"name": "Kilchberg ZH, Alterszentrum",
+"id": "8590670",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Asp",
+"id": "8590679",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Auf Brunnen",
+"id": "8590671",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Bahnhof",
+"id": "8590673",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Bendlikon",
+"id": "8590674",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Breitloo",
+"id": "8594252",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Bächlerstrasse",
+"id": "8590672",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Emilienheim",
+"id": "8594253",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Gemeindehaus",
+"id": "8590680",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Gottlieb-Binder",
+"id": "8590675",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Hornhaldenstr.",
+"id": "8590677",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Kirche",
+"id": "8590678",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Lindt & Sprüngli",
+"id": "8590681",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Lätten",
+"id": "8509646",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Mythenstrasse",
+"id": "8590682",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Neuweid",
+"id": "8509647",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Obere Hornhalde",
+"id": "8594254",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Paradiessteig",
+"id": "8590683",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Paradiesstrasse",
+"id": "8590684",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Sanatorium",
+"id": "8590685",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Schlimbergstr.",
+"id": "8590686",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Schooren",
+"id": "8590687",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Schoorenstrasse",
+"id": "8590688",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Schwelle",
+"id": "8590690",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Stockengut",
+"id": "8590691",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH, Weinbergstrasse",
+"id": "8590692",
+"modes": "bus"
+},
+{
+"name": "Kilchberg ZH,Schulhaus Dorfstr",
+"id": "8590689",
+"modes": "bus"
+},
+{
+"name": "Kindhausen ZH, Bodenacher",
+"id": "8576133",
+"modes": "bus"
+},
+{
+"name": "Kindhausen ZH, Geeren",
+"id": "8503350",
+"modes": "bus"
+},
+{
+"name": "Kleinandelfingen, Bad",
+"id": "8573198",
+"modes": "bus"
+},
+{
+"name": "Kleinandelfingen, Dorf",
+"id": "8573197",
+"modes": "bus"
+},
+{
+"name": "Kleinikon",
+"id": "8588502",
+"modes": "bus"
+},
+{
+"name": "Kloten",
+"id": "8503308",
+"modes": "train"
+},
+{
+"name": "Kloten Balsberg",
+"id": "8503309",
+"modes": "train"
+},
+{
+"name": "Kloten Balsberg, Bahnhof",
+"id": "8587799",
+"modes": "bus,tram"
+},
+{
+"name": "Kloten, Ackerstrasse",
+"id": "8588736",
+"modes": "bus"
+},
+{
+"name": "Kloten, Bahnhof",
+"id": "8587420",
+"modes": "bus"
+},
+{
+"name": "Kloten, Balsberg Hardacher",
+"id": "8573214",
+"modes": "bus"
+},
+{
+"name": "Kloten, Bramen",
+"id": "8580432",
+"modes": "bus"
+},
+{
+"name": "Kloten, Breitistrasse/Bahnhof",
+"id": "8590693",
+"modes": "bus"
+},
+{
+"name": "Kloten, Buchhalden",
+"id": "8590694",
+"modes": "bus"
+},
+{
+"name": "Kloten, Chanzler",
+"id": "8579969",
+"modes": "bus"
+},
+{
+"name": "Kloten, Egetswil",
+"id": "8579968",
+"modes": "bus"
+},
+{
+"name": "Kloten, Freienberg",
+"id": "8573232",
+"modes": "bus"
+},
+{
+"name": "Kloten, Geissbergstrasse",
+"id": "8588737",
+"modes": "bus"
+},
+{
+"name": "Kloten, Graswinkel",
+"id": "8580433",
+"modes": "bus"
+},
+{
+"name": "Kloten, Grubenstrasse",
+"id": "8576155",
+"modes": "bus"
+},
+{
+"name": "Kloten, Hohrainli",
+"id": "8573234",
+"modes": "bus"
+},
+{
+"name": "Kloten, Härdlen",
+"id": "8588738",
+"modes": "bus"
+},
+{
+"name": "Kloten, Kaserne Ost",
+"id": "8573233",
+"modes": "bus"
+},
+{
+"name": "Kloten, Kirchgasse",
+"id": "8576152",
+"modes": "bus"
+},
+{
+"name": "Kloten, Lindenstrasse",
+"id": "8580434",
+"modes": "bus"
+},
+{
+"name": "Kloten, Lägernstrasse",
+"id": "8588739",
+"modes": "bus"
+},
+{
+"name": "Kloten, Mühle",
+"id": "8580435",
+"modes": "bus"
+},
+{
+"name": "Kloten, Neubrunnenstrasse",
+"id": "8588740",
+"modes": "bus"
+},
+{
+"name": "Kloten, Oberfeld",
+"id": "8576154",
+"modes": "bus"
+},
+{
+"name": "Kloten, Rankstrasse",
+"id": "8576153",
+"modes": "bus"
+},
+{
+"name": "Kloten, Schluefweg",
+"id": "8590697",
+"modes": "bus"
+},
+{
+"name": "Kloten, Schulstrasse",
+"id": "8590698",
+"modes": "bus"
+},
+{
+"name": "Kloten, Sporthalle Ruebisbach",
+"id": "8579843",
+"modes": "bus"
+},
+{
+"name": "Kloten, Stadthaus",
+"id": "8590699",
+"modes": "bus"
+},
+{
+"name": "Kloten, Säntisstrasse",
+"id": "8580437",
+"modes": "bus"
+},
+{
+"name": "Kloten, Waldeggweg",
+"id": "8502471",
+"modes": "bus"
+},
+{
+"name": "Kloten, Wallisellenstrasse",
+"id": "8590700",
+"modes": "bus"
+},
+{
+"name": "Kloten, Weinbergstrasse",
+"id": "8579967",
+"modes": "bus"
+},
+{
+"name": "Kloten, Wohnheim",
+"id": "8580438",
+"modes": "bus"
+},
+{
+"name": "Kloten, Zum Wilden Mann",
+"id": "8573211",
+"modes": "bus"
+},
+{
+"name": "Knonau",
+"id": "8502226",
+"modes": "train"
+},
+{
+"name": "Knonau, Bahnhof",
+"id": "8583364",
+"modes": "bus"
+},
+{
+"name": "Knonau, Uttenberg",
+"id": "8573180",
+"modes": "bus"
+},
+{
+"name": "Kollbrunn",
+"id": "8506004",
+"modes": "train"
+},
+{
+"name": "Kollbrunn, Bahnhof",
+"id": "8573538",
+"modes": "bus"
+},
+{
+"name": "Kollbrunn, Weissenthal",
+"id": "8573537",
+"modes": "bus"
+},
+{
+"name": "Kyburg, Ausserdorf",
+"id": "8587857",
+"modes": "bus"
+},
+{
+"name": "Kyburg, Billikon",
+"id": "8575947",
+"modes": "bus"
+},
+{
+"name": "Kyburg, Dorf",
+"id": "8503375",
+"modes": "bus"
+},
+{
+"name": "Kyburg, Ettenhusen",
+"id": "8575948",
+"modes": "bus"
+},
+{
+"name": "Küsnacht Goldbach",
+"id": "8503141",
+"modes": "train"
+},
+{
+"name": "Küsnacht ZH",
+"id": "8503101",
+"modes": "train"
+},
+{
+"name": "Küsnacht ZH (See)",
+"id": "8503657",
+"modes": "boat"
+},
+{
+"name": "Küsnacht ZH Heslibach",
+"id": "8503682",
+"modes": "boat"
+},
+{
+"name": "Küsnacht ZH, Allmend",
+"id": "8576222",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Bahnhof",
+"id": "8576223",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Bergstrasse",
+"id": "8576218",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Boglerenstrasse",
+"id": "8576208",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Bühlstrasse",
+"id": "8576206",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Gartenstrasse",
+"id": "8590701",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Goldbacherstrasse",
+"id": "8576207",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Hallenbad",
+"id": "8590702",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Hesligenstrasse",
+"id": "8576220",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Himmelistrasse",
+"id": "8576219",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Ob. Heslibachstr.",
+"id": "8576217",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Oberfeld",
+"id": "8590703",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Oberwacht",
+"id": "8576216",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Reform. Kirche",
+"id": "8590704",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Ränkestrasse",
+"id": "8576221",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Schiedhaldensteig",
+"id": "8576210",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Schiedhaldenstr.",
+"id": "8576209",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Schübel",
+"id": "8576211",
+"modes": "bus"
+},
+{
+"name": "Küsnacht ZH, Zentrum",
+"id": "8590705",
+"modes": "bus"
+},
+{
+"name": "Langnau a.A., Albispasshöhe",
+"id": "8502762",
+"modes": "bus"
+},
+{
+"name": "Langnau a.A.,Schwerzi-Wildpark",
+"id": "8503862",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Altersheim",
+"id": "8590706",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Dorf",
+"id": "8573160",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Gartendörfli",
+"id": "8511481",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Hehlstrasse",
+"id": "8590707",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Hinteralbis",
+"id": "8573158",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Langmoos",
+"id": "8590708",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Mittelalbis",
+"id": "8573159",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Unteralbis",
+"id": "8502992",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Unterrengg",
+"id": "8590709",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis, Zelg",
+"id": "8511414",
+"modes": "bus"
+},
+{
+"name": "Langnau am Albis,Oberrenggstr.",
+"id": "8503887",
+"modes": "bus"
+},
+{
+"name": "Langnau-Gattikon",
+"id": "8503097",
+"modes": "train"
+},
+{
+"name": "Langnau-Gattikon, Bahnhof",
+"id": "8573161",
+"modes": "bus"
+},
+{
+"name": "Langwies ZH",
+"id": "8503061",
+"modes": "train"
+},
+{
+"name": "Langwiesen",
+"id": "8503426",
+"modes": "train"
+},
+{
+"name": "Langwiesen, Hauptstrasse/Bhf",
+"id": "8510037",
+"modes": "bus"
+},
+{
+"name": "Laupen ZH, Hauptstrasse",
+"id": "8573587",
+"modes": "bus"
+},
+{
+"name": "Laupen ZH, Hubwies",
+"id": "8503367",
+"modes": "bus"
+},
+{
+"name": "Laupen ZH, Mürtschenstrasse",
+"id": "8589513",
+"modes": "bus"
+},
+{
+"name": "Laupen ZH, Schulhaus",
+"id": "8506862",
+"modes": "bus"
+},
+{
+"name": "Lendikon",
+"id": "8575935",
+"modes": "bus"
+},
+{
+"name": "Lindau, Dorf",
+"id": "8503377",
+"modes": "bus"
+},
+{
+"name": "Lindau, Eschikon",
+"id": "8575941",
+"modes": "bus"
+},
+{
+"name": "Lindau, Nürensdorferstrasse",
+"id": "8590710",
+"modes": "bus"
+},
+{
+"name": "Lindau, Rigacher",
+"id": "8575939",
+"modes": "bus"
+},
+{
+"name": "Lufingen, Augwil",
+"id": "8573230",
+"modes": "bus"
+},
+{
+"name": "Lufingen, Dorf",
+"id": "8506895",
+"modes": "bus"
+},
+{
+"name": "Lufingen, Hintermarchlen",
+"id": "8573229",
+"modes": "bus"
+},
+{
+"name": "Lufingen, Unterdorf",
+"id": "8573228",
+"modes": "bus"
+},
+{
+"name": "Madetswil, Bläsimühle",
+"id": "8573513",
+"modes": "bus"
+},
+{
+"name": "Madetswil, Dorf",
+"id": "8503564",
+"modes": "bus"
+},
+{
+"name": "Maiacher",
+"id": "8503068",
+"modes": "train"
+},
+{
+"name": "Maiacher, Station",
+"id": "8590711",
+"modes": "bus"
+},
+{
+"name": "Marthalen",
+"id": "8506048",
+"modes": "train"
+},
+{
+"name": "Marthalen, Bahnhof",
+"id": "8506875",
+"modes": "bus"
+},
+{
+"name": "Marthalen, Dorf",
+"id": "8506879",
+"modes": "bus"
+},
+{
+"name": "Maschwanden, Dorf",
+"id": "8502882",
+"modes": "bus"
+},
+{
+"name": "Maschwanden, Sagi",
+"id": "8573179",
+"modes": "bus"
+},
+{
+"name": "Maur (See)",
+"id": "8530645",
+"modes": "boat"
+},
+{
+"name": "Maur, Aschbach",
+"id": "8590712",
+"modes": "bus"
+},
+{
+"name": "Maur, Dorf",
+"id": "8590713",
+"modes": "bus"
+},
+{
+"name": "Maur, Kirche",
+"id": "8590714",
+"modes": "bus"
+},
+{
+"name": "Maur, Platten",
+"id": "8590715",
+"modes": "bus"
+},
+{
+"name": "Maur, See",
+"id": "8590716",
+"modes": "bus"
+},
+{
+"name": "Meilen",
+"id": "8503104",
+"modes": "train"
+},
+{
+"name": "Meilen (See)",
+"id": "8503661",
+"modes": "boat"
+},
+{
+"name": "Meilen Autoquai",
+"id": "8530644",
+"modes": "boat"
+},
+{
+"name": "Meilen, Aebleten",
+"id": "8588013",
+"modes": "bus"
+},
+{
+"name": "Meilen, Allmend",
+"id": "8588014",
+"modes": "bus"
+},
+{
+"name": "Meilen, Alte Sonne",
+"id": "8588015",
+"modes": "bus"
+},
+{
+"name": "Meilen, Au",
+"id": "8588016",
+"modes": "bus"
+},
+{
+"name": "Meilen, Bahnhof",
+"id": "8576080",
+"modes": "bus"
+},
+{
+"name": "Meilen, Beugen",
+"id": "8576082",
+"modes": "bus"
+},
+{
+"name": "Meilen, Bezibüel/Chilchbüel",
+"id": "8588017",
+"modes": "bus"
+},
+{
+"name": "Meilen, Bundi",
+"id": "8588019",
+"modes": "bus"
+},
+{
+"name": "Meilen, Charrhalten",
+"id": "8588020",
+"modes": "bus"
+},
+{
+"name": "Meilen, Dollikon",
+"id": "8576084",
+"modes": "bus"
+},
+{
+"name": "Meilen, Eichholz",
+"id": "8587981",
+"modes": "bus"
+},
+{
+"name": "Meilen, Friedhof",
+"id": "8505448",
+"modes": "bus"
+},
+{
+"name": "Meilen, Grueb",
+"id": "8588021",
+"modes": "bus"
+},
+{
+"name": "Meilen, Grüt",
+"id": "8588022",
+"modes": "bus"
+},
+{
+"name": "Meilen, Hallenbad",
+"id": "8588023",
+"modes": "bus"
+},
+{
+"name": "Meilen, Halten",
+"id": "8588024",
+"modes": "bus"
+},
+{
+"name": "Meilen, Hohenegg",
+"id": "8588025",
+"modes": "bus"
+},
+{
+"name": "Meilen, In der Au",
+"id": "8588026",
+"modes": "bus"
+},
+{
+"name": "Meilen, Obermeilen",
+"id": "8576083",
+"modes": "bus"
+},
+{
+"name": "Meilen, Ormis",
+"id": "8588027",
+"modes": "bus"
+},
+{
+"name": "Meilen, Parkresidenz",
+"id": "8588028",
+"modes": "bus"
+},
+{
+"name": "Meilen, Plätzli",
+"id": "8588029",
+"modes": "bus"
+},
+{
+"name": "Meilen, Rebbergstrasse",
+"id": "8588030",
+"modes": "bus"
+},
+{
+"name": "Meilen, Roren",
+"id": "8588031",
+"modes": "bus"
+},
+{
+"name": "Meilen, Schulhaus Feld",
+"id": "8587983",
+"modes": "bus"
+},
+{
+"name": "Meilen, Schulhaus Obermeilen",
+"id": "8590718",
+"modes": "bus"
+},
+{
+"name": "Meilen, Schwabach",
+"id": "8587984",
+"modes": "bus"
+},
+{
+"name": "Meilen, Tobel",
+"id": "8588032",
+"modes": "bus"
+},
+{
+"name": "Meilen, Vorderer Pfannenstiel",
+"id": "8588033",
+"modes": "bus"
+},
+{
+"name": "Meilen, Weid",
+"id": "8576085",
+"modes": "bus"
+},
+{
+"name": "Meilen, Zentrum Feldmeilen",
+"id": "8587982",
+"modes": "bus"
+},
+{
+"name": "Meilen, Zur Au",
+"id": "8588034",
+"modes": "bus"
+},
+{
+"name": "Mettmenhasli",
+"id": "8590719",
+"modes": "bus"
+},
+{
+"name": "Mettmenstetten",
+"id": "8502225",
+"modes": "train"
+},
+{
+"name": "Mettmenstetten, Bahnhof",
+"id": "8573181",
+"modes": "bus"
+},
+{
+"name": "Mettmenstetten, Oberdorf",
+"id": "8582701",
+"modes": "bus"
+},
+{
+"name": "Mettmenstetten, Rennweg",
+"id": "8583743",
+"modes": "bus"
+},
+{
+"name": "Mettmenstetten, Rossau",
+"id": "8580298",
+"modes": "bus"
+},
+{
+"name": "Mettmenstetten, Rossauerstr.",
+"id": "8580300",
+"modes": "bus"
+},
+{
+"name": "Mettmenstetten, Schulhaus",
+"id": "8583742",
+"modes": "bus"
+},
+{
+"name": "Mettmenstetten, Wissenbach",
+"id": "8580299",
+"modes": "bus"
+},
+{
+"name": "Mettmenstetten, Zentrum",
+"id": "8583756",
+"modes": "bus"
+},
+{
+"name": "Männedorf",
+"id": "8503106",
+"modes": "train"
+},
+{
+"name": "Männedorf (See)",
+"id": "8503664",
+"modes": "boat"
+},
+{
+"name": "Männedorf, Allenberg",
+"id": "8503160",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Allmendhof",
+"id": "8576088",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Asylstrasse",
+"id": "8587684",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Auf Dorf",
+"id": "8503187",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Bahnhof",
+"id": "8576029",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Boldernstrasse",
+"id": "8576089",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Büelen",
+"id": "8576087",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Dammstrasse",
+"id": "8587682",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Glärnischstrasse",
+"id": "8576027",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Im Russer",
+"id": "8588734",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Kirchweg",
+"id": "8576028",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Sonnenfeld",
+"id": "8587689",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Spital",
+"id": "8587683",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Widenbad",
+"id": "8587942",
+"modes": "bus"
+},
+{
+"name": "Männedorf, Zentrum Leue",
+"id": "8594283",
+"modes": "bus"
+},
+{
+"name": "Mönchaltorf (See)",
+"id": "8530696",
+"modes": "boat"
+},
+{
+"name": "Mönchaltorf, Huebstock",
+"id": "8588532",
+"modes": "bus"
+},
+{
+"name": "Mönchaltorf, Langenmatt",
+"id": "8503364",
+"modes": "bus"
+},
+{
+"name": "Mönchaltorf, Mönchhof",
+"id": "8503188",
+"modes": "bus"
+},
+{
+"name": "Mönchaltorf, Traube",
+"id": "8575960",
+"modes": "bus"
+},
+{
+"name": "Mönchaltorf, Wihalde",
+"id": "8575961",
+"modes": "bus"
+},
+{
+"name": "Neerach, Gemeindehaus",
+"id": "8573235",
+"modes": "bus"
+},
+{
+"name": "Neerach, Post",
+"id": "8503783",
+"modes": "bus"
+},
+{
+"name": "Neftenbach, Chlimberg",
+"id": "8502492",
+"modes": "bus"
+},
+{
+"name": "Neftenbach, Herrgass",
+"id": "8573677",
+"modes": "bus"
+},
+{
+"name": "Neftenbach, Tössallmend",
+"id": "8573678",
+"modes": "bus"
+},
+{
+"name": "Neftenbach, Wolfgässli",
+"id": "8582123",
+"modes": "bus"
+},
+{
+"name": "Neftenbach, Wolfzangen",
+"id": "8573676",
+"modes": "bus"
+},
+{
+"name": "Neftenbach, alte Post",
+"id": "8506896",
+"modes": "bus"
+},
+{
+"name": "Neschwil, Post",
+"id": "8575933",
+"modes": "bus"
+},
+{
+"name": "Neue Forch",
+"id": "8503074",
+"modes": "train"
+},
+{
+"name": "Neuhaus bei Hinteregg",
+"id": "8503072",
+"modes": "train"
+},
+{
+"name": "Neuhaus bei Hinteregg, Station",
+"id": "8590722",
+"modes": "bus"
+},
+{
+"name": "Neuthal",
+"id": "8503133",
+"modes": "train"
+},
+{
+"name": "Neuthal bei Bäretswil",
+"id": "8575991",
+"modes": "bus"
+},
+{
+"name": "Niederglatt ZH",
+"id": "8503313",
+"modes": "train"
+},
+{
+"name": "Niederglatt ZH, Bahnhof",
+"id": "8510952",
+"modes": "bus"
+},
+{
+"name": "Niederglatt ZH, Nöschikon",
+"id": "8573261",
+"modes": "bus"
+},
+{
+"name": "Niederglatt ZH, Seeblerstrasse",
+"id": "8583769",
+"modes": "bus"
+},
+{
+"name": "Niederglatt ZH, Sonnenbergstr.",
+"id": "8582720",
+"modes": "bus"
+},
+{
+"name": "Niederglatt ZH, Zentrum",
+"id": "8573263",
+"modes": "bus"
+},
+{
+"name": "Niederglatt ZH,altes Schulhaus",
+"id": "8573262",
+"modes": "bus"
+},
+{
+"name": "Niederhasli",
+"id": "8503314",
+"modes": "train"
+},
+{
+"name": "Niederhasli, Bahnhof",
+"id": "8590723",
+"modes": "bus"
+},
+{
+"name": "Niederhasli, Dorf",
+"id": "8573264",
+"modes": "bus"
+},
+{
+"name": "Niederhasli, Heisel",
+"id": "8512173",
+"modes": "bus"
+},
+{
+"name": "Niederhasli, Hofstetterstrasse",
+"id": "8503885",
+"modes": "bus"
+},
+{
+"name": "Niederhasli, Nassenwil",
+"id": "8557034",
+"modes": "bus"
+},
+{
+"name": "Niederweningen",
+"id": "8503319",
+"modes": "train"
+},
+{
+"name": "Niederweningen Dorf",
+"id": "8503318",
+"modes": "train"
+},
+{
+"name": "Niederweningen, Bahnhof",
+"id": "8572586",
+"modes": "bus"
+},
+{
+"name": "Niederweningen, Dorf",
+"id": "8581673",
+"modes": "bus"
+},
+{
+"name": "Niederwil ZH",
+"id": "8587718",
+"modes": "bus"
+},
+{
+"name": "Nänikon, Grossriet",
+"id": "8590720",
+"modes": "bus"
+},
+{
+"name": "Nänikon, Heuwinkelstrasse",
+"id": "8590721",
+"modes": "bus"
+},
+{
+"name": "Nänikon-Greifensee",
+"id": "8503126",
+"modes": "train"
+},
+{
+"name": "Nänikon-Greifensee, Bahnhof",
+"id": "8507906",
+"modes": "bus"
+},
+{
+"name": "Nürensdorf, Berg",
+"id": "8576170",
+"modes": "bus"
+},
+{
+"name": "Nürensdorf, Chrüzstrass",
+"id": "8576167",
+"modes": "bus"
+},
+{
+"name": "Nürensdorf, Lindauerstrasse",
+"id": "8588469",
+"modes": "bus"
+},
+{
+"name": "Nürensdorf, Oberwil",
+"id": "8576169",
+"modes": "bus"
+},
+{
+"name": "Nürensdorf, Zentrum",
+"id": "8595267",
+"modes": "bus"
+},
+{
+"name": "Nürensdorf, Zentrum Süd",
+"id": "8595707",
+"modes": "bus"
+},
+{
+"name": "Oberembrach, Dorf",
+"id": "8506898",
+"modes": "bus"
+},
+{
+"name": "Oberengstringen, Eggbühl",
+"id": "8590725",
+"modes": "bus"
+},
+{
+"name": "Oberengstringen, Lanzrain",
+"id": "8590726",
+"modes": "bus"
+},
+{
+"name": "Oberengstringen, Paradies",
+"id": "8590727",
+"modes": "bus"
+},
+{
+"name": "Oberengstringen, Zentrum",
+"id": "8590728",
+"modes": "bus"
+},
+{
+"name": "Oberglatt ZH",
+"id": "8503312",
+"modes": "train"
+},
+{
+"name": "Oberglatt ZH, Bahnhof",
+"id": "8573237",
+"modes": "bus"
+},
+{
+"name": "Oberglatt ZH, Bälen",
+"id": "8582662",
+"modes": "bus"
+},
+{
+"name": "Oberglatt ZH, Mösli Hofstetten",
+"id": "8573236",
+"modes": "bus"
+},
+{
+"name": "Oberglatt ZH, Pistenende",
+"id": "8583761",
+"modes": "bus"
+},
+{
+"name": "Oberglatt ZH, Rietli",
+"id": "8573238",
+"modes": "bus"
+},
+{
+"name": "Oberglatt ZH, Zentrum",
+"id": "8573239",
+"modes": "bus"
+},
+{
+"name": "Oberhasli, Dorf",
+"id": "8590729",
+"modes": "bus"
+},
+{
+"name": "Oberhasli, Hasliberg",
+"id": "8590730",
+"modes": "bus"
+},
+{
+"name": "Oberhasli, Industrie",
+"id": "8557033",
+"modes": "bus"
+},
+{
+"name": "Oberhasli, Moosacker",
+"id": "8590731",
+"modes": "bus"
+},
+{
+"name": "Oberhasli, Post",
+"id": "8590732",
+"modes": "bus"
+},
+{
+"name": "Oberhasli, Spielplatz",
+"id": "8590733",
+"modes": "bus"
+},
+{
+"name": "Oberohringen, Friedenstrasse",
+"id": "8506691",
+"modes": "bus"
+},
+{
+"name": "Oberohringen, Industrie Asp",
+"id": "8512358",
+"modes": "bus"
+},
+{
+"name": "Oberrieden",
+"id": "8503203",
+"modes": "train"
+},
+{
+"name": "Oberrieden (See)",
+"id": "8503673",
+"modes": "boat"
+},
+{
+"name": "Oberrieden Dorf",
+"id": "8502209",
+"modes": "train"
+},
+{
+"name": "Oberrieden Dorf, Bahnhof",
+"id": "8590734",
+"modes": "bus"
+},
+{
+"name": "Oberrieden, Bahnhof",
+"id": "8579186",
+"modes": "bus"
+},
+{
+"name": "Oberrieden, Hubstrasse",
+"id": "8590735",
+"modes": "bus"
+},
+{
+"name": "Oberrieden, Seehalde",
+"id": "8579188",
+"modes": "bus"
+},
+{
+"name": "Oberrieden, Tannenbach",
+"id": "8589108",
+"modes": "bus"
+},
+{
+"name": "Oberrieden, Wattenbühlweg",
+"id": "8590736",
+"modes": "bus"
+},
+{
+"name": "Oberstammheim, Rietweg",
+"id": "8506954",
+"modes": "bus"
+},
+{
+"name": "Oberweningen, Hüeblistrasse",
+"id": "8575115",
+"modes": "bus"
+},
+{
+"name": "Oberweningen, Im Hüebli",
+"id": "8505361",
+"modes": "bus"
+},
+{
+"name": "Oberwinterthur",
+"id": "8506016",
+"modes": "train"
+},
+{
+"name": "Oberwinterthur, Bahnhof",
+"id": "8587017",
+"modes": "bus"
+},
+{
+"name": "Obfelden, Bachstrasse",
+"id": "8583482",
+"modes": "bus"
+},
+{
+"name": "Obfelden, Bickwil",
+"id": "8572604",
+"modes": "bus"
+},
+{
+"name": "Obfelden, Gessnerstrasse",
+"id": "8583481",
+"modes": "bus"
+},
+{
+"name": "Obfelden, Hölibachstrasse",
+"id": "8573195",
+"modes": "bus"
+},
+{
+"name": "Obfelden, Toussen",
+"id": "8502884",
+"modes": "bus"
+},
+{
+"name": "Obfelden, Unterlunnern",
+"id": "8502960",
+"modes": "bus"
+},
+{
+"name": "Obfelden, alte Post",
+"id": "8502778",
+"modes": "bus"
+},
+{
+"name": "Oerlingen",
+"id": "8580722",
+"modes": "bus"
+},
+{
+"name": "Oetwil a.d.L., Gässliacker",
+"id": "8510741",
+"modes": "bus"
+},
+{
+"name": "Oetwil a.d.L., Schweizäcker",
+"id": "8500926",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Beichlen",
+"id": "8588531",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Bergstrasse",
+"id": "8576025",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Buacher",
+"id": "8575963",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Felsengrund",
+"id": "8503163",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Gusch",
+"id": "8503165",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Holzhusen",
+"id": "8507330",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Langholz",
+"id": "8503169",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Willikon",
+"id": "8503185",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Zelgli",
+"id": "8575962",
+"modes": "bus"
+},
+{
+"name": "Oetwil am See, Zentrum",
+"id": "8503184",
+"modes": "bus"
+},
+{
+"name": "Oetwil an der Limmat, Halde",
+"id": "8590737",
+"modes": "bus"
+},
+{
+"name": "Oetwil an der Limmat, Oberdorf",
+"id": "8590738",
+"modes": "bus"
+},
+{
+"name": "Oetwil an der Limmat, Zentrum",
+"id": "8590739",
+"modes": "bus"
+},
+{
+"name": "Opfikon",
+"id": "8503340",
+"modes": "train"
+},
+{
+"name": "Opfikon, Aublick",
+"id": "8590740",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Austrasse",
+"id": "8590741",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Bahnhof",
+"id": "8590742",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Bubenholz",
+"id": "8590743",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Dorf",
+"id": "8590744",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Fernsicht",
+"id": "8590745",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Grossacker",
+"id": "8590747",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Grätzli",
+"id": "8590746",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Neuwiesen",
+"id": "8590748",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Schulstrasse",
+"id": "8580536",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Schwimmbad",
+"id": "8594553",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Vreniker",
+"id": "8590750",
+"modes": "bus"
+},
+{
+"name": "Opfikon, Zil",
+"id": "8590632",
+"modes": "bus"
+},
+{
+"name": "Ossingen",
+"id": "8506023",
+"modes": "train"
+},
+{
+"name": "Ossingen, Bahnhof",
+"id": "8573199",
+"modes": "bus"
+},
+{
+"name": "Ossingen, Usserdorf",
+"id": "8573200",
+"modes": "bus"
+},
+{
+"name": "Otelfingen",
+"id": "8503528",
+"modes": "train"
+},
+{
+"name": "Otelfingen Golfpark",
+"id": "8503525",
+"modes": "train"
+},
+{
+"name": "Otelfingen, Alte Post",
+"id": "8576236",
+"modes": "bus"
+},
+{
+"name": "Otelfingen, Bahnhof",
+"id": "8576235",
+"modes": "bus"
+},
+{
+"name": "Otelfingen, Industrie/Golfpark",
+"id": "8510954",
+"modes": "bus"
+},
+{
+"name": "Otelfingen, Landstrasse",
+"id": "8595143",
+"modes": "bus"
+},
+{
+"name": "Otelfingen, Schule",
+"id": "8576237",
+"modes": "bus"
+},
+{
+"name": "Ottenbach, Engelwiese",
+"id": "8582790",
+"modes": "bus"
+},
+{
+"name": "Ottenbach, Geeren",
+"id": "8583363",
+"modes": "bus"
+},
+{
+"name": "Ottenbach, Hinterdorf",
+"id": "8572605",
+"modes": "bus"
+},
+{
+"name": "Ottenbach, Rickenbach",
+"id": "8573194",
+"modes": "bus"
+},
+{
+"name": "Ottenbach, Rigiblick",
+"id": "8583069",
+"modes": "bus"
+},
+{
+"name": "Ottenbach, Ulmenhof",
+"id": "8572606",
+"modes": "bus"
+},
+{
+"name": "Ottenbach, Zentrum",
+"id": "8502779",
+"modes": "bus"
+},
+{
+"name": "Ottikon (Gossau), Brüschweid",
+"id": "8587986",
+"modes": "bus"
+},
+{
+"name": "Ottikon (Gossau), Hasenacher",
+"id": "8587987",
+"modes": "bus"
+},
+{
+"name": "Ottikon (Gossau), Hellberg",
+"id": "8587988",
+"modes": "bus"
+},
+{
+"name": "Ottikon (Gossau), Kirschgarten",
+"id": "8587991",
+"modes": "bus"
+},
+{
+"name": "Ottikon (Gossau), Kreisel",
+"id": "8503182",
+"modes": "bus"
+},
+{
+"name": "Ottikon (Gossau), Strick",
+"id": "8576034",
+"modes": "bus"
+},
+{
+"name": "Ottikon (Gossau), Unterottikon",
+"id": "8576020",
+"modes": "bus"
+},
+{
+"name": "Ottikon (Gossau),Herschmettlen",
+"id": "8587989",
+"modes": "bus"
+},
+{
+"name": "Ottikon b. Kemptthal",
+"id": "8503376",
+"modes": "bus"
+},
+{
+"name": "Pfaffhausen, Feldhof",
+"id": "8590751",
+"modes": "bus"
+},
+{
+"name": "Pfaffhausen, Müseren",
+"id": "8591832",
+"modes": "bus"
+},
+{
+"name": "Pfaffhausen, Pfaffenstein",
+"id": "8590752",
+"modes": "bus"
+},
+{
+"name": "Pfaffhausen, Sängglen",
+"id": "8590753",
+"modes": "bus"
+},
+{
+"name": "Pfungen",
+"id": "8506042",
+"modes": "train"
+},
+{
+"name": "Pfungen, Bahnhof",
+"id": "8576147",
+"modes": "bus"
+},
+{
+"name": "Pfungen, Eskimo",
+"id": "8576148",
+"modes": "bus"
+},
+{
+"name": "Pfungen, Wani",
+"id": "8596078",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH",
+"id": "8503301",
+"modes": "train"
+},
+{
+"name": "Pfäffikon ZH, Bahnhof",
+"id": "8573499",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Berg",
+"id": "8503552",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Bussenhausen",
+"id": "8503562",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Faichrüti",
+"id": "8503566",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Frohwies",
+"id": "8581585",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Grundstrasse",
+"id": "8573540",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Güchweg",
+"id": "8583770",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Hermatswil",
+"id": "8503555",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Humbel",
+"id": "8503554",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Hörnlistrasse",
+"id": "8573550",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Matten",
+"id": "8582659",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Mettlenstrasse",
+"id": "8583487",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Rainstrasse",
+"id": "8583771",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Ruetschbergstr.",
+"id": "8573502",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Steinwiesstrasse",
+"id": "8581779",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Sulzberg",
+"id": "8573528",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Wallikon",
+"id": "8503553",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Wiesengrund",
+"id": "8503556",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, Witzberg",
+"id": "8582658",
+"modes": "bus"
+},
+{
+"name": "Pfäffikon ZH, im Spitz",
+"id": "8573501",
+"modes": "bus"
+},
+{
+"name": "Rafz",
+"id": "8503404",
+"modes": "train"
+},
+{
+"name": "Rafz, Bahnhof",
+"id": "8573709",
+"modes": "bus"
+},
+{
+"name": "Rafz, Bleiki",
+"id": "8582103",
+"modes": "bus"
+},
+{
+"name": "Rafz, Friedhof",
+"id": "8583772",
+"modes": "bus"
+},
+{
+"name": "Rafz, Pflegeheim Peteracker",
+"id": "8583590",
+"modes": "bus"
+},
+{
+"name": "Rafz, Post",
+"id": "8503576",
+"modes": "bus"
+},
+{
+"name": "Rafz, Usserdorf",
+"id": "8583589",
+"modes": "bus"
+},
+{
+"name": "Regensberg, Dorf",
+"id": "8576289",
+"modes": "bus"
+},
+{
+"name": "Regensberg, Hirsmühle",
+"id": "8576287",
+"modes": "bus"
+},
+{
+"name": "Regensberg, Höfli",
+"id": "8576288",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Allmend",
+"id": "8595714",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Altersheim",
+"id": "8590754",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Althard/Bahnhof",
+"id": "8576280",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Chrüzächer",
+"id": "8576264",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Dreispitz",
+"id": "8576269",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Feldblumenstrasse",
+"id": "8590756",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Furtbächli",
+"id": "8576278",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Gemeindehaus",
+"id": "8576265",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Hardhölzli",
+"id": "8576279",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Holenbach",
+"id": "8576275",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Lettenhau",
+"id": "8576243",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Moosächer",
+"id": "8590755",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Obstgarten",
+"id": "8576244",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Ostring",
+"id": "8576246",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Pumpwerkstrasse",
+"id": "8590757",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Querstrasse",
+"id": "8590758",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Spittelhölzli",
+"id": "8511473",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Sportanlage Wisa.",
+"id": "8576270",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Strassenverkehrs.",
+"id": "8590759",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Zentrum",
+"id": "8576245",
+"modes": "bus"
+},
+{
+"name": "Regensdorf, Zentrum Ost",
+"id": "8590760",
+"modes": "bus"
+},
+{
+"name": "Regensdorf-Watt",
+"id": "8503526",
+"modes": "train"
+},
+{
+"name": "Regensdorf-Watt, Bahnhof",
+"id": "8590878",
+"modes": "bus"
+},
+{
+"name": "Reppischhof",
+"id": "8502278",
+"modes": "train"
+},
+{
+"name": "Reppischhof, Bahnhof",
+"id": "8511434",
+"modes": "bus"
+},
+{
+"name": "Reutlingen",
+"id": "8506036",
+"modes": "train"
+},
+{
+"name": "Rheinau Kraftwerk",
+"id": "8530651",
+"modes": "boat"
+},
+{
+"name": "Rheinau, Galgenbuck",
+"id": "8573434",
+"modes": "bus"
+},
+{
+"name": "Rheinau, Hallenbad",
+"id": "8573433",
+"modes": "bus"
+},
+{
+"name": "Rheinau, Klosterplatz",
+"id": "8503520",
+"modes": "bus"
+},
+{
+"name": "Rheinau, Psych. Uniklinik",
+"id": "8506763",
+"modes": "bus"
+},
+{
+"name": "Rheinau, Schulplatz",
+"id": "8506878",
+"modes": "bus"
+},
+{
+"name": "Rheinau, Unterstadt",
+"id": "8506768",
+"modes": "bus"
+},
+{
+"name": "Rheinsfelden",
+"id": "8530657",
+"modes": "boat"
+},
+{
+"name": "Richterswil",
+"id": "8503207",
+"modes": "train"
+},
+{
+"name": "Richterswil (See)",
+"id": "8503669",
+"modes": "boat"
+},
+{
+"name": "Richterswil, Bahnhof",
+"id": "8576106",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Bächlistrasse",
+"id": "8576109",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Chrummbächli",
+"id": "8576112",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Im Leemann",
+"id": "8576113",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Kerag",
+"id": "8576108",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Neuhus",
+"id": "8576110",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Obermatt",
+"id": "8576117",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Schwyzerstrasse",
+"id": "8588308",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Speerstrasse",
+"id": "8576114",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Säumerstrasse",
+"id": "8577509",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Untere Schwanden",
+"id": "8576116",
+"modes": "bus"
+},
+{
+"name": "Richterswil, Wisli",
+"id": "8576107",
+"modes": "bus"
+},
+{
+"name": "Rickenbach Sulz, Mottlistrasse",
+"id": "8573310",
+"modes": "bus"
+},
+{
+"name": "Rickenbach Sulz, Sunnezirkel",
+"id": "8506749",
+"modes": "bus"
+},
+{
+"name": "Rickenbach ZH, Dorf",
+"id": "8506748",
+"modes": "bus"
+},
+{
+"name": "Rickenbach-Attikon",
+"id": "8506018",
+"modes": "train"
+},
+{
+"name": "Rickenbach-Attikon, Bahnhof",
+"id": "8573311",
+"modes": "bus"
+},
+{
+"name": "Riedikon, Chis/Naturstation",
+"id": "8503168",
+"modes": "bus"
+},
+{
+"name": "Riedikon, Dorf",
+"id": "8503189",
+"modes": "bus"
+},
+{
+"name": "Riedt b. Neerach, Riedacher",
+"id": "8503860",
+"modes": "bus"
+},
+{
+"name": "Riedt b. Neerach, Storchen",
+"id": "8582751",
+"modes": "bus"
+},
+{
+"name": "Riet (Neftenbach)",
+"id": "8573679",
+"modes": "bus"
+},
+{
+"name": "Rifferswil, Hausmatte",
+"id": "8583855",
+"modes": "bus"
+},
+{
+"name": "Rifferswil, Oberrifferswil",
+"id": "8502554",
+"modes": "bus"
+},
+{
+"name": "Rifferswil, Seleger Moor",
+"id": "8573170",
+"modes": "bus"
+},
+{
+"name": "Rifferswil, Unterrifferswil",
+"id": "8573171",
+"modes": "bus"
+},
+{
+"name": "Rikon",
+"id": "8506005",
+"modes": "train"
+},
+{
+"name": "Rikon im Tösstal, Bahnhof",
+"id": "8580793",
+"modes": "bus"
+},
+{
+"name": "Ringlikon",
+"id": "8503056",
+"modes": "train"
+},
+{
+"name": "Ringlikon, Bahnhof",
+"id": "8511417",
+"modes": "bus"
+},
+{
+"name": "Ringlikon, Dorf",
+"id": "8574780",
+"modes": "bus"
+},
+{
+"name": "Ringlikon, Gättern",
+"id": "8574898",
+"modes": "bus"
+},
+{
+"name": "Ringlikon, Langwies",
+"id": "8573714",
+"modes": "bus"
+},
+{
+"name": "Rorbas, Aubrücke",
+"id": "8506890",
+"modes": "bus"
+},
+{
+"name": "Rorbas, Bruggi",
+"id": "8557041",
+"modes": "bus"
+},
+{
+"name": "Rorbas, Bütbergstrasse",
+"id": "8557040",
+"modes": "bus"
+},
+{
+"name": "Rorbas, Dorfplatz",
+"id": "8573219",
+"modes": "bus"
+},
+{
+"name": "Rorbas, Hirschen",
+"id": "8573220",
+"modes": "bus"
+},
+{
+"name": "Rudolfingen, Dorf",
+"id": "8573435",
+"modes": "bus"
+},
+{
+"name": "Rumlikon, Dorfstrasse",
+"id": "8503561",
+"modes": "bus"
+},
+{
+"name": "Rumlikon, Stuketen",
+"id": "8573532",
+"modes": "bus"
+},
+{
+"name": "Russikon, Dorf",
+"id": "8583869",
+"modes": "bus"
+},
+{
+"name": "Russikon, Gemeindehaus",
+"id": "8503792",
+"modes": "bus"
+},
+{
+"name": "Russikon, Kirche",
+"id": "8573530",
+"modes": "bus"
+},
+{
+"name": "Russikon, Morgenthal",
+"id": "8573511",
+"modes": "bus"
+},
+{
+"name": "Russikon, Platte",
+"id": "8573531",
+"modes": "bus"
+},
+{
+"name": "Russikon, Tüfi",
+"id": "8573529",
+"modes": "bus"
+},
+{
+"name": "Russikon, Wilhof",
+"id": "8503563",
+"modes": "bus"
+},
+{
+"name": "Rutschwil",
+"id": "8573698",
+"modes": "bus"
+},
+{
+"name": "Rämismühle-Zell",
+"id": "8506006",
+"modes": "train"
+},
+{
+"name": "Rämismühle-Zell, Bahnhof",
+"id": "8580531",
+"modes": "bus"
+},
+{
+"name": "Räterschen",
+"id": "8506015",
+"modes": "train"
+},
+{
+"name": "Räterschen, Bahnhof",
+"id": "8595913",
+"modes": "bus"
+},
+{
+"name": "Rümlang",
+"id": "8503311",
+"modes": "train"
+},
+{
+"name": "Rümlang, Bahnhof",
+"id": "8573241",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Bäuler",
+"id": "8590762",
+"modes": "bus,tram"
+},
+{
+"name": "Rümlang, Chilestieg",
+"id": "8595711",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Gemeindehaus",
+"id": "8590767",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Heuelstrasse",
+"id": "8595709",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Hofwisenunterführung",
+"id": "8595712",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Hörnlistrasse",
+"id": "8594236",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Ifangstrasse",
+"id": "8595710",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Industrie",
+"id": "8590763",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Letten",
+"id": "8590765",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Oberdorf",
+"id": "8590766",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Riedmatt",
+"id": "8573240",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Riedmattstrasse",
+"id": "8590768",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Rümelbach",
+"id": "8573242",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Wibachstrasse",
+"id": "8590769",
+"modes": "bus"
+},
+{
+"name": "Rümlang, Zürichweg",
+"id": "8595713",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon",
+"id": "8503201",
+"modes": "train"
+},
+{
+"name": "Rüschlikon (See)",
+"id": "8503675",
+"modes": "boat"
+},
+{
+"name": "Rüschlikon, Bahnhof",
+"id": "8590771",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Belvoir",
+"id": "8590772",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Bodengasse",
+"id": "8590773",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Eggrain",
+"id": "8590775",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Langhaldenstrasse",
+"id": "8590776",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Loorain",
+"id": "8590777",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Moosstrasse",
+"id": "8590779",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Park im Grüene",
+"id": "8590780",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Rebsteig",
+"id": "8590781",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Schlossstrasse",
+"id": "8590783",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Säumerstrasse",
+"id": "8590782",
+"modes": "bus"
+},
+{
+"name": "Rüschlikon, Weidstrasse",
+"id": "8590784",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH",
+"id": "8503121",
+"modes": "train"
+},
+{
+"name": "Rüti ZH, Bahnhof",
+"id": "8576103",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Bandwies",
+"id": "8588036",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Bergacher",
+"id": "8588037",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Ferrach",
+"id": "8578564",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Gruebenplatz",
+"id": "8588039",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Gubel",
+"id": "8587945",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Jonamarkt",
+"id": "8576050",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Laufenbach",
+"id": "8587946",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Löwen",
+"id": "8578565",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Moosstrasse",
+"id": "8588040",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Pilgerhof",
+"id": "8588041",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Rekrutierungszentrum",
+"id": "8503396",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Seefeldstrasse",
+"id": "8576076",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Sonnenplatz",
+"id": "8512139",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Sportplatz",
+"id": "8503358",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Steinacher",
+"id": "8588042",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Steinstrasse",
+"id": "8588043",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Unterwiesstrasse",
+"id": "8503355",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Waldau",
+"id": "8594538",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Weier",
+"id": "8578563",
+"modes": "bus"
+},
+{
+"name": "Rüti ZH, Würzhalde",
+"id": "8587947",
+"modes": "bus"
+},
+{
+"name": "Saland",
+"id": "8506009",
+"modes": "train"
+},
+{
+"name": "Saland, Bahnhof",
+"id": "8583693",
+"modes": "bus"
+},
+{
+"name": "Saland, Dillhus",
+"id": "8573547",
+"modes": "bus"
+},
+{
+"name": "Saland, Dorf",
+"id": "8573546",
+"modes": "bus"
+},
+{
+"name": "Saland, Juckeren",
+"id": "8503560",
+"modes": "bus"
+},
+{
+"name": "Saland, Laubberg",
+"id": "8573545",
+"modes": "bus"
+},
+{
+"name": "Samstagern",
+"id": "8503286",
+"modes": "train"
+},
+{
+"name": "Samstagern, Bahnhof",
+"id": "8576126",
+"modes": "bus"
+},
+{
+"name": "Samstagern, Drei Eichen",
+"id": "8576124",
+"modes": "bus"
+},
+{
+"name": "Samstagern, Frohberg",
+"id": "8576118",
+"modes": "bus"
+},
+{
+"name": "Samstagern, Fälmis",
+"id": "8576123",
+"modes": "bus"
+},
+{
+"name": "Samstagern, Im Walder",
+"id": "8576120",
+"modes": "bus"
+},
+{
+"name": "Samstagern, Sagenbach",
+"id": "8576119",
+"modes": "bus"
+},
+{
+"name": "Samstagern, Zopfschmitten",
+"id": "8576122",
+"modes": "bus"
+},
+{
+"name": "Schalchen, altes Schulhaus",
+"id": "8581691",
+"modes": "bus"
+},
+{
+"name": "Scheuren",
+"id": "8503064",
+"modes": "train"
+},
+{
+"name": "Scheuren, Station",
+"id": "8590785",
+"modes": "bus"
+},
+{
+"name": "Schlatt ZH, Berg b.Waltenstein",
+"id": "8579712",
+"modes": "bus"
+},
+{
+"name": "Schlatt ZH, Oberschlatt",
+"id": "8573669",
+"modes": "bus"
+},
+{
+"name": "Schlatt ZH, Schulhaus",
+"id": "8573668",
+"modes": "bus"
+},
+{
+"name": "Schlatt ZH, Unterschlatt",
+"id": "8506692",
+"modes": "bus"
+},
+{
+"name": "Schlatt ZH, Waltenstein",
+"id": "8573667",
+"modes": "bus"
+},
+{
+"name": "Schleinikon, Dachsleren",
+"id": "8575017",
+"modes": "bus"
+},
+{
+"name": "Schleinikon, Gemeindehaus",
+"id": "8505349",
+"modes": "bus"
+},
+{
+"name": "Schleinikon, Wasen",
+"id": "8575027",
+"modes": "bus"
+},
+{
+"name": "Schlieren",
+"id": "8503509",
+"modes": "train"
+},
+{
+"name": "Schlieren, Am Rietpark",
+"id": "8590789",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Bahnhof",
+"id": "8590786",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Bahnhof Nord",
+"id": "8590787",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Brunngasse",
+"id": "8590788",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Feldstrasse",
+"id": "8590790",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Gasometerbrücke",
+"id": "8590791",
+"modes": "bus,tram"
+},
+{
+"name": "Schlieren, Geissweid",
+"id": "8596007",
+"modes": "bus,tram"
+},
+{
+"name": "Schlieren, Goldschlägistrasse",
+"id": "8590798",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Heimeliweg",
+"id": "8590792",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Industrie Gaswerk",
+"id": "8590793",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Kampstrasse",
+"id": "8557101",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Kesslerplatz",
+"id": "8590794",
+"modes": "bus,tram"
+},
+{
+"name": "Schlieren, Meuchwis",
+"id": "8596006",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Mülligen",
+"id": "8590795",
+"modes": "bus,tram"
+},
+{
+"name": "Schlieren, Nassacker",
+"id": "8590796",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Reitmen",
+"id": "8590797",
+"modes": "bus,tram"
+},
+{
+"name": "Schlieren, Rütistrasse",
+"id": "8590799",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Spital Limmattal",
+"id": "8590800",
+"modes": "bus,tram"
+},
+{
+"name": "Schlieren, Steinacker",
+"id": "8590801",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Talacker-Windegg",
+"id": "8590802",
+"modes": "bus"
+},
+{
+"name": "Schlieren, Wagonsfabrik",
+"id": "8590803",
+"modes": "bus,tram"
+},
+{
+"name": "Schlieren, Zentrum/Bahnhof",
+"id": "8590805",
+"modes": "bus,tram"
+},
+{
+"name": "Schloss Laufen am Rheinfall",
+"id": "8506039",
+"modes": "train"
+},
+{
+"name": "Schloss Laufen, Lauferstrasse",
+"id": "8511374",
+"modes": "bus"
+},
+{
+"name": "Schloss Laufen, Rheinfall",
+"id": "8582052",
+"modes": "bus"
+},
+{
+"name": "Schmidrüti, Buchenenstock",
+"id": "8573647",
+"modes": "bus"
+},
+{
+"name": "Schmidrüti, Dorf",
+"id": "8573646",
+"modes": "bus"
+},
+{
+"name": "Schottikon",
+"id": "8506035",
+"modes": "train"
+},
+{
+"name": "Schottikon, Bahnhof",
+"id": "8595914",
+"modes": "bus"
+},
+{
+"name": "Schwerzenbach ZH",
+"id": "8503127",
+"modes": "train"
+},
+{
+"name": "Schwerzenbach ZH, Bahnhof",
+"id": "8576127",
+"modes": "bus"
+},
+{
+"name": "Schwerzenbach ZH, Dorf",
+"id": "8590806",
+"modes": "bus"
+},
+{
+"name": "Schöfflisdorf, Gemeindehaus",
+"id": "8580453",
+"modes": "bus"
+},
+{
+"name": "Schöfflisdorf-Oberwen, Bahnhof",
+"id": "8587321",
+"modes": "bus"
+},
+{
+"name": "Schöfflisdorf-Oberweningen",
+"id": "8503317",
+"modes": "train"
+},
+{
+"name": "Schönenberg ZH, Aesch",
+"id": "8573566",
+"modes": "bus"
+},
+{
+"name": "Schönenberg ZH, Dorfhuus",
+"id": "8596115",
+"modes": "bus"
+},
+{
+"name": "Schönenberg ZH, Mühlestalden",
+"id": "8503864",
+"modes": "bus"
+},
+{
+"name": "Schönenberg ZH, Müsli",
+"id": "8503897",
+"modes": "bus"
+},
+{
+"name": "Schönenberg ZH, Neubad",
+"id": "8573567",
+"modes": "bus"
+},
+{
+"name": "Schönenberg ZH, Sonne",
+"id": "8573579",
+"modes": "bus"
+},
+{
+"name": "Schönenberg ZH, Tanne",
+"id": "8502954",
+"modes": "bus"
+},
+{
+"name": "Schönenberg ZH, Wolfbühl",
+"id": "8573580",
+"modes": "bus"
+},
+{
+"name": "Schönenberg ZH, Zweierhof",
+"id": "8573568",
+"modes": "bus"
+},
+{
+"name": "Seegräben, Gemeindehaus",
+"id": "8595396",
+"modes": "bus"
+},
+{
+"name": "Sennhof-Kyburg",
+"id": "8506003",
+"modes": "train"
+},
+{
+"name": "Sennhof-Kyburg, Bahnhof",
+"id": "8508011",
+"modes": "bus"
+},
+{
+"name": "Seuzach",
+"id": "8506020",
+"modes": "train"
+},
+{
+"name": "Seuzach, Alterszentrum",
+"id": "8503436",
+"modes": "bus"
+},
+{
+"name": "Seuzach, Bahnhof",
+"id": "8576297",
+"modes": "bus"
+},
+{
+"name": "Seuzach, Breitestrasse",
+"id": "8594297",
+"modes": "bus"
+},
+{
+"name": "Seuzach, Forrenbergstrasse",
+"id": "8582180",
+"modes": "bus"
+},
+{
+"name": "Seuzach, Gemeindehaus",
+"id": "8574236",
+"modes": "bus"
+},
+{
+"name": "Seuzach, Im Räbhag",
+"id": "8583591",
+"modes": "bus"
+},
+{
+"name": "Seuzach, Mörsburgstrasse",
+"id": "8594199",
+"modes": "bus"
+},
+{
+"name": "Sihlau",
+"id": "8503099",
+"modes": "train"
+},
+{
+"name": "Sihlbrugg, Alter Bahnhof",
+"id": "8595330",
+"modes": "bus"
+},
+{
+"name": "Sihlwald",
+"id": "8503098",
+"modes": "train"
+},
+{
+"name": "Sihlwald, Bahnhof",
+"id": "8590807",
+"modes": "bus"
+},
+{
+"name": "Sood-Oberleimbach",
+"id": "8503095",
+"modes": "train"
+},
+{
+"name": "Spital Zollikerberg",
+"id": "8503077",
+"modes": "train"
+},
+{
+"name": "Stadel b. N., Musterplatz",
+"id": "8573252",
+"modes": "bus"
+},
+{
+"name": "Stadel b. N., Neuwis-Huus",
+"id": "8573251",
+"modes": "bus"
+},
+{
+"name": "Stadel b. N., Stig",
+"id": "8573267",
+"modes": "bus"
+},
+{
+"name": "Stadel b. N., Zentrum",
+"id": "8503786",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Aegerten",
+"id": "8573724",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Aumüli",
+"id": "8573715",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Bleiki",
+"id": "8503691",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Diebis",
+"id": "8573731",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Dorf",
+"id": "8503690",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Gamlikon",
+"id": "8503694",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Langfuren",
+"id": "8583053",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Loomatt",
+"id": "8581059",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Sellenbüren",
+"id": "8503696",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Tägerst",
+"id": "8573716",
+"modes": "bus"
+},
+{
+"name": "Stallikon, Wolfenhof",
+"id": "8503689",
+"modes": "bus"
+},
+{
+"name": "Stammheim",
+"id": "8506024",
+"modes": "train"
+},
+{
+"name": "Stammheim, Bahnhof",
+"id": "8573203",
+"modes": "bus"
+},
+{
+"name": "Stammheim, Frohsinn",
+"id": "8573328",
+"modes": "bus"
+},
+{
+"name": "Steg",
+"id": "8503135",
+"modes": "train"
+},
+{
+"name": "Steg im Tösstal, Bahnhof",
+"id": "8587950",
+"modes": "bus"
+},
+{
+"name": "Steg im Tösstal, Chlital",
+"id": "8508145",
+"modes": "bus"
+},
+{
+"name": "Steinmaur",
+"id": "8503316",
+"modes": "train"
+},
+{
+"name": "Steinmaur, Bahnhof",
+"id": "8573275",
+"modes": "bus"
+},
+{
+"name": "Steinmaur, Gemeindehaus",
+"id": "8573274",
+"modes": "bus"
+},
+{
+"name": "Steinmaur, Heitlig",
+"id": "8573272",
+"modes": "bus"
+},
+{
+"name": "Steinmaur, Obersteinmaur",
+"id": "8573273",
+"modes": "bus"
+},
+{
+"name": "Steinmaur, Sünikon",
+"id": "8583692",
+"modes": "bus"
+},
+{
+"name": "Sternenberg, Gfell",
+"id": "8503627",
+"modes": "bus"
+},
+{
+"name": "Sternenberg, Höchstock",
+"id": "8573282",
+"modes": "bus"
+},
+{
+"name": "Sternenberg, Kirche",
+"id": "8581688",
+"modes": "bus"
+},
+{
+"name": "Sternenberg, Rossweid",
+"id": "8573283",
+"modes": "bus"
+},
+{
+"name": "Sternenberg, Sunnenbad",
+"id": "8581687",
+"modes": "bus"
+},
+{
+"name": "Stettbach",
+"id": "8503147",
+"modes": "train"
+},
+{
+"name": "Stettbach, Bahnhof",
+"id": "8591065",
+"modes": "bus,tram"
+},
+{
+"name": "Stäfa",
+"id": "8503107",
+"modes": "train"
+},
+{
+"name": "Stäfa (See)",
+"id": "8503665",
+"modes": "boat"
+},
+{
+"name": "Stäfa, Bahnhof",
+"id": "8576101",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Binz",
+"id": "8576054",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Dorf",
+"id": "8576062",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Echtlenbach",
+"id": "8587686",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Frohberg",
+"id": "8590447",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Grund",
+"id": "8576066",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Kehlhof",
+"id": "8503359",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Kniebreche",
+"id": "8575973",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Krone",
+"id": "8576067",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Landi",
+"id": "8576063",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Lattenberg",
+"id": "8587685",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Laubisrüti",
+"id": "8503361",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Lindenbänkli",
+"id": "8575974",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Metzg",
+"id": "8587948",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Mies",
+"id": "8576061",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Mühlehölzli",
+"id": "8503172",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Obstgarten",
+"id": "8576064",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Phonak",
+"id": "8576060",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Rain",
+"id": "8587687",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Schützenhaus Wanne",
+"id": "8575972",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Strandbad",
+"id": "8588139",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Tränkebachstrasse",
+"id": "8576065",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Uelikon",
+"id": "8503186",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Wiesengrund",
+"id": "8587688",
+"modes": "bus"
+},
+{
+"name": "Stäfa, Wässerwies",
+"id": "8587949",
+"modes": "bus"
+},
+{
+"name": "Sulzbach",
+"id": "8503263",
+"modes": "bus"
+},
+{
+"name": "Tagelswangen, Buckstrasse",
+"id": "8575938",
+"modes": "bus"
+},
+{
+"name": "Tagelswangen, Dorf",
+"id": "8503378",
+"modes": "bus"
+},
+{
+"name": "Tagelswangen, Gerenhalde",
+"id": "8588279",
+"modes": "bus"
+},
+{
+"name": "Tagelswangen, Herdlen",
+"id": "8595538",
+"modes": "bus"
+},
+{
+"name": "Tagelswangen, Oberwis",
+"id": "8575937",
+"modes": "bus"
+},
+{
+"name": "Tann, Blatt",
+"id": "8576072",
+"modes": "bus"
+},
+{
+"name": "Tann, Härtiplatz",
+"id": "8576041",
+"modes": "bus"
+},
+{
+"name": "Tann, Nauen",
+"id": "8503173",
+"modes": "bus"
+},
+{
+"name": "Tann, Sonnenberg",
+"id": "8503171",
+"modes": "bus"
+},
+{
+"name": "Tann-Dürnten",
+"id": "8503139",
+"modes": "train"
+},
+{
+"name": "Teufen ZH, Oberteufen",
+"id": "8573215",
+"modes": "bus"
+},
+{
+"name": "Teufen ZH, Schloss",
+"id": "8573217",
+"modes": "bus"
+},
+{
+"name": "Teufen ZH, Schulhaus",
+"id": "8573216",
+"modes": "bus"
+},
+{
+"name": "Teufen ZH, Unterteufen",
+"id": "8503874",
+"modes": "bus"
+},
+{
+"name": "Thalheim an der Thur",
+"id": "8576303",
+"modes": "bus"
+},
+{
+"name": "Thalheim-Altikon",
+"id": "8506022",
+"modes": "train"
+},
+{
+"name": "Thalheim-Altikon, Bahnhof",
+"id": "8576301",
+"modes": "bus"
+},
+{
+"name": "Thalwil",
+"id": "8503202",
+"modes": "train"
+},
+{
+"name": "Thalwil (See)",
+"id": "8503674",
+"modes": "boat"
+},
+{
+"name": "Thalwil, Aegertli",
+"id": "8590811",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Alterszentrum",
+"id": "8590812",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Archstrasse",
+"id": "8590813",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Aubrigstrasse",
+"id": "8590814",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Bahnhof",
+"id": "8573168",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Böni",
+"id": "8590815",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Ebnet",
+"id": "8503791",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Feldstrasse",
+"id": "8573164",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Gewerbestrasse",
+"id": "8590817",
+"modes": "bus"
+},
+{
+"name": "Thalwil, In Reben",
+"id": "8590818",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Mettli",
+"id": "8590819",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Mühlebachplatz",
+"id": "8573166",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Oberdorf",
+"id": "8511407",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Oeggisbüelplatz",
+"id": "8590820",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Pilgerweg",
+"id": "8590822",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Platte",
+"id": "8590823",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Rainstrasse",
+"id": "8590825",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Rudishaldenstrasse",
+"id": "8590826",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Schwandelstrasse",
+"id": "8511480",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Schützenhaus",
+"id": "8573165",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Seehaldenstrasse",
+"id": "8590828",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Sonnenberg",
+"id": "8595406",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Trotte",
+"id": "8590829",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Zehntenstrasse",
+"id": "8590830",
+"modes": "bus"
+},
+{
+"name": "Thalwil, Zentrum",
+"id": "8573167",
+"modes": "bus"
+},
+{
+"name": "Theilingen, Post",
+"id": "8575936",
+"modes": "bus"
+},
+{
+"name": "Theilingen, Schwemmrüti",
+"id": "8573533",
+"modes": "bus"
+},
+{
+"name": "Truttikon",
+"id": "8573438",
+"modes": "bus"
+},
+{
+"name": "Trüllikon, Dorf",
+"id": "8573437",
+"modes": "bus"
+},
+{
+"name": "Trüllikon, Kindergarten",
+"id": "8573436",
+"modes": "bus"
+},
+{
+"name": "Turbenthal",
+"id": "8506007",
+"modes": "train"
+},
+{
+"name": "Turbenthal, Abzw. Auli",
+"id": "8573640",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Bahnhof",
+"id": "8573519",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Freckmünd",
+"id": "8573645",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Fridtal",
+"id": "8573517",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Girenbad",
+"id": "8573672",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Gosswil",
+"id": "8573639",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Hutzikon",
+"id": "8573518",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Kehlhof",
+"id": "8573521",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Kellersacker",
+"id": "8573644",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Neubrunn",
+"id": "8573523",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Oberhofen",
+"id": "8573522",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Schloss",
+"id": "8573520",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Seelmatten",
+"id": "8573524",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Tablat",
+"id": "8573637",
+"modes": "bus"
+},
+{
+"name": "Turbenthal, Usserdorfweg",
+"id": "8583773",
+"modes": "bus"
+},
+{
+"name": "Turbenthal,Strandbad Bichelsee",
+"id": "8573525",
+"modes": "bus"
+},
+{
+"name": "Tössegg",
+"id": "8530654",
+"modes": "boat"
+},
+{
+"name": "Uerikon",
+"id": "8503108",
+"modes": "train"
+},
+{
+"name": "Uerikon (See)",
+"id": "8503666",
+"modes": "boat"
+},
+{
+"name": "Uerikon, Bahnhof",
+"id": "8576057",
+"modes": "bus"
+},
+{
+"name": "Uerikon, Gsteig",
+"id": "8576056",
+"modes": "bus"
+},
+{
+"name": "Uerikon, Moritzberg",
+"id": "8576059",
+"modes": "bus"
+},
+{
+"name": "Uerikon, Rietlirain",
+"id": "8588533",
+"modes": "bus"
+},
+{
+"name": "Uerikon, Ritterhaus",
+"id": "8575975",
+"modes": "bus"
+},
+{
+"name": "Uerikon, Töbeli",
+"id": "8576058",
+"modes": "bus"
+},
+{
+"name": "Uerzlikon, Dorf",
+"id": "8580297",
+"modes": "bus"
+},
+{
+"name": "Uerzlikon, Kappelerstrasse",
+"id": "8573185",
+"modes": "bus"
+},
+{
+"name": "Uerzlikon, Weid",
+"id": "8573186",
+"modes": "bus"
+},
+{
+"name": "Uetikon",
+"id": "8503105",
+"modes": "train"
+},
+{
+"name": "Uetikon am See (See)",
+"id": "8503663",
+"modes": "boat"
+},
+{
+"name": "Uetikon am See, Bahnhof",
+"id": "8587951",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Bergheim",
+"id": "8588044",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Brandrain",
+"id": "8588429",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Forbüelstrasse",
+"id": "8594644",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Gemeindehaus",
+"id": "8588046",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Grossdorf",
+"id": "8576086",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Kleindorf",
+"id": "8503363",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Oergelacher",
+"id": "8588048",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Rundi",
+"id": "8588049",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Stötzli",
+"id": "8594645",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Talstrasse",
+"id": "8588045",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See, Tramstrasse",
+"id": "8588430",
+"modes": "bus"
+},
+{
+"name": "Uetikon am See,Binzigerstrasse",
+"id": "8594643",
+"modes": "bus"
+},
+{
+"name": "Uetliberg",
+"id": "8503057",
+"modes": "train"
+},
+{
+"name": "Uetliberg, Bahnhof",
+"id": "8511418",
+"modes": "bus"
+},
+{
+"name": "Uhwiesen, Kapelle",
+"id": "8503971",
+"modes": "bus"
+},
+{
+"name": "Uhwiesen, Rebhof",
+"id": "8573447",
+"modes": "bus"
+},
+{
+"name": "Uhwiesen, Unterdorf",
+"id": "8573453",
+"modes": "bus"
+},
+{
+"name": "Uhwiesen, Wassergasse",
+"id": "8505344",
+"modes": "bus"
+},
+{
+"name": "Uitikon Waldegg",
+"id": "8503055",
+"modes": "train"
+},
+{
+"name": "Uitikon Waldegg, Bahnhof",
+"id": "8575014",
+"modes": "bus"
+},
+{
+"name": "Uitikon, Dorf",
+"id": "8503699",
+"modes": "bus"
+},
+{
+"name": "Uitikon, Gläseren",
+"id": "8574615",
+"modes": "bus"
+},
+{
+"name": "Uitikon, Halde",
+"id": "8574684",
+"modes": "bus"
+},
+{
+"name": "Uitikon, Roracher",
+"id": "8574658",
+"modes": "bus"
+},
+{
+"name": "Uitikon, Schlössli",
+"id": "8503580",
+"modes": "bus"
+},
+{
+"name": "Uitikon, Wängi",
+"id": "8574610",
+"modes": "bus"
+},
+{
+"name": "Unterengstringen, Aegelsee",
+"id": "8590831",
+"modes": "bus"
+},
+{
+"name": "Unterengstringen, Eckstein",
+"id": "8590832",
+"modes": "bus"
+},
+{
+"name": "Unterengstringen, Langacher",
+"id": "8590833",
+"modes": "bus"
+},
+{
+"name": "Unterengstringen, Langwisen",
+"id": "8593529",
+"modes": "bus"
+},
+{
+"name": "Unterengstringen, Sennenbüel",
+"id": "8591833",
+"modes": "bus"
+},
+{
+"name": "Unterengstringen, Sennenbüel N",
+"id": "8594732",
+"modes": "bus"
+},
+{
+"name": "Unterohringen, Dorf",
+"id": "8581736",
+"modes": "bus"
+},
+{
+"name": "Unterohringen, Wisental",
+"id": "8573695",
+"modes": "bus"
+},
+{
+"name": "Unterstammheim, Adler",
+"id": "8573330",
+"modes": "bus"
+},
+{
+"name": "Unterstammheim, Neubr.-Ulmerh.",
+"id": "8573331",
+"modes": "bus"
+},
+{
+"name": "Urdorf",
+"id": "8502220",
+"modes": "train"
+},
+{
+"name": "Urdorf Weihermatt",
+"id": "8502229",
+"modes": "train"
+},
+{
+"name": "Urdorf Weihermatt, Bahnhof",
+"id": "8590834",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Bahnhof-/Bergstrasse",
+"id": "8510964",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Feldegg",
+"id": "8590837",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Heinrich-Stutz-Strasse",
+"id": "8590838",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Kantiallee",
+"id": "8590840",
+"modes": "bus,tram"
+},
+{
+"name": "Urdorf, Neumatt",
+"id": "8590841",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Neumattstrasse",
+"id": "8590842",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Niederurdorf",
+"id": "8590843",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Oberurdorf",
+"id": "8590844",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Rainweg",
+"id": "8590845",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Schlierenstrasse",
+"id": "8590846",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Sonne",
+"id": "8590847",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Spitzacker",
+"id": "8590848",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Uitikonerstrasse",
+"id": "8590849",
+"modes": "bus"
+},
+{
+"name": "Urdorf, Urdorf-Nord",
+"id": "8590839",
+"modes": "bus,tram"
+},
+{
+"name": "Uster",
+"id": "8503125",
+"modes": "train"
+},
+{
+"name": "Uster (See)",
+"id": "8530646",
+"modes": "boat"
+},
+{
+"name": "Uster, Ackerstrasse",
+"id": "8580872",
+"modes": "bus"
+},
+{
+"name": "Uster, Apothekerstrasse",
+"id": "8581539",
+"modes": "bus"
+},
+{
+"name": "Uster, Bahnhof",
+"id": "8573504",
+"modes": "bus"
+},
+{
+"name": "Uster, Bildungszentrum",
+"id": "8581544",
+"modes": "bus"
+},
+{
+"name": "Uster, Bordacker",
+"id": "8588050",
+"modes": "bus"
+},
+{
+"name": "Uster, Brandschenke",
+"id": "8503152",
+"modes": "bus"
+},
+{
+"name": "Uster, Buchholz",
+"id": "8503565",
+"modes": "bus"
+},
+{
+"name": "Uster, Burgreben",
+"id": "8576788",
+"modes": "bus"
+},
+{
+"name": "Uster, Burgstrasse",
+"id": "8581542",
+"modes": "bus"
+},
+{
+"name": "Uster, Dammstrasse",
+"id": "8588051",
+"modes": "bus"
+},
+{
+"name": "Uster, Florastrasse",
+"id": "8575976",
+"modes": "bus"
+},
+{
+"name": "Uster, Gschwader",
+"id": "8588052",
+"modes": "bus"
+},
+{
+"name": "Uster, Gschwaderstrasse",
+"id": "8587680",
+"modes": "bus"
+},
+{
+"name": "Uster, Haberweid",
+"id": "8588053",
+"modes": "bus"
+},
+{
+"name": "Uster, Hegetsberg",
+"id": "8503253",
+"modes": "bus"
+},
+{
+"name": "Uster, Herracher",
+"id": "8581547",
+"modes": "bus"
+},
+{
+"name": "Uster, Himmelriich",
+"id": "8588057",
+"modes": "bus"
+},
+{
+"name": "Uster, Jugendhaus",
+"id": "8581545",
+"modes": "bus"
+},
+{
+"name": "Uster, Jungholz",
+"id": "8581541",
+"modes": "bus"
+},
+{
+"name": "Uster, Koppach",
+"id": "8575979",
+"modes": "bus"
+},
+{
+"name": "Uster, Krone",
+"id": "8581543",
+"modes": "bus"
+},
+{
+"name": "Uster, Krämeracker",
+"id": "8580874",
+"modes": "bus"
+},
+{
+"name": "Uster, Linde",
+"id": "8575978",
+"modes": "bus"
+},
+{
+"name": "Uster, Loren",
+"id": "8587859",
+"modes": "bus"
+},
+{
+"name": "Uster, Loren-Allee",
+"id": "8591857",
+"modes": "bus"
+},
+{
+"name": "Uster, Meieracher",
+"id": "8588054",
+"modes": "bus"
+},
+{
+"name": "Uster, Neufuhr",
+"id": "8575980",
+"modes": "bus"
+},
+{
+"name": "Uster, Niederuster",
+"id": "8503254",
+"modes": "bus"
+},
+{
+"name": "Uster, Nossikon",
+"id": "8581546",
+"modes": "bus"
+},
+{
+"name": "Uster, Oberlandstrasse",
+"id": "8588055",
+"modes": "bus"
+},
+{
+"name": "Uster, Oberuster",
+"id": "8575977",
+"modes": "bus"
+},
+{
+"name": "Uster, Pfannenstielstrasse",
+"id": "8587010",
+"modes": "bus"
+},
+{
+"name": "Uster, Reithalle",
+"id": "8503872",
+"modes": "bus"
+},
+{
+"name": "Uster, Schlyffi",
+"id": "8503785",
+"modes": "bus"
+},
+{
+"name": "Uster, See",
+"id": "8503633",
+"modes": "bus"
+},
+{
+"name": "Uster, Seeweg",
+"id": "8581538",
+"modes": "bus"
+},
+{
+"name": "Uster, Sonnenberg",
+"id": "8580877",
+"modes": "bus"
+},
+{
+"name": "Uster, Spital",
+"id": "8503567",
+"modes": "bus"
+},
+{
+"name": "Uster, Sportanlage",
+"id": "8505296",
+"modes": "bus"
+},
+{
+"name": "Uster, Stadthaus",
+"id": "8580879",
+"modes": "bus"
+},
+{
+"name": "Uster, Stadtpark",
+"id": "8576095",
+"modes": "bus"
+},
+{
+"name": "Uster, Strick",
+"id": "8587860",
+"modes": "bus"
+},
+{
+"name": "Uster, Talacker",
+"id": "8575957",
+"modes": "bus"
+},
+{
+"name": "Uster, Talweg",
+"id": "8588056",
+"modes": "bus"
+},
+{
+"name": "Uster, Turicum",
+"id": "8576099",
+"modes": "bus"
+},
+{
+"name": "Uster, Wageren",
+"id": "8588058",
+"modes": "bus"
+},
+{
+"name": "Uster, Weidli",
+"id": "8588059",
+"modes": "bus"
+},
+{
+"name": "Uster, Wil",
+"id": "8576097",
+"modes": "bus"
+},
+{
+"name": "Uster, Wildsbergstrasse",
+"id": "8581540",
+"modes": "bus"
+},
+{
+"name": "Uster, Zentralstrasse",
+"id": "8587952",
+"modes": "bus"
+},
+{
+"name": "Uster, im Hölzli",
+"id": "8575958",
+"modes": "bus"
+},
+{
+"name": "Volken, Post",
+"id": "8573702",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Chammwisen",
+"id": "8589128",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Chapf",
+"id": "8576132",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Chappeli",
+"id": "8590851",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Chrummacher",
+"id": "8503155",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Dorf",
+"id": "8503150",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Eichstrasse",
+"id": "8576131",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Giessen",
+"id": "8587858",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Gries",
+"id": "8588097",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Hegnau",
+"id": "8503156",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Hofwisen",
+"id": "8588096",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Huzlenstrasse",
+"id": "8576130",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Hölzliwisen",
+"id": "8576128",
+"modes": "bus"
+},
+{
+"name": "Volketswil, In der Au",
+"id": "8576140",
+"modes": "bus"
+},
+{
+"name": "Volketswil, In der Höh",
+"id": "8576139",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Milandia",
+"id": "8590852",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Volkiland Chliriet",
+"id": "8503154",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Wallberg",
+"id": "8576129",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Zentrum",
+"id": "8503151",
+"modes": "bus"
+},
+{
+"name": "Volketswil, Zimikon",
+"id": "8589106",
+"modes": "bus"
+},
+{
+"name": "Wald ZH",
+"id": "8503138",
+"modes": "train"
+},
+{
+"name": "Wald ZH, Abzw. Oberholz",
+"id": "8573600",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Bahnhof",
+"id": "8573586",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Binzholz",
+"id": "8577309",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Blattenbach",
+"id": "8577341",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Dieterswil",
+"id": "8577339",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Elbastrasse",
+"id": "8587953",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Etzelstrasse",
+"id": "8577344",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Farnboden",
+"id": "8577316",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Gemeindehaus",
+"id": "8573599",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Hittenberg",
+"id": "8580234",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Jonatal",
+"id": "8587954",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Katholische Kirche",
+"id": "8588883",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Niederholz",
+"id": "8594402",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Nordeck",
+"id": "8594491",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Ober-Feld",
+"id": "8577340",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Pflegezentrum",
+"id": "8581103",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Rehazentrum",
+"id": "8503751",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Riet",
+"id": "8587955",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Sonnenberg",
+"id": "8503390",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Sportstrasse",
+"id": "8580885",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Tänler",
+"id": "8577343",
+"modes": "bus"
+},
+{
+"name": "Wald ZH, Wabe",
+"id": "8580541",
+"modes": "bus"
+},
+{
+"name": "Waldburg",
+"id": "8503078",
+"modes": "train"
+},
+{
+"name": "Waldburg, Station",
+"id": "8590879",
+"modes": "bus"
+},
+{
+"name": "Waldegg, Birmensdorferstrasse",
+"id": "8502559",
+"modes": "bus"
+},
+{
+"name": "Waldegg, Katholische Kirche",
+"id": "8574739",
+"modes": "bus"
+},
+{
+"name": "Waldegg, Leuen",
+"id": "8583613",
+"modes": "bus"
+},
+{
+"name": "Waldegg, Lindenweg",
+"id": "8511416",
+"modes": "bus"
+},
+{
+"name": "Waldegg, Post",
+"id": "8503709",
+"modes": "bus"
+},
+{
+"name": "Wallisellen",
+"id": "8503129",
+"modes": "train"
+},
+{
+"name": "Wallisellen, Alterszentrum",
+"id": "8590880",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Bahnhof",
+"id": "8587655",
+"modes": "bus,tram"
+},
+{
+"name": "Wallisellen, Belair",
+"id": "8590881",
+"modes": "bus,tram"
+},
+{
+"name": "Wallisellen, Blumenweg",
+"id": "8590882",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Bodenackerstrasse",
+"id": "8588742",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Bützacker",
+"id": "8590883",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Florastrasse",
+"id": "8590884",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Friedhof",
+"id": "8594187",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Frohheimstrasse",
+"id": "8588743",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Furtbach",
+"id": "8590885",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Glatt (Bus)",
+"id": "8587651",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Glatt (Tram)",
+"id": "8594198",
+"modes": "tram"
+},
+{
+"name": "Wallisellen, Guggenbühlstrasse",
+"id": "8594190",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Guyer-Weg",
+"id": "8590887",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Haldenstrasse",
+"id": "8594186",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Hallenbad",
+"id": "8590888",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Herti",
+"id": "8590889",
+"modes": "bus,tram"
+},
+{
+"name": "Wallisellen, Ifang",
+"id": "8590890",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Kaserne",
+"id": "8588744",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Lindenplatz",
+"id": "8590892",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Neugut",
+"id": "8590578",
+"modes": "bus,tram"
+},
+{
+"name": "Wallisellen, Riedenerstrasse",
+"id": "8590894",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Rosenberg",
+"id": "8590895",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Schulhaus Bürgli",
+"id": "8594188",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Schäfligraben",
+"id": "8590896",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Spitzacker",
+"id": "8590897",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Sportzentrum",
+"id": "8590898",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Stadthaus",
+"id": "8590886",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Steinacker",
+"id": "8588745",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Säntisstrasse",
+"id": "8594189",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Zentrum",
+"id": "8590899",
+"modes": "bus"
+},
+{
+"name": "Wallisellen, Zielacker",
+"id": "8590900",
+"modes": "bus"
+},
+{
+"name": "Waltalingen",
+"id": "8573202",
+"modes": "bus"
+},
+{
+"name": "Waltikon",
+"id": "8503075",
+"modes": "train"
+},
+{
+"name": "Waltikon, Station",
+"id": "8576225",
+"modes": "bus"
+},
+{
+"name": "Wangen b D'dorf, Dorfplatz",
+"id": "8590901",
+"modes": "bus"
+},
+{
+"name": "Wangen b D'dorf, Dürrbach",
+"id": "8590906",
+"modes": "bus"
+},
+{
+"name": "Wangen b D'dorf, Flugsicherung",
+"id": "8590907",
+"modes": "bus"
+},
+{
+"name": "Wangen b D'dorf, Hätzelwisen",
+"id": "8590902",
+"modes": "bus"
+},
+{
+"name": "Wangen b D'dorf, Oberdorf",
+"id": "8590903",
+"modes": "bus"
+},
+{
+"name": "Wangen b D'dorf, Stierwisen",
+"id": "8590904",
+"modes": "bus"
+},
+{
+"name": "Wangen b D'dorf, Weidli",
+"id": "8590905",
+"modes": "bus"
+},
+{
+"name": "Wasterkingen, Gemeindehaus",
+"id": "8576296",
+"modes": "bus"
+},
+{
+"name": "Wasterkingen,Ausserdorfstrasse",
+"id": "8576295",
+"modes": "bus"
+},
+{
+"name": "Watt, Brünigstrasse",
+"id": "8590908",
+"modes": "bus"
+},
+{
+"name": "Watt, Dorf",
+"id": "8576249",
+"modes": "bus"
+},
+{
+"name": "Watt, Geerenweg",
+"id": "8576248",
+"modes": "bus"
+},
+{
+"name": "Watt, Haldensteig",
+"id": "8576252",
+"modes": "bus"
+},
+{
+"name": "Watt, Laubisser",
+"id": "8576251",
+"modes": "bus"
+},
+{
+"name": "Watt, Schulhaus",
+"id": "8576250",
+"modes": "bus"
+},
+{
+"name": "Weiach, Alter Bahnhof",
+"id": "8572590",
+"modes": "bus"
+},
+{
+"name": "Weiach, Gemeindehaus",
+"id": "8573247",
+"modes": "bus"
+},
+{
+"name": "Weiach, Oberdorfstrasse",
+"id": "8583712",
+"modes": "bus"
+},
+{
+"name": "Weiningen ZH, Aegelsee",
+"id": "8590910",
+"modes": "bus"
+},
+{
+"name": "Weiningen ZH, Ausserdorf",
+"id": "8590911",
+"modes": "bus"
+},
+{
+"name": "Weiningen ZH, Lindenplatz",
+"id": "8590913",
+"modes": "bus"
+},
+{
+"name": "Weiningen ZH, Schulhaus",
+"id": "8590914",
+"modes": "bus"
+},
+{
+"name": "Weisslingen, Bergwiesenstrasse",
+"id": "8503519",
+"modes": "bus"
+},
+{
+"name": "Weisslingen, Brauiweiher",
+"id": "8575931",
+"modes": "bus"
+},
+{
+"name": "Weisslingen, Dorf",
+"id": "8503373",
+"modes": "bus"
+},
+{
+"name": "Weisslingen, Lendikerstrasse",
+"id": "8575934",
+"modes": "bus"
+},
+{
+"name": "Weisslingen, Mühle",
+"id": "8573536",
+"modes": "bus"
+},
+{
+"name": "Weisslingen, Oberhof",
+"id": "8573534",
+"modes": "bus"
+},
+{
+"name": "Weisslingen, Widum",
+"id": "8573535",
+"modes": "bus"
+},
+{
+"name": "Wermatswil, Chammerholzstrasse",
+"id": "8573505",
+"modes": "bus"
+},
+{
+"name": "Wermatswil, Ledi",
+"id": "8573503",
+"modes": "bus"
+},
+{
+"name": "Wermatswil, Post",
+"id": "8503873",
+"modes": "bus"
+},
+{
+"name": "Wermatswil, Stapferstrasse",
+"id": "8583225",
+"modes": "bus"
+},
+{
+"name": "Wernetshausen, Dorf",
+"id": "8503366",
+"modes": "bus"
+},
+{
+"name": "Wernetshausen, Letten",
+"id": "8503398",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Beerimoos",
+"id": "8576743",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Bäumlisächer",
+"id": "8573712",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Chilenholzstr.",
+"id": "8579440",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Dettenbühl",
+"id": "8579434",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Dorf",
+"id": "8503692",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Eggächer",
+"id": "8579443",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Grund",
+"id": "8573713",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Heidenchilen",
+"id": "8503693",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Heissächerstr.",
+"id": "8579453",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Industrie",
+"id": "8511036",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Langächer",
+"id": "8579497",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Moosstrasse",
+"id": "8579994",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Oberhusen",
+"id": "8579442",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Rehweid",
+"id": "8579495",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Schürli",
+"id": "8576699",
+"modes": "bus"
+},
+{
+"name": "Wettswil a.A., Strumbergächer",
+"id": "8579472",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH",
+"id": "8503123",
+"modes": "train"
+},
+{
+"name": "Wetzikon ZH, Alpenblick",
+"id": "8576014",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Bachtelstrasse",
+"id": "8575997",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Bahnhof",
+"id": "8576105",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Bahnhof Süd",
+"id": "8594731",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Binzackerstrasse",
+"id": "8576093",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Buchgrindel",
+"id": "8576001",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Ettenhausen",
+"id": "8590915",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Friedhof",
+"id": "8575998",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Färberwisen",
+"id": "8512256",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Haldenstrasse",
+"id": "8587422",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Kastellstrasse",
+"id": "8594539",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Medikon/Kulti",
+"id": "8587956",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Motorenstrasse",
+"id": "8594540",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Oberwetzikon",
+"id": "8503251",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Pflegezentrum",
+"id": "8575995",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Robenhausen",
+"id": "8595331",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Schloss",
+"id": "8576092",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Schönau",
+"id": "8594541",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Sonnenfeld",
+"id": "8575999",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Spital",
+"id": "8575996",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Stadion",
+"id": "8587957",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Uster-/Weststr.",
+"id": "8594542",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Walfershausen",
+"id": "8503179",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Widum",
+"id": "8594543",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Wildbach",
+"id": "8576091",
+"modes": "bus"
+},
+{
+"name": "Wetzikon ZH, Zentrum",
+"id": "8595266",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen",
+"id": "8506017",
+"modes": "train"
+},
+{
+"name": "Wiesendangen, Attikerstrasse",
+"id": "8576229",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen, Bahnhof",
+"id": "8576227",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen, Baumschulstrasse",
+"id": "8576228",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen, Dorf",
+"id": "8576230",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen, Gemeindehaus",
+"id": "8576232",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen, Hinterdorf",
+"id": "8576231",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen, Ländli",
+"id": "8576234",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen, Oberdorf",
+"id": "8580796",
+"modes": "bus"
+},
+{
+"name": "Wiesendangen, Wasserfuri",
+"id": "8576233",
+"modes": "bus"
+},
+{
+"name": "Wil ZH, Breitenmatt",
+"id": "8575121",
+"modes": "bus"
+},
+{
+"name": "Wil ZH, Dorf",
+"id": "8576291",
+"modes": "bus"
+},
+{
+"name": "Wil ZH, Lirenhof",
+"id": "8576292",
+"modes": "bus"
+},
+{
+"name": "Wila",
+"id": "8506008",
+"modes": "train"
+},
+{
+"name": "Wila, Bahnhof",
+"id": "8573636",
+"modes": "bus"
+},
+{
+"name": "Wila, Espistrasse",
+"id": "8580795",
+"modes": "bus"
+},
+{
+"name": "Wila, Geissackerstrasse",
+"id": "8582699",
+"modes": "bus"
+},
+{
+"name": "Wila, Talgarten",
+"id": "8573638",
+"modes": "bus"
+},
+{
+"name": "Wila, Zentrum",
+"id": "8582700",
+"modes": "bus"
+},
+{
+"name": "Wildberg, Alte Post",
+"id": "8573515",
+"modes": "bus"
+},
+{
+"name": "Wildensbuch, Dorf",
+"id": "8582607",
+"modes": "bus"
+},
+{
+"name": "Wildpark-Höfli",
+"id": "8503089",
+"modes": "train"
+},
+{
+"name": "Windlach, Kreuz",
+"id": "8503854",
+"modes": "bus"
+},
+{
+"name": "Windlach, Raat",
+"id": "8503597",
+"modes": "bus"
+},
+{
+"name": "Winkel am Zürichsee",
+"id": "8503111",
+"modes": "train"
+},
+{
+"name": "Winkel am Zürichsee, Bahnhof",
+"id": "8507708",
+"modes": "bus"
+},
+{
+"name": "Winkel, Bühlhof",
+"id": "8503857",
+"modes": "bus"
+},
+{
+"name": "Winkel, Oberdorf",
+"id": "8573209",
+"modes": "bus"
+},
+{
+"name": "Winkel, Oberrüti",
+"id": "8503989",
+"modes": "bus"
+},
+{
+"name": "Winkel, Seebüel",
+"id": "8583774",
+"modes": "bus"
+},
+{
+"name": "Winkel, Wisental",
+"id": "8583775",
+"modes": "bus"
+},
+{
+"name": "Winkel, Zentrum",
+"id": "8503788",
+"modes": "bus"
+},
+{
+"name": "Winterberg ZH, Dorf",
+"id": "8503380",
+"modes": "bus"
+},
+{
+"name": "Winterberg ZH, Wältiwis",
+"id": "8575942",
+"modes": "bus"
+},
+{
+"name": "Winterthur",
+"id": "8506000",
+"modes": "train"
+},
+{
+"name": "Winterthur Grüze",
+"id": "8506001",
+"modes": "train"
+},
+{
+"name": "Winterthur Grüze, Bahnhof",
+"id": "8595912",
+"modes": "bus"
+},
+{
+"name": "Winterthur Grüze, Bahnhof Süd",
+"id": "8511373",
+"modes": "bus"
+},
+{
+"name": "Winterthur Hegi",
+"id": "8516218",
+"modes": "train"
+},
+{
+"name": "Winterthur Hegi, St. Gallerstr",
+"id": "8510965",
+"modes": "bus"
+},
+{
+"name": "Winterthur Seen",
+"id": "8506002",
+"modes": "train"
+},
+{
+"name": "Winterthur Töss",
+"id": "8506044",
+"modes": "train"
+},
+{
+"name": "Winterthur Töss, Bahnhof",
+"id": "8590920",
+"modes": "bus"
+},
+{
+"name": "Winterthur Wallrüti",
+"id": "8506038",
+"modes": "train"
+},
+{
+"name": "Winterthur Wülflingen",
+"id": "8506043",
+"modes": "train"
+},
+{
+"name": "Winterthur Wülflingen, Bahnhof",
+"id": "8590921",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Archstrasse/HB",
+"id": "8594298",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Ausserdorf",
+"id": "8590917",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Autobahn",
+"id": "8590918",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Auwiesen",
+"id": "8576177",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Bachtelstrasse",
+"id": "8573692",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Bankstrasse",
+"id": "8595609",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Bettenplatz",
+"id": "8580454",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Bezirksgebäude",
+"id": "8590923",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Binzenloo",
+"id": "8573665",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Blumenau",
+"id": "8573673",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Bolrebenweg",
+"id": "8590924",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Breite",
+"id": "8590925",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Bruderhaus",
+"id": "8590927",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Brudertobel",
+"id": "8590928",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Brunngasse",
+"id": "8590930",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Brücke",
+"id": "8590926",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Brühleck",
+"id": "8590929",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Brüttenerfussweg",
+"id": "8595439",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Bäumliweg",
+"id": "8590922",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Chli-Hegi",
+"id": "8580261",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Depot",
+"id": "8580455",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Deutweg",
+"id": "8573657",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Dättnau",
+"id": "8590933",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Eidberg",
+"id": "8573666",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Eishalle",
+"id": "8590935",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Else Züblin",
+"id": "8591006",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Endliker",
+"id": "8580456",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Etzberg",
+"id": "8590937",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Eulachhallen",
+"id": "8508014",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Fachschule",
+"id": "8590938",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Feldtal",
+"id": "8590939",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Finken-Rain",
+"id": "8590940",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Fotozentrum",
+"id": "8580461",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Freibad Wülflingen",
+"id": "8590942",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Freizeitanlage",
+"id": "8590943",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Friedhof",
+"id": "8573693",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Friedliweg",
+"id": "8590952",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Gaswerk",
+"id": "8590945",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Gewerbeschule",
+"id": "8580458",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Gotzenwil",
+"id": "8573662",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Grafenstein",
+"id": "8590946",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Grubenstr.",
+"id": "8580264",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Grüntal",
+"id": "8590947",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Grüze-Märkte",
+"id": "8590948",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Grüzenstrasse",
+"id": "8590949",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Guggenbühl",
+"id": "8590950",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Gutschick",
+"id": "8590951",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Haldengut",
+"id": "8590953",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Haltenreben",
+"id": "8590954",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hammerweg",
+"id": "8590955",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hardau",
+"id": "8590956",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hauptbahnhof",
+"id": "8506899",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hedy Hahnloser",
+"id": "8590957",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hegi im Gern",
+"id": "8581755",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hegifeld",
+"id": "8580265",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hinterdorf Seen",
+"id": "8580459",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hinterwiesli",
+"id": "8590959",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Hohlandweg",
+"id": "8590961",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Im Geissacker",
+"id": "8590963",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Im Link",
+"id": "8506505",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Industriepark",
+"id": "8590964",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Irchelstrasse",
+"id": "8590965",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Jonas Furrer",
+"id": "8590966",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Kantonsschule",
+"id": "8590967",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Klinik Schlosstal",
+"id": "8590969",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Klösterli Iberg",
+"id": "8573664",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Langwiesen",
+"id": "8573675",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Letten",
+"id": "8590970",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Lindenplatz",
+"id": "8573674",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Loki",
+"id": "8576180",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Loorstrasse",
+"id": "8582398",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Minervaplatz",
+"id": "8506503",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Museumstrasse/HB",
+"id": "8588552",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Musikschule",
+"id": "8590972",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Neubruch",
+"id": "8590974",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Niederfeld",
+"id": "8590975",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Nussbaumweg",
+"id": "8590976",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Nägelsee",
+"id": "8590973",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Oberes Büel",
+"id": "8590977",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Oberfeld",
+"id": "8590978",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Oberseen",
+"id": "8590979",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Obertor",
+"id": "8573656",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Oberwinterthur",
+"id": "8590980",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Obstgartenweg",
+"id": "8591021",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Ohrbühl",
+"id": "8590981",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Palmstrasse",
+"id": "8590982",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Pfaffenwiesen",
+"id": "8590983",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Pflanzschulstrasse",
+"id": "8590984",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Post Seen",
+"id": "8590985",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Rebwiesen",
+"id": "8590986",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Reutlingen",
+"id": "8590987",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Rosenau",
+"id": "8590989",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Rosenberg",
+"id": "8581701",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Rudolf Diesel",
+"id": "8590990",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Römertor",
+"id": "8590988",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schachenweg",
+"id": "8593247",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Scheidegg",
+"id": "8590991",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schiltwiesen",
+"id": "8580798",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schloss",
+"id": "8590992",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schlossacker",
+"id": "8580263",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schlossberg",
+"id": "8590993",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schmidgasse",
+"id": "8580472",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schulhaus Neuhegi",
+"id": "8596077",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schulhaus Seen",
+"id": "8573659",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schulhaus Wyden",
+"id": "8590995",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schwimmbad Töss",
+"id": "8590996",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schöntal",
+"id": "8590994",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schützenbühl",
+"id": "8573660",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Schützenhaus",
+"id": "8573694",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Seen",
+"id": "8590997",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Sennhof",
+"id": "8580495",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Spital",
+"id": "8573691",
+"modes": "bus"
+},
+{
+"name": "Winterthur, St. Urban",
+"id": "8590998",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Stadthaus",
+"id": "8580521",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Stadtrain",
+"id": "8591000",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Steig",
+"id": "8591002",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Steigmühle",
+"id": "8506961",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Stocken",
+"id": "8591003",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Storchenbrücke",
+"id": "8591004",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Strahlegg",
+"id": "8591005",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Stäffelistrasse",
+"id": "8591001",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Sulzer",
+"id": "8576181",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Swica",
+"id": "8591007",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Taa",
+"id": "8573663",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Talacker",
+"id": "8591008",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Technikum",
+"id": "8580430",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Technorama",
+"id": "8591010",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Tellstrasse",
+"id": "8573671",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Turmstrasse",
+"id": "8591012",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Töss",
+"id": "8576178",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Tössfeld",
+"id": "8591011",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Unterdorf",
+"id": "8591013",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Waldegg",
+"id": "8573658",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Waldheim",
+"id": "8591014",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Waser",
+"id": "8576746",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Wylandbrücke",
+"id": "8591016",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Wülflingen",
+"id": "8591015",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Zentrum Seen",
+"id": "8591017",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Zentrum Töss",
+"id": "8576179",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Zeughaus",
+"id": "8591018",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Ziegeleiweg",
+"id": "8591019",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Ziegelhütte",
+"id": "8573661",
+"modes": "bus"
+},
+{
+"name": "Winterthur, Zinzikon",
+"id": "8591020",
+"modes": "bus"
+},
+{
+"name": "Wolfhausen, Bachstrasse",
+"id": "8511960",
+"modes": "bus"
+},
+{
+"name": "Wolfhausen, Hüebli",
+"id": "8503176",
+"modes": "bus"
+},
+{
+"name": "Wolfhausen, Neugut",
+"id": "8576053",
+"modes": "bus"
+},
+{
+"name": "Wolfhausen, Oberwolfhausen",
+"id": "8590448",
+"modes": "bus"
+},
+{
+"name": "Wolfhausen, Zentrum",
+"id": "8503196",
+"modes": "bus"
+},
+{
+"name": "Wollerau, Hermannsweid",
+"id": "8577511",
+"modes": "bus"
+},
+{
+"name": "Wädenswil",
+"id": "8503206",
+"modes": "train"
+},
+{
+"name": "Wädenswil (See)",
+"id": "8503670",
+"modes": "boat"
+},
+{
+"name": "Wädenswil, Bahnhof",
+"id": "8503798",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Baumgarten",
+"id": "8590853",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Beichlen",
+"id": "8573569",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Boller",
+"id": "8590854",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Burstel",
+"id": "8573581",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Büelen",
+"id": "8590855",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Campus Grüental",
+"id": "8581417",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Campus Reidbach",
+"id": "8588798",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Campus Rothus",
+"id": "8595510",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Chalchtaren",
+"id": "8573572",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Chotten",
+"id": "8573582",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Coop",
+"id": "8590856",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Eichweid",
+"id": "8590857",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Feld",
+"id": "8573570",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Forschungsanstalt",
+"id": "8590858",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Friedhof",
+"id": "8593251",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Frohmatt",
+"id": "8590859",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Giessen",
+"id": "8590860",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Gisenrüti",
+"id": "8503868",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Glärnisch",
+"id": "8590861",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Gulmenmatt",
+"id": "8573574",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Hallenbad/Frohmatt",
+"id": "8581573",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Hangenmoos",
+"id": "8503795",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Herrlisberg",
+"id": "8503869",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Hintere Rüti Ost",
+"id": "8595520",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Hintere Rüti West",
+"id": "8573573",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Krähbach",
+"id": "8573575",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Lätten",
+"id": "8590862",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Meierhof",
+"id": "8590863",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Meierhof-Rain",
+"id": "8590864",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Mugern",
+"id": "8573583",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Mühlebach",
+"id": "8573578",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Neubühl",
+"id": "8503990",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Neudorf",
+"id": "8590866",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Oedischwend",
+"id": "8573571",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Reidbach",
+"id": "8590867",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Rötiboden",
+"id": "8581572",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Sandhof",
+"id": "8503797",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Schlossbergstrasse",
+"id": "8590868",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Schluchtal",
+"id": "8573584",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Schmiedstube",
+"id": "8573577",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Schwanen",
+"id": "8573576",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Sonnenrainstrasse",
+"id": "8590869",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Staubeweidli",
+"id": "8590870",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Tiefenhof",
+"id": "8590871",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Tiefenhofstrasse",
+"id": "8590872",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Tiefenhofweiher",
+"id": "8590873",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Tobelrain",
+"id": "8590875",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Töbelibach",
+"id": "8590874",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Weinrebe",
+"id": "8590877",
+"modes": "bus"
+},
+{
+"name": "Wädenswil, Winterberg",
+"id": "8503866",
+"modes": "bus"
+},
+{
+"name": "Zell ZH, Dorf",
+"id": "8580523",
+"modes": "bus"
+},
+{
+"name": "Zell ZH, Hand",
+"id": "8573670",
+"modes": "bus"
+},
+{
+"name": "Zell ZH, Mühliwies",
+"id": "8580530",
+"modes": "bus"
+},
+{
+"name": "Zollikerb., Langägerten/Spital",
+"id": "8591023",
+"modes": "bus"
+},
+{
+"name": "Zollikerberg",
+"id": "8503067",
+"modes": "train"
+},
+{
+"name": "Zollikerberg, Hasenbart",
+"id": "8591024",
+"modes": "bus"
+},
+{
+"name": "Zollikerberg, Sennhof",
+"id": "8591027",
+"modes": "bus"
+},
+{
+"name": "Zollikerberg, Spital",
+"id": "8591903",
+"modes": "bus"
+},
+{
+"name": "Zollikerberg, Station",
+"id": "8591028",
+"modes": "bus"
+},
+{
+"name": "Zollikerberg, Station/Q'treff",
+"id": "8506638",
+"modes": "bus"
+},
+{
+"name": "Zollikerberg, Trichtenhauserm.",
+"id": "8591029",
+"modes": "bus"
+},
+{
+"name": "Zollikon",
+"id": "8503100",
+"modes": "train"
+},
+{
+"name": "Zollikon (See)",
+"id": "8503655",
+"modes": "boat"
+},
+{
+"name": "Zollikon, Allmend",
+"id": "8576187",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Bahnhof",
+"id": "8576184",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Bahnübergang",
+"id": "8576201",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Beugi",
+"id": "8576204",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Bleulerstrasse",
+"id": "8510978",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Dufourplatz",
+"id": "8576203",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Felbenstrasse",
+"id": "8576202",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Gemeindehaus",
+"id": "8576185",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Goldhaldenplatz",
+"id": "8576205",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Höhestrasse",
+"id": "8576186",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Niederhofenrain",
+"id": "8510013",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Rebwiesstrasse",
+"id": "8576189",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Rotfluhstrasse",
+"id": "8510012",
+"modes": "bus"
+},
+{
+"name": "Zollikon, Schützenstrasse",
+"id": "8576188",
+"modes": "bus"
+},
+{
+"name": "Zumikon",
+"id": "8503066",
+"modes": "train"
+},
+{
+"name": "Zumikon, Dorfzentrum",
+"id": "8576226",
+"modes": "bus"
+},
+{
+"name": "Zumikon, Gössikon",
+"id": "8576224",
+"modes": "bus"
+},
+{
+"name": "Zweidlen",
+"id": "8503405",
+"modes": "train"
+},
+{
+"name": "Zweidlen, Bahnhof",
+"id": "8575950",
+"modes": "bus"
+},
+{
+"name": "Zweidlen, Riverside",
+"id": "8511474",
+"modes": "bus"
+},
+{
+"name": "Zweidlen, Zweidlergraben",
+"id": "8574587",
+"modes": "bus"
+},
+{
+"name": "Zwillikon, Fehrenbach",
+"id": "8573193",
+"modes": "bus"
+},
+{
+"name": "Zwillikon, Gemeindeplatz",
+"id": "8502883",
+"modes": "bus"
+},
+{
+"name": "Zwillikon, Lochhof",
+"id": "8582104",
+"modes": "bus"
+},
+{
+"name": "Zürich Affoltern",
+"id": "8503008",
+"modes": "train"
+},
+{
+"name": "Zürich Affoltern, Bahnhof",
+"id": "8591054",
+"modes": "bus"
+},
+{
+"name": "Zürich Altstetten",
+"id": "8503001",
+"modes": "train"
+},
+{
+"name": "Zürich Altstetten, Bahnhof",
+"id": "8591056",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Altstetten, Bahnhof N",
+"id": "8591057",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Bellevue (See)",
+"id": "8505333",
+"modes": "boat"
+},
+{
+"name": "Zürich Binz",
+"id": "8503051",
+"modes": "train"
+},
+{
+"name": "Zürich Brunau",
+"id": "8503086",
+"modes": "train"
+},
+{
+"name": "Zürich Brunau, Bahnhof",
+"id": "8511410",
+"modes": "bus"
+},
+{
+"name": "Zürich Bürkliplatz (See)",
+"id": "8503651",
+"modes": "boat"
+},
+{
+"name": "Zürich Central (Polybahn)",
+"id": "8503499",
+"modes": "cable_railway"
+},
+{
+"name": "Zürich Enge",
+"id": "8503010",
+"modes": "train"
+},
+{
+"name": "Zürich Enge, Bahnhof",
+"id": "8591058",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Enge, Bahnhof/Bederstr.",
+"id": "8591059",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Flughafen",
+"id": "8503016",
+"modes": "train"
+},
+{
+"name": "Zürich Flughafen, Bahnhof",
+"id": "8573205",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Flughafen, Fracht",
+"id": "8588553",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Flughafen, OPC",
+"id": "8580301",
+"modes": "bus"
+},
+{
+"name": "Zürich Flughafen, REGA",
+"id": "8591031",
+"modes": "bus"
+},
+{
+"name": "Zürich Flughafen, Werft",
+"id": "8573213",
+"modes": "bus"
+},
+{
+"name": "Zürich Flughafen, Werkhof",
+"id": "8591032",
+"modes": "bus"
+},
+{
+"name": "Zürich Friesenberg",
+"id": "8503052",
+"modes": "train"
+},
+{
+"name": "Zürich Giesshübel",
+"id": "8503091",
+"modes": "train"
+},
+{
+"name": "Zürich HB",
+"id": "8503000",
+"modes": "train"
+},
+{
+"name": "Zürich HB SZU",
+"id": "8503088",
+"modes": "train"
+},
+{
+"name": "Zürich Hardbrücke",
+"id": "8503020",
+"modes": "train"
+},
+{
+"name": "Zürich Hardbrücke, Bahnhof",
+"id": "8591060",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Landesmuseum (See)",
+"id": "8503446",
+"modes": "boat"
+},
+{
+"name": "Zürich Leimbach",
+"id": "8503094",
+"modes": "train"
+},
+{
+"name": "Zürich Leimbach, Bahnhof",
+"id": "8591061",
+"modes": "bus"
+},
+{
+"name": "Zürich Limmatquai",
+"id": "8530822",
+"modes": "boat"
+},
+{
+"name": "Zürich Manegg",
+"id": "8503093",
+"modes": "train"
+},
+{
+"name": "Zürich Oerlikon",
+"id": "8503006",
+"modes": "train"
+},
+{
+"name": "Zürich Oerlikon, Bahnhof",
+"id": "8580449",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Oerlikon, Bahnhof Nord",
+"id": "8591062",
+"modes": "bus"
+},
+{
+"name": "Zürich Oerlikon, Bahnhof Ost",
+"id": "8591063",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Polyterrasse",
+"id": "8503500",
+"modes": "cable_railway"
+},
+{
+"name": "Zürich Rehalp",
+"id": "8503069",
+"modes": "train"
+},
+{
+"name": "Zürich Saalsporthalle",
+"id": "8503087",
+"modes": "train"
+},
+{
+"name": "Zürich Schweighof",
+"id": "8503053",
+"modes": "train"
+},
+{
+"name": "Zürich Seebach",
+"id": "8503007",
+"modes": "train"
+},
+{
+"name": "Zürich Selnau",
+"id": "8503090",
+"modes": "train"
+},
+{
+"name": "Zürich Selnau, Bahnhof",
+"id": "8591064",
+"modes": "tram"
+},
+{
+"name": "Zürich Stadelhofen",
+"id": "8503003",
+"modes": "train"
+},
+{
+"name": "Zürich Stadelhofen, Bahnhof",
+"id": "8503059",
+"modes": "bus,train,tram"
+},
+{
+"name": "Zürich Storchen",
+"id": "8503447",
+"modes": "boat"
+},
+{
+"name": "Zürich Tiefenbrunnen",
+"id": "8503004",
+"modes": "train"
+},
+{
+"name": "Zürich Tiefenbrunnen (See)",
+"id": "8505332",
+"modes": "boat"
+},
+{
+"name": "Zürich Tiefenbrunnen, Bahnhof",
+"id": "8576182",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Triemli",
+"id": "8503054",
+"modes": "train"
+},
+{
+"name": "Zürich Wiedikon",
+"id": "8503011",
+"modes": "train"
+},
+{
+"name": "Zürich Wiedikon, Bahnhof",
+"id": "8573710",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich Wipkingen",
+"id": "8503015",
+"modes": "train"
+},
+{
+"name": "Zürich Wipkingen, Bahnhof",
+"id": "8591066",
+"modes": "bus"
+},
+{
+"name": "Zürich Wollishofen",
+"id": "8503009",
+"modes": "train"
+},
+{
+"name": "Zürich Wollishofen (See)",
+"id": "8503681",
+"modes": "boat"
+},
+{
+"name": "Zürich Wollishofen, Bahnhof",
+"id": "8502495",
+"modes": "bus"
+},
+{
+"name": "Zürich Wollishofen, Bhf/Werft",
+"id": "8591080",
+"modes": "bus"
+},
+{
+"name": "Zürich Wollishofen,Bhf/Staubst",
+"id": "8591081",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Aargauerstrasse",
+"id": "8591033",
+"modes": "tram"
+},
+{
+"name": "Zürich, Albisgütli",
+"id": "8591034",
+"modes": "tram"
+},
+{
+"name": "Zürich, Albisrank",
+"id": "8591035",
+"modes": "bus"
+},
+{
+"name": "Zürich, Albisrieden",
+"id": "8591036",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Albisriederdörfli",
+"id": "8591037",
+"modes": "bus"
+},
+{
+"name": "Zürich, Albisriederplatz",
+"id": "8591038",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Allmendstr./Bhf Manegg",
+"id": "8511411",
+"modes": "bus"
+},
+{
+"name": "Zürich, Alte Trotte",
+"id": "8591039",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Altenhofstrasse",
+"id": "8591040",
+"modes": "bus"
+},
+{
+"name": "Zürich, Altes Krematorium",
+"id": "8591236",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Althoos",
+"id": "8591041",
+"modes": "bus"
+},
+{
+"name": "Zürich, Altried",
+"id": "8587652",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Am Börtli",
+"id": "8591043",
+"modes": "bus"
+},
+{
+"name": "Zürich, Am Suteracher",
+"id": "8591044",
+"modes": "bus"
+},
+{
+"name": "Zürich, Appenzellerstrasse",
+"id": "8591045",
+"modes": "bus"
+},
+{
+"name": "Zürich, Arnikahof",
+"id": "8511223",
+"modes": "bus"
+},
+{
+"name": "Zürich, Aspholz",
+"id": "8591046",
+"modes": "bus"
+},
+{
+"name": "Zürich, Aubrücke",
+"id": "8591047",
+"modes": "bus"
+},
+{
+"name": "Zürich, Ausserdorfstrasse",
+"id": "8591048",
+"modes": "bus"
+},
+{
+"name": "Zürich, Auzelg",
+"id": "8591049",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Auzelg Ost",
+"id": "8591050",
+"modes": "bus"
+},
+{
+"name": "Zürich, Bachmattstrasse",
+"id": "8591051",
+"modes": "tram"
+},
+{
+"name": "Zürich, Bad Allenmoos",
+"id": "8591053",
+"modes": "tram"
+},
+{
+"name": "Zürich, Bahnhofplatz/HB",
+"id": "8587348",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Bahnhofquai/HB",
+"id": "8587349",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Bahnhofstrasse/HB",
+"id": "8591067",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Balgrist",
+"id": "8530811",
+"modes": "bus,train,tram"
+},
+{
+"name": "Zürich, Balgrist Ost",
+"id": "8510553",
+"modes": "bus"
+},
+{
+"name": "Zürich, Baslerstrasse",
+"id": "8591070",
+"modes": "bus"
+},
+{
+"name": "Zürich, Beckenhof",
+"id": "8591071",
+"modes": "tram"
+},
+{
+"name": "Zürich, Bellevue",
+"id": "8576193",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Berghaldenstrasse",
+"id": "8591072",
+"modes": "bus"
+},
+{
+"name": "Zürich, Berninaplatz",
+"id": "8591073",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Bernoulli-Häuser",
+"id": "8591074",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Bertastrasse",
+"id": "8591075",
+"modes": "bus"
+},
+{
+"name": "Zürich, Berufswahlschule",
+"id": "8591076",
+"modes": "bus"
+},
+{
+"name": "Zürich, Besenrainstrasse",
+"id": "8591077",
+"modes": "bus"
+},
+{
+"name": "Zürich, Besenrainweg",
+"id": "8511224",
+"modes": "bus"
+},
+{
+"name": "Zürich, Bethanien",
+"id": "8591078",
+"modes": "bus"
+},
+{
+"name": "Zürich, Bezirksgebäude",
+"id": "8591079",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Billoweg",
+"id": "8591082",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Binz",
+"id": "8591824",
+"modes": "bus"
+},
+{
+"name": "Zürich, Binz Center",
+"id": "8591084",
+"modes": "bus"
+},
+{
+"name": "Zürich, Birch-/Glatttalstrasse",
+"id": "8591085",
+"modes": "bus"
+},
+{
+"name": "Zürich, Birchdörfli",
+"id": "8591086",
+"modes": "bus"
+},
+{
+"name": "Zürich, Bircher-Benner",
+"id": "8591087",
+"modes": "bus"
+},
+{
+"name": "Zürich, Birchstrasse",
+"id": "8591088",
+"modes": "bus"
+},
+{
+"name": "Zürich, Bleulerstrasse",
+"id": "8591089",
+"modes": "bus"
+},
+{
+"name": "Zürich, Blumenfeldstrasse",
+"id": "8591090",
+"modes": "bus"
+},
+{
+"name": "Zürich, Bollingerweg",
+"id": "8591092",
+"modes": "bus"
+},
+{
+"name": "Zürich, Botanischer Garten",
+"id": "8591094",
+"modes": "bus"
+},
+{
+"name": "Zürich, Bristenstrasse",
+"id": "8591097",
+"modes": "bus"
+},
+{
+"name": "Zürich, Brunau/Mutschellenstr.",
+"id": "8591098",
+"modes": "bus"
+},
+{
+"name": "Zürich, Brunaustrasse",
+"id": "8591100",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Brunnenhof",
+"id": "8591307",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Bucheggplatz",
+"id": "8591101",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Buchholz",
+"id": "8591102",
+"modes": "bus"
+},
+{
+"name": "Zürich, Buchzelgstrasse",
+"id": "8591438",
+"modes": "bus"
+},
+{
+"name": "Zürich, Buhnstrasse",
+"id": "8591103",
+"modes": "bus"
+},
+{
+"name": "Zürich, Burgwies",
+"id": "8591104",
+"modes": "tram"
+},
+{
+"name": "Zürich, Bus Station",
+"id": "8596126",
+"modes": "bus"
+},
+{
+"name": "Zürich, Butzenstrasse",
+"id": "8591106",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Bäckeranlage",
+"id": "8591052",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Bändliweg",
+"id": "8591068",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Bärenbohlstrasse",
+"id": "8591069",
+"modes": "bus"
+},
+{
+"name": "Zürich, Bürkliplatz",
+"id": "8591105",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Central",
+"id": "8588078",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Chaletweg",
+"id": "8591108",
+"modes": "bus"
+},
+{
+"name": "Zürich, Chinagarten",
+"id": "8591109",
+"modes": "bus"
+},
+{
+"name": "Zürich, Dangelstrasse",
+"id": "8591111",
+"modes": "bus"
+},
+{
+"name": "Zürich, Dolder",
+"id": "8503084",
+"modes": "rack_railway"
+},
+{
+"name": "Zürich, Dorflinde",
+"id": "8591112",
+"modes": "bus"
+},
+{
+"name": "Zürich, Dreispitz",
+"id": "8591113",
+"modes": "bus"
+},
+{
+"name": "Zürich, Dreiwiesen",
+"id": "8591114",
+"modes": "bus"
+},
+{
+"name": "Zürich, Drusbergstrasse",
+"id": "8591115",
+"modes": "bus"
+},
+{
+"name": "Zürich, Dunkelhölzli",
+"id": "8591116",
+"modes": "bus"
+},
+{
+"name": "Zürich, EPI-Klinik",
+"id": "8591120",
+"modes": "bus"
+},
+{
+"name": "Zürich, ETH Hönggerberg",
+"id": "8591122",
+"modes": "bus"
+},
+{
+"name": "Zürich, ETH/Universitätsspital",
+"id": "8591123",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Einfangstrasse",
+"id": "8591118",
+"modes": "bus"
+},
+{
+"name": "Zürich, Elektrowatt",
+"id": "8576194",
+"modes": "bus"
+},
+{
+"name": "Zürich, Englischviertelstrasse",
+"id": "8591119",
+"modes": "tram"
+},
+{
+"name": "Zürich, Escher-Wyss-Platz",
+"id": "8580522",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Eschergutweg",
+"id": "8591121",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Ettenfeld",
+"id": "8591124",
+"modes": "bus"
+},
+{
+"name": "Zürich, Farbhof",
+"id": "8590318",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Feldeggstrasse",
+"id": "8576197",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Fellenbergstrasse",
+"id": "8591126",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Felsenrainstrasse",
+"id": "8591127",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Fernsehstudio",
+"id": "8591128",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Feusisbergli",
+"id": "8591130",
+"modes": "bus"
+},
+{
+"name": "Zürich, Fischerweg",
+"id": "8591131",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Flobotstrasse",
+"id": "8591132",
+"modes": "bus"
+},
+{
+"name": "Zürich, Flurstrasse",
+"id": "8591134",
+"modes": "bus"
+},
+{
+"name": "Zürich, Flühgasse",
+"id": "8591133",
+"modes": "bus"
+},
+{
+"name": "Zürich, Frankental",
+"id": "8591136",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Freiestrasse",
+"id": "8591137",
+"modes": "bus"
+},
+{
+"name": "Zürich, Freihofstrasse",
+"id": "8591138",
+"modes": "tram"
+},
+{
+"name": "Zürich, Friedackerstrasse",
+"id": "8591140",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friedhof Eichbühl",
+"id": "8591141",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friedhof Enzenbühl",
+"id": "8591142",
+"modes": "tram"
+},
+{
+"name": "Zürich, Friedhof Hönggerberg",
+"id": "8591143",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friedhof Schwandenholz",
+"id": "8591144",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friedhof Sihlfeld",
+"id": "8591145",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friedhof Uetliberg",
+"id": "8591146",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friedhof Witikon",
+"id": "8591147",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friedrichstrasse",
+"id": "8591148",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friesenberg",
+"id": "8591149",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friesenberghalde",
+"id": "8591150",
+"modes": "bus"
+},
+{
+"name": "Zürich, Friesenbergstrasse",
+"id": "8591151",
+"modes": "bus"
+},
+{
+"name": "Zürich, Frohburg",
+"id": "8591152",
+"modes": "bus"
+},
+{
+"name": "Zürich, Fronwald",
+"id": "8591153",
+"modes": "bus"
+},
+{
+"name": "Zürich, Frymannstrasse",
+"id": "8591154",
+"modes": "bus"
+},
+{
+"name": "Zürich, Fröhlichstrasse",
+"id": "8576199",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Förrlibuckstrasse",
+"id": "8591135",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Geeringstrasse",
+"id": "8591155",
+"modes": "bus"
+},
+{
+"name": "Zürich, Genossenschaftsstrasse",
+"id": "8591225",
+"modes": "bus"
+},
+{
+"name": "Zürich, Germaniastrasse",
+"id": "8591156",
+"modes": "bus,cable_railway"
+},
+{
+"name": "Zürich, Giblenstrasse",
+"id": "8591158",
+"modes": "bus"
+},
+{
+"name": "Zürich, Glattwiesen",
+"id": "8591159",
+"modes": "tram"
+},
+{
+"name": "Zürich, Glaubtenstrasse",
+"id": "8591160",
+"modes": "bus"
+},
+{
+"name": "Zürich, Glaubtenstrasse Nord",
+"id": "8595899",
+"modes": "bus"
+},
+{
+"name": "Zürich, Glaubtenstrasse Süd",
+"id": "8591161",
+"modes": "bus"
+},
+{
+"name": "Zürich, Glockenacker",
+"id": "8591162",
+"modes": "bus"
+},
+{
+"name": "Zürich, Goldackerweg",
+"id": "8591163",
+"modes": "bus"
+},
+{
+"name": "Zürich, Goldauerstrasse",
+"id": "8591164",
+"modes": "bus,cable_railway"
+},
+{
+"name": "Zürich, Goldbrunnenplatz",
+"id": "8502572",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Grimselstrasse",
+"id": "8591165",
+"modes": "tram"
+},
+{
+"name": "Zürich, Grubenstrasse",
+"id": "8591083",
+"modes": "bus"
+},
+{
+"name": "Zürich, Grünauring",
+"id": "8511692",
+"modes": "bus"
+},
+{
+"name": "Zürich, Grünaustrasse",
+"id": "8591167",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Grünwald",
+"id": "8576242",
+"modes": "bus"
+},
+{
+"name": "Zürich, Guggachstrasse",
+"id": "8591168",
+"modes": "tram"
+},
+{
+"name": "Zürich, Gutstrasse",
+"id": "8591170",
+"modes": "bus"
+},
+{
+"name": "Zürich, Güterbahnhof",
+"id": "8591169",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hadlaubstrasse",
+"id": "8591171",
+"modes": "bus,cable_railway"
+},
+{
+"name": "Zürich, Hagenholz",
+"id": "8591172",
+"modes": "bus"
+},
+{
+"name": "Zürich, Haldenbach",
+"id": "8591173",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Haldenegg",
+"id": "8591174",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hallenbad Oerlikon",
+"id": "8591175",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hardhof",
+"id": "8591176",
+"modes": "tram"
+},
+{
+"name": "Zürich, Hardplatz",
+"id": "8591177",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hardturm",
+"id": "8591178",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hedwigsteig",
+"id": "8591180",
+"modes": "tram"
+},
+{
+"name": "Zürich, Heerenwiesen",
+"id": "8591181",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hegianwandweg",
+"id": "8591182",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hegibachplatz",
+"id": "8530812",
+"modes": "bus,train,tram"
+},
+{
+"name": "Zürich, Heizenholz",
+"id": "8576241",
+"modes": "bus"
+},
+{
+"name": "Zürich, Helmhaus",
+"id": "8591183",
+"modes": "tram"
+},
+{
+"name": "Zürich, Helvetiaplatz",
+"id": "8591184",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Herbstweg",
+"id": "8591185",
+"modes": "bus"
+},
+{
+"name": "Zürich, Herdernstrasse",
+"id": "8591186",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hermetschloo",
+"id": "8596008",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hertensteinstrasse",
+"id": "8591187",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hertersteg",
+"id": "8506517",
+"modes": "bus"
+},
+{
+"name": "Zürich, Herzogenmühlestrasse",
+"id": "8591188",
+"modes": "bus"
+},
+{
+"name": "Zürich, Heubeeriweg",
+"id": "8591189",
+"modes": "bus"
+},
+{
+"name": "Zürich, Heuried",
+"id": "8591190",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Himmeri",
+"id": "8591191",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hinterbergstrasse",
+"id": "8591192",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hirschwiesenstrasse",
+"id": "8591193",
+"modes": "tram"
+},
+{
+"name": "Zürich, Hirzenbach",
+"id": "8591194",
+"modes": "tram"
+},
+{
+"name": "Zürich, Hofstrasse",
+"id": "8591196",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hohenklingensteig",
+"id": "8591197",
+"modes": "bus"
+},
+{
+"name": "Zürich, Holzerhurd",
+"id": "8591200",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hottingerplatz",
+"id": "8591202",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hubertus",
+"id": "8591203",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hungerbergstrasse",
+"id": "8576263",
+"modes": "bus"
+},
+{
+"name": "Zürich, Höfliweg",
+"id": "8591195",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hölderlinsteig",
+"id": "8591198",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hölderlinstrasse",
+"id": "8591199",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hönggerberg",
+"id": "8591201",
+"modes": "bus"
+},
+{
+"name": "Zürich, Höschgasse",
+"id": "8576198",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Hügelstrasse",
+"id": "8591204",
+"modes": "bus"
+},
+{
+"name": "Zürich, Hürstholz",
+"id": "8591206",
+"modes": "bus"
+},
+{
+"name": "Zürich, Im Ebnet",
+"id": "8591207",
+"modes": "bus"
+},
+{
+"name": "Zürich, Im Gut",
+"id": "8591208",
+"modes": "bus"
+},
+{
+"name": "Zürich, Im Hagacker",
+"id": "8591209",
+"modes": "bus"
+},
+{
+"name": "Zürich, Im Hüsli",
+"id": "8591210",
+"modes": "bus"
+},
+{
+"name": "Zürich, Im Klösterli",
+"id": "8591211",
+"modes": "bus"
+},
+{
+"name": "Zürich, Im Walder",
+"id": "8591212",
+"modes": "bus"
+},
+{
+"name": "Zürich, Im Wingert",
+"id": "8591213",
+"modes": "bus"
+},
+{
+"name": "Zürich, In der Ey",
+"id": "8591214",
+"modes": "bus"
+},
+{
+"name": "Zürich, Juchhof",
+"id": "8591215",
+"modes": "bus"
+},
+{
+"name": "Zürich, Jugendherberge",
+"id": "8591216",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kalchbühlweg",
+"id": "8591217",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kanonengasse",
+"id": "8591219",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kantonalbank",
+"id": "8591093",
+"modes": "tram"
+},
+{
+"name": "Zürich, Kantonsschule",
+"id": "8591220",
+"modes": "tram"
+},
+{
+"name": "Zürich, Kantonsschule Enge",
+"id": "8507183",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kapfstrasse",
+"id": "8591221",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kappeli",
+"id": "8591222",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Kappenbühlweg",
+"id": "8591223",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kempfhofsteig",
+"id": "8591226",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kernstrasse",
+"id": "8591227",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kienastenwies",
+"id": "8591228",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kinderspital",
+"id": "8510011",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kinkelstrasse",
+"id": "8591229",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Kirche Fluntern",
+"id": "8591230",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Klinik Hirslanden",
+"id": "8510010",
+"modes": "bus"
+},
+{
+"name": "Zürich, Klosbach",
+"id": "8591231",
+"modes": "bus"
+},
+{
+"name": "Zürich, Klusplatz",
+"id": "8591233",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Krematorium Nordheim",
+"id": "8591235",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kreuzplatz",
+"id": "8530813",
+"modes": "bus,train"
+},
+{
+"name": "Zürich, Kreuzstrasse",
+"id": "8576196",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Kronenstrasse",
+"id": "8591237",
+"modes": "tram"
+},
+{
+"name": "Zürich, Krönleinstrasse",
+"id": "8591238",
+"modes": "bus"
+},
+{
+"name": "Zürich, Kunsthaus",
+"id": "8591239",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Käferberg",
+"id": "8591302",
+"modes": "bus"
+},
+{
+"name": "Zürich, Käshaldenstrasse",
+"id": "8591224",
+"modes": "bus"
+},
+{
+"name": "Zürich, Köschenrüti",
+"id": "8591234",
+"modes": "bus"
+},
+{
+"name": "Zürich, Landiwiese",
+"id": "8591241",
+"modes": "bus"
+},
+{
+"name": "Zürich, Langensteinenstrasse",
+"id": "8591242",
+"modes": "bus"
+},
+{
+"name": "Zürich, Langgrütstrasse",
+"id": "8591243",
+"modes": "bus"
+},
+{
+"name": "Zürich, Langmauerstrasse",
+"id": "8591244",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Laubegg",
+"id": "8591245",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Laubiweg",
+"id": "8591246",
+"modes": "tram"
+},
+{
+"name": "Zürich, Lehenstrasse",
+"id": "8591247",
+"modes": "bus"
+},
+{
+"name": "Zürich, Leimgrübelstrasse",
+"id": "8591248",
+"modes": "bus"
+},
+{
+"name": "Zürich, Lerchenhalde",
+"id": "8591249",
+"modes": "bus"
+},
+{
+"name": "Zürich, Lerchenrain",
+"id": "8591250",
+"modes": "bus"
+},
+{
+"name": "Zürich, Lettenstrasse",
+"id": "8591251",
+"modes": "bus"
+},
+{
+"name": "Zürich, Letzibach",
+"id": "8591265",
+"modes": "bus"
+},
+{
+"name": "Zürich, Letzigrund",
+"id": "8591252",
+"modes": "tram"
+},
+{
+"name": "Zürich, Letzipark",
+"id": "8591253",
+"modes": "bus"
+},
+{
+"name": "Zürich, Letzipark West",
+"id": "8591254",
+"modes": "bus"
+},
+{
+"name": "Zürich, Letzistrasse",
+"id": "8591255",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Leutschenbach",
+"id": "8591256",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Leutschenpark",
+"id": "8509649",
+"modes": "bus"
+},
+{
+"name": "Zürich, Limmatplatz",
+"id": "8591257",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Lindenplatz",
+"id": "8591258",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Lochergut",
+"id": "8591259",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Loogarten",
+"id": "8591260",
+"modes": "bus"
+},
+{
+"name": "Zürich, Loorenstrasse",
+"id": "8591261",
+"modes": "bus"
+},
+{
+"name": "Zürich, Luchswiesen",
+"id": "8591263",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Luegisland",
+"id": "8591264",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Lägernstrasse",
+"id": "8591240",
+"modes": "bus"
+},
+{
+"name": "Zürich, Löwenbräu",
+"id": "8591110",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Löwenplatz",
+"id": "8591262",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Maienweg",
+"id": "8591266",
+"modes": "bus"
+},
+{
+"name": "Zürich, Maillartstrasse",
+"id": "8591267",
+"modes": "bus"
+},
+{
+"name": "Zürich, Manegg",
+"id": "8591268",
+"modes": "bus"
+},
+{
+"name": "Zürich, Manesseplatz",
+"id": "8591269",
+"modes": "bus"
+},
+{
+"name": "Zürich, Marbachweg",
+"id": "8591270",
+"modes": "bus"
+},
+{
+"name": "Zürich, Mattenhof",
+"id": "8591271",
+"modes": "tram"
+},
+{
+"name": "Zürich, Max-Bill-Platz",
+"id": "8591272",
+"modes": "bus"
+},
+{
+"name": "Zürich, Meierhofplatz",
+"id": "8576240",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Messe/Hallenstadion",
+"id": "8591273",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Micafil",
+"id": "8591274",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Michelstrasse",
+"id": "8591275",
+"modes": "bus"
+},
+{
+"name": "Zürich, Milchbuck",
+"id": "8591276",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Militär-/Langstrasse",
+"id": "8591277",
+"modes": "bus"
+},
+{
+"name": "Zürich, Mittelleimbach",
+"id": "8591278",
+"modes": "bus"
+},
+{
+"name": "Zürich, Morgental",
+"id": "8591279",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Museum Rietberg",
+"id": "8591283",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Museum für Gestaltung",
+"id": "8591282",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Mötteliweg",
+"id": "8591280",
+"modes": "bus"
+},
+{
+"name": "Zürich, Mühlacker",
+"id": "8591281",
+"modes": "bus"
+},
+{
+"name": "Zürich, Neeserweg",
+"id": "8591284",
+"modes": "bus"
+},
+{
+"name": "Zürich, Neuaffoltern",
+"id": "8591285",
+"modes": "bus"
+},
+{
+"name": "Zürich, Neubühl",
+"id": "8591286",
+"modes": "bus"
+},
+{
+"name": "Zürich, Neumarkt",
+"id": "8591287",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Neunbrunnen",
+"id": "8591289",
+"modes": "bus"
+},
+{
+"name": "Zürich, Nordheimstrasse",
+"id": "8591290",
+"modes": "bus"
+},
+{
+"name": "Zürich, Nordstrasse",
+"id": "8591291",
+"modes": "bus"
+},
+{
+"name": "Zürich, Nürenbergstrasse",
+"id": "8591292",
+"modes": "bus"
+},
+{
+"name": "Zürich, Obere Hornhalde",
+"id": "8509648",
+"modes": "bus"
+},
+{
+"name": "Zürich, Oberwiesenstrasse",
+"id": "8591293",
+"modes": "bus"
+},
+{
+"name": "Zürich, Oerlikerhus",
+"id": "8591294",
+"modes": "tram"
+},
+{
+"name": "Zürich, Okenstrasse",
+"id": "8591296",
+"modes": "bus"
+},
+{
+"name": "Zürich, Opernhaus",
+"id": "8576195",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Orionstrasse",
+"id": "8591297",
+"modes": "bus"
+},
+{
+"name": "Zürich, Ottikerstrasse",
+"id": "8591298",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Paradeplatz",
+"id": "8591299",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Parkplatz Feldermoos",
+"id": "8511415",
+"modes": "bus"
+},
+{
+"name": "Zürich, Platte",
+"id": "8591303",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Probstei",
+"id": "8591305",
+"modes": "tram"
+},
+{
+"name": "Zürich, Quellenstrasse",
+"id": "8591306",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Rathaus",
+"id": "8591309",
+"modes": "tram"
+},
+{
+"name": "Zürich, Rautihalde",
+"id": "8591310",
+"modes": "bus"
+},
+{
+"name": "Zürich, Rautistrasse",
+"id": "8591311",
+"modes": "bus"
+},
+{
+"name": "Zürich, Rebbergsteig",
+"id": "8591312",
+"modes": "bus"
+},
+{
+"name": "Zürich, Reckenholz",
+"id": "8512282",
+"modes": "bus"
+},
+{
+"name": "Zürich, Regensbergbrücke",
+"id": "8591314",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Rehalp",
+"id": "8591315",
+"modes": "train,tram"
+},
+{
+"name": "Zürich, Renggerstrasse",
+"id": "8591304",
+"modes": "tram"
+},
+{
+"name": "Zürich, Rennweg",
+"id": "8591316",
+"modes": "tram"
+},
+{
+"name": "Zürich, Rentenanstalt",
+"id": "8591317",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Riedbach",
+"id": "8591318",
+"modes": "bus"
+},
+{
+"name": "Zürich, Riedgraben",
+"id": "8591319",
+"modes": "bus"
+},
+{
+"name": "Zürich, Riedhofstrasse",
+"id": "8591320",
+"modes": "bus"
+},
+{
+"name": "Zürich, Rigiblick",
+"id": "8530473",
+"modes": "bus,cable_railway"
+},
+{
+"name": "Zürich, Rosengartenstrasse",
+"id": "8591323",
+"modes": "bus"
+},
+{
+"name": "Zürich, Roswiesen",
+"id": "8591325",
+"modes": "tram"
+},
+{
+"name": "Zürich, Rotbuchstrasse",
+"id": "8591326",
+"modes": "bus"
+},
+{
+"name": "Zürich, Rote Fabrik",
+"id": "8587347",
+"modes": "bus"
+},
+{
+"name": "Zürich, Rudolf-Brun-Brücke",
+"id": "8591327",
+"modes": "tram"
+},
+{
+"name": "Zürich, Räffelstrasse",
+"id": "8591308",
+"modes": "bus"
+},
+{
+"name": "Zürich, Römerhof",
+"id": "8503083",
+"modes": "bus,rack_railway,tram"
+},
+{
+"name": "Zürich, Röntgenstrasse",
+"id": "8591322",
+"modes": "bus"
+},
+{
+"name": "Zürich, Röslistrasse",
+"id": "8591324",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Rütihof",
+"id": "8591328",
+"modes": "bus"
+},
+{
+"name": "Zürich, SBB-Werkstätte",
+"id": "8591334",
+"modes": "bus"
+},
+{
+"name": "Zürich, Saalsporthalle",
+"id": "8591329",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Saatlenstrasse",
+"id": "8591330",
+"modes": "bus"
+},
+{
+"name": "Zürich, Sackzelg",
+"id": "8591331",
+"modes": "bus"
+},
+{
+"name": "Zürich, Salersteig",
+"id": "8591332",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Salzweg",
+"id": "8591333",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schaffhauserplatz",
+"id": "8591335",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Schanzackerstrasse",
+"id": "8594255",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schauenberg",
+"id": "8591338",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schaufelbergerstrasse",
+"id": "8580912",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Scheuchzerstrasse",
+"id": "8591339",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schiffbau",
+"id": "8594239",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Schlyfi",
+"id": "8591340",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schmiede Wiedikon",
+"id": "8591341",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Schulhaus Altweg",
+"id": "8591344",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schulhaus Buchlern",
+"id": "8591345",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schumacherweg",
+"id": "8591346",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schwamendingerplatz",
+"id": "8591349",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Schwandenholz",
+"id": "8591350",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schweighof",
+"id": "8591351",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schweizer Rück",
+"id": "8591352",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schwert",
+"id": "8591353",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Schäppiweg",
+"id": "8591336",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schönauring",
+"id": "8591342",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schürgistrasse",
+"id": "8591347",
+"modes": "bus"
+},
+{
+"name": "Zürich, Schützenhaus Höngg",
+"id": "8591348",
+"modes": "bus"
+},
+{
+"name": "Zürich, Seebach",
+"id": "8591354",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Seebacherplatz",
+"id": "8591355",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Seerose",
+"id": "8591357",
+"modes": "bus"
+},
+{
+"name": "Zürich, Segantinistrasse",
+"id": "8591358",
+"modes": "bus"
+},
+{
+"name": "Zürich, Segeten",
+"id": "8591360",
+"modes": "bus"
+},
+{
+"name": "Zürich, Seidelhof",
+"id": "8591361",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Seilbahn Rigiblick",
+"id": "8591362",
+"modes": "bus,cable_railway,tram"
+},
+{
+"name": "Zürich, Siemens",
+"id": "8591363",
+"modes": "tram"
+},
+{
+"name": "Zürich, Signaustrasse",
+"id": "8591364",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Sihlcity",
+"id": "8591365",
+"modes": "bus"
+},
+{
+"name": "Zürich, Sihlcity Nord",
+"id": "8591366",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Sihlpost/HB",
+"id": "8591367",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Sihlquai/HB",
+"id": "8591368",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Sihlstrasse",
+"id": "8591369",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Sihlweidstrasse",
+"id": "8591370",
+"modes": "bus"
+},
+{
+"name": "Zürich, Singlistrasse",
+"id": "8591371",
+"modes": "bus"
+},
+{
+"name": "Zürich, Solidapark",
+"id": "8591372",
+"modes": "bus"
+},
+{
+"name": "Zürich, Sonneggstrasse",
+"id": "8591373",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Sportweg",
+"id": "8591374",
+"modes": "tram"
+},
+{
+"name": "Zürich, Sprecherstrasse",
+"id": "8591375",
+"modes": "bus"
+},
+{
+"name": "Zürich, Spyriplatz",
+"id": "8591376",
+"modes": "bus"
+},
+{
+"name": "Zürich, Spyristeig",
+"id": "8591377",
+"modes": "bus"
+},
+{
+"name": "Zürich, Stadtgrenze",
+"id": "8591378",
+"modes": "bus"
+},
+{
+"name": "Zürich, Stampfenbachplatz",
+"id": "8591379",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Staudenbühl",
+"id": "8591380",
+"modes": "bus"
+},
+{
+"name": "Zürich, Stauffacher",
+"id": "8591381",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Sternen Oerlikon",
+"id": "8591382",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Stierenried",
+"id": "8591383",
+"modes": "bus"
+},
+{
+"name": "Zürich, Stockerstrasse",
+"id": "8591384",
+"modes": "tram"
+},
+{
+"name": "Zürich, Stodolastrasse",
+"id": "8591300",
+"modes": "bus"
+},
+{
+"name": "Zürich, Strassenverkehrsamt",
+"id": "8591385",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Strickhof",
+"id": "8591386",
+"modes": "bus"
+},
+{
+"name": "Zürich, Sukkulentensammlung",
+"id": "8591387",
+"modes": "bus"
+},
+{
+"name": "Zürich, Susenbergstrasse",
+"id": "8591389",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Sädlenweg",
+"id": "8573711",
+"modes": "bus"
+},
+{
+"name": "Zürich, Talwiesenstrasse",
+"id": "8591390",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Technopark",
+"id": "8591391",
+"modes": "tram"
+},
+{
+"name": "Zürich, Thujastrasse",
+"id": "8591392",
+"modes": "bus"
+},
+{
+"name": "Zürich, Tierspital",
+"id": "8591393",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Titlisstrasse",
+"id": "8591394",
+"modes": "rack_railway"
+},
+{
+"name": "Zürich, Tobelhof",
+"id": "8591396",
+"modes": "bus"
+},
+{
+"name": "Zürich, Toblerplatz",
+"id": "8591397",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Toni-Areal",
+"id": "8591398",
+"modes": "tram"
+},
+{
+"name": "Zürich, Trichtenhausenfussweg",
+"id": "8591399",
+"modes": "bus"
+},
+{
+"name": "Zürich, Trichtisal",
+"id": "8591400",
+"modes": "bus"
+},
+{
+"name": "Zürich, Triemli",
+"id": "8503610",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Triemlispital",
+"id": "8591401",
+"modes": "bus"
+},
+{
+"name": "Zürich, Tulpenstrasse",
+"id": "8591403",
+"modes": "bus"
+},
+{
+"name": "Zürich, Tunnelstrasse",
+"id": "8591404",
+"modes": "tram"
+},
+{
+"name": "Zürich, Tüffenwies",
+"id": "8591402",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Ueberlandpark",
+"id": "8591343",
+"modes": "tram"
+},
+{
+"name": "Zürich, Uetlihof",
+"id": "8591405",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Universität Irchel",
+"id": "8591406",
+"modes": "tram"
+},
+{
+"name": "Zürich, Unteraffoltern",
+"id": "8591407",
+"modes": "bus"
+},
+{
+"name": "Zürich, Untermoosstrasse",
+"id": "8591408",
+"modes": "bus"
+},
+{
+"name": "Zürich, Verenastrasse",
+"id": "8591410",
+"modes": "bus"
+},
+{
+"name": "Zürich, Vogelsangstrasse",
+"id": "8591411",
+"modes": "bus"
+},
+{
+"name": "Zürich, Voltastrasse",
+"id": "8591412",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Vulkanstrasse",
+"id": "8591413",
+"modes": "bus"
+},
+{
+"name": "Zürich, Waffenplatz-/Bederstr.",
+"id": "8591414",
+"modes": "bus"
+},
+{
+"name": "Zürich, Waffenplatzstrasse",
+"id": "8591415",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Waidbadstrasse",
+"id": "8591416",
+"modes": "bus"
+},
+{
+"name": "Zürich, Waidfussweg",
+"id": "8591417",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Waidhof",
+"id": "8591418",
+"modes": "bus"
+},
+{
+"name": "Zürich, Waidspital",
+"id": "8591419",
+"modes": "bus"
+},
+{
+"name": "Zürich, Waldgarten",
+"id": "8591420",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Waldhaus Dolder",
+"id": "8591421",
+"modes": "rack_railway"
+},
+{
+"name": "Zürich, Wartau",
+"id": "8591423",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Waserstrasse",
+"id": "8591424",
+"modes": "bus"
+},
+{
+"name": "Zürich, Weihersteig",
+"id": "8591425",
+"modes": "bus"
+},
+{
+"name": "Zürich, Werd",
+"id": "8591427",
+"modes": "tram"
+},
+{
+"name": "Zürich, Werdhölzli",
+"id": "8591428",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Wetlistrasse",
+"id": "8591429",
+"modes": "train,tram"
+},
+{
+"name": "Zürich, Widmerstrasse",
+"id": "8591430",
+"modes": "bus"
+},
+{
+"name": "Zürich, Wieslergasse",
+"id": "8591431",
+"modes": "bus"
+},
+{
+"name": "Zürich, Wiesliacher",
+"id": "8591432",
+"modes": "bus"
+},
+{
+"name": "Zürich, Wildbachstrasse",
+"id": "8576200",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Winkelriedstrasse",
+"id": "8591433",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Winzerhalde",
+"id": "8591434",
+"modes": "bus"
+},
+{
+"name": "Zürich, Winzerstrasse",
+"id": "8591435",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Wipkingerplatz",
+"id": "8591437",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Wollishoferplatz",
+"id": "8591439",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Wonnebergstrasse",
+"id": "8591440",
+"modes": "bus"
+},
+{
+"name": "Zürich, Würzgraben",
+"id": "8591896",
+"modes": "tram"
+},
+{
+"name": "Zürich, Zehntenhausplatz",
+"id": "8576262",
+"modes": "bus"
+},
+{
+"name": "Zürich, Zentrum Witikon",
+"id": "8591107",
+"modes": "bus"
+},
+{
+"name": "Zürich, Zielweg",
+"id": "8591441",
+"modes": "bus"
+},
+{
+"name": "Zürich, Zoo",
+"id": "8591442",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Zoo/Forrenweid",
+"id": "8591443",
+"modes": "bus"
+},
+{
+"name": "Zürich, Zweiackerstrasse",
+"id": "8591445",
+"modes": "bus"
+},
+{
+"name": "Zürich, Zwielplatz",
+"id": "8591446",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Zwinglihaus",
+"id": "8591447",
+"modes": "bus"
+},
+{
+"name": "Zürich, Zypressenstrasse",
+"id": "8591448",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich, Zürichbergstrasse",
+"id": "8591444",
+"modes": "bus,tram"
+},
+{
+"name": "Zürich,Kalkbreite/Bhf.Wiedikon",
+"id": "8591218",
+"modes": "bus,tram"
+},
+{
+"name": "Zürichhorn (See)",
+"id": "8503653",
+"modes": "boat"
+}
+]
+}

@@ -1,0 +1,1069 @@
+"""
+Pünktli - a small always-on-top window that shows the REAL
+(live, delay-adjusted) departure time of your next bus / tram / train.
+
+Data: transport.opendata.ch (free, no key) - covers all Swiss public transport.
+
+Two kinds of trip:
+  * Route      - origin -> destination; every connection the journey planner
+                 finds (bus, tram, train, nearby stops included).
+  * Departures - the departure board of one or more stops.
+
+Tick the routes / lines you care about; the widget appears from N minutes
+before your leave time. Drag to move, drag the corner grip to resize,
+right-click for the menu.
+
+Run:   pythonw puenktli.pyw              (no console)
+Test:  python  puenktli.pyw --preview 0  (show trip #0 now)
+"""
+
+import copy
+import json
+import os
+import queue
+import re
+import sys
+import threading
+import tkinter as tk
+import traceback
+import unicodedata
+import urllib.parse
+import urllib.request
+from datetime import datetime, time as dtime, timedelta
+from difflib import SequenceMatcher
+from tkinter import font as tkfont
+from tkinter import messagebox, ttk
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import updater  # noqa: E402  (lives next to this file)
+
+APP_NAME = "Pünktli"
+VERSION = updater.local_version(HERE)
+GITHUB_REPO = "junqueirach/puenktli"
+AUTHORS = "Luiz Junqueira & Claude AI"
+CONTACT = "junqueira.ch@gmail.com"
+CONFIG_FILE = os.path.join(HERE, "config.json")
+STOPS_FILE = os.path.join(HERE, "data", "stops.json")
+LOG_FILE = os.path.join(HERE, "app.log")
+API = "https://transport.opendata.ch/v1"
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+BG, FG, DIM, WARN, LATE, OK = "#1e1e1e", "#f0f0f0", "#8a8a8a", "#ffb02e", "#ff5c5c", "#7bd88f"
+BASE_WIDTH = 330
+FONT_SPECS = {"head": ("Segoe UI", 9, "normal"), "line": ("Segoe UI Semibold", 12, "normal"),
+              "big": ("Segoe UI Semibold", 15, "normal"), "detail": ("Segoe UI", 8, "normal"),
+              "status": ("Segoe UI", 8, "normal")}
+CATEGORY_NAMES = {"B": "Bus ", "NFB": "Bus ", "BUS": "Bus ", "T": "Tram ", "NFT": "Tram ",
+                  "TRAM": "Tram ", "BAT": "Boat ", "FUN": "Funicular "}
+
+NEW_TRIP = {"name": "New trip", "mode": "route", "from": "", "to": "", "stops": [],
+            "time": "08:00", "before": 30, "after": 15, "walk": 0,
+            "days": [0, 1, 2, 3, 4], "watch": []}
+DEFAULT_CONFIG = {
+    "show": 3,               # departures listed in the widget
+    "refresh_seconds": 60,   # live-data reload interval while a trip is shown
+    "position": None,
+    "size": None,
+    "trips": [dict(NEW_TRIP, name="Example", **{"from": "Zürich HB", "to": "Zürich Flughafen"})],
+}
+
+
+def log(msg):
+    try:
+        with open(LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(f"{datetime.now():%Y-%m-%d %H:%M:%S} {msg}\n")
+    except OSError:
+        pass
+
+
+# ----------------------------------------------------------------- config
+def load_config():
+    try:
+        with open(CONFIG_FILE, encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return copy.deepcopy(DEFAULT_CONFIG)
+    for k, v in DEFAULT_CONFIG.items():
+        cfg.setdefault(k, [] if k == "trips" else v)
+    for t in cfg["trips"]:
+        for k, v in NEW_TRIP.items():
+            t.setdefault(k, copy.deepcopy(v))
+    return cfg
+
+
+def save_config(cfg):
+    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2, ensure_ascii=False)
+
+
+# ------------------------------------------------------------ stop search
+def norm(s):
+    s = unicodedata.normalize("NFKD", s.lower().replace("ß", "ss"))
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def tokens(s):
+    return [t for t in re.split(r"[^a-z0-9]+", norm(s)) if t]
+
+
+def load_stops():
+    try:
+        with open(STOPS_FILE, encoding="utf-8") as f:
+            data = json.load(f)["stops"]
+    except (OSError, ValueError, KeyError):
+        log("stops database missing - run tools/build_stops.py")
+        return []
+    return [(s["name"], tokens(s["name"]), " ".join(tokens(s["name"]))) for s in data]
+
+
+# official names abbreviate these ("..., Bahnhof N", "Bhf")
+ALIASES = {"nord": "n", "sued": "s", "sud": "s", "ost": "o", "west": "w",
+           "bhf": "bahnhof", "hbf": "hb", "zuerich": "zurich"}
+
+
+def find_stops(stops, query, n=12):
+    """Rank stop names for a typed query: accent/case-insensitive, tolerant of typos."""
+    q = [ALIASES.get(t, t) for t in tokens(query)]
+    if not q:
+        return []
+    hits = []
+    for name, toks, joined in stops:
+        total = 0
+        for t in q:
+            best = None
+            for nt in toks:
+                if nt.startswith(t):
+                    best = 0
+                    break
+                if t in nt:
+                    best = 1
+                elif (best is None and len(t) >= 4 and nt[0] == t[0] and
+                      SequenceMatcher(None, t, nt[:len(t)]).ratio() >= 0.75):
+                    best = 2
+            if best is None:
+                break
+            total += best
+        else:
+            hits.append((total, 0 if joined.startswith(q[0]) else 1, len(name), name))
+    hits.sort()
+    return [h[3] for h in hits[:n]]
+
+
+# -------------------------------------------------------------------- API
+def api_get(path, params):
+    url = f"{API}/{path}?{urllib.parse.urlencode(params)}"
+    req = urllib.request.Request(url, headers={"User-Agent": "puenktli"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
+def ptime(s):
+    return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z") if s else None
+
+
+def short(name):
+    return (name or "").replace("Zürich ", "")
+
+
+def line_name(category, number):
+    category, number = (category or "").strip(), (number or "").strip()
+    if category in CATEGORY_NAMES:
+        return CATEGORY_NAMES[category] + number
+    return f"{category}{number}" or "?"
+
+
+def departure_info(stop):
+    """planned time, real (live) time, delay, has-live-data for an API 'stop' object."""
+    planned = ptime(stop.get("departure"))
+    live = ptime((stop.get("prognosis") or {}).get("departure"))
+    if planned is None:
+        return None
+    delay = int((live - planned).total_seconds() // 60) if live else 0
+    return planned, live or planned, delay, live is not None
+
+
+def parse_connection(c):
+    legs, first = [], None
+    for s in c.get("sections") or []:
+        j = s.get("journey")
+        if not j:
+            continue  # walking section
+        if first is None:
+            first = s["departure"]
+        legs.append({"line": line_name(j.get("category"), j.get("number")),
+                     "from": s["departure"]["station"].get("name") or "?",
+                     "to": s["arrival"]["station"].get("name") or "?"})
+    info = departure_info(first) if first else None
+    if not info:
+        return None
+    planned, dep, delay, live = info
+    to = c.get("to") or {}
+    arr_planned = ptime(to.get("arrival"))
+    arr = ptime((to.get("prognosis") or {}).get("arrival")) or arr_planned
+    return {"sig": " | ".join(f"{l['line']}: {l['from']} > {l['to']}" for l in legs),
+            "lines": " › ".join(l["line"] for l in legs), "start": legs[0]["from"],
+            "via": ", ".join(short(l["from"]) for l in legs[1:]), "dest": "",
+            "planned": planned, "dep": dep, "delay": delay, "live": live, "arr": arr,
+            "minutes": int((arr_planned - planned).total_seconds() // 60) if arr_planned else None,
+            "transfers": len(legs) - 1}
+
+
+def parse_board(d, stop_name):
+    info = departure_info(d.get("stop") or {})
+    if not info:
+        return None
+    planned, dep, delay, live = info
+    line = line_name(d.get("category"), d.get("number"))
+    return {"sig": f"{line} → {d.get('to')}", "lines": line, "start": stop_name, "via": "",
+            "dest": d.get("to") or "", "planned": planned, "dep": dep, "delay": delay,
+            "live": live, "arr": None, "minutes": None, "transfers": 0}
+
+
+def fetch_trip(trip, times, limit):
+    """All departures for a trip, for each start time, de-duplicated and sorted by real time."""
+    seen, out = set(), []
+
+    def add(p):
+        if p and (p["sig"], p["planned"]) not in seen:
+            seen.add((p["sig"], p["planned"]))
+            out.append(p)
+
+    for when in times:
+        if trip["mode"] == "board":
+            for stop in trip["stops"]:
+                data = api_get("stationboard", {"station": stop, "limit": limit,
+                                                "datetime": when.strftime("%Y-%m-%d %H:%M")})
+                name = (data.get("station") or {}).get("name") or stop
+                for d in data.get("stationboard") or []:
+                    add(parse_board(d, name))
+        else:
+            data = api_get("connections", {"from": trip["from"], "to": trip["to"],
+                                           "limit": min(limit, 16),
+                                           "date": when.strftime("%Y-%m-%d"),
+                                           "time": when.strftime("%H:%M")})
+            for c in data.get("connections") or []:
+                add(parse_connection(c))
+    out.sort(key=lambda p: p["dep"])
+    return out
+
+
+def sig_text(sig):
+    return sig.replace(" > ", " → ").replace(" | ", ",  then ")
+
+
+# ------------------------------------------------------------ trip timing
+def parse_hhmm(s):
+    h, m = s.strip().split(":")
+    return dtime(int(h), int(m))
+
+
+def trip_window(trip, day):
+    target = datetime.combine(day, parse_hhmm(trip["time"])).astimezone()
+    return (target - timedelta(minutes=int(trip["before"])), target,
+            target + timedelta(minutes=int(trip["after"])))
+
+
+def trip_ready(t):
+    return bool(t["stops"]) if t["mode"] == "board" else bool(t["from"] and t["to"])
+
+
+# ================================================================ widget
+class App(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        first_run = not os.path.exists(CONFIG_FILE)
+        self.cfg = load_config()
+        if first_run:
+            save_config(self.cfg)
+        self.stops = load_stops()
+        self.q = queue.Queue()
+        self.preview = None          # (trip index, until)
+        self.active_key = None
+        self.items, self.err, self.updated, self.last_try = [], None, None, None
+        self.fetching = False
+        self.settings = None
+
+        self.overrideredirect(True)
+        self.attributes("-topmost", True)
+        self.attributes("-alpha", 0.94)
+        self.configure(bg=BG)
+        self.fonts = {k: tkfont.Font(self, family=f, size=s, weight=w)
+                      for k, (f, s, w) in FONT_SPECS.items()}
+
+        self.header = tk.Label(self, bg=BG, fg=DIM, font=self.fonts["head"], anchor="w")
+        self.header.pack(fill="x", padx=10, pady=(6, 2))
+        self.body = tk.Frame(self, bg=BG)
+        self.body.pack(fill="x", padx=10)
+        self.status = tk.Label(self, bg=BG, fg=DIM, font=self.fonts["status"], anchor="w")
+        self.status.pack(fill="x", padx=10, pady=(0, 6))
+        self.build_rows()
+        self.bind_mouse(self)
+
+        self.grip = tk.Label(self, text="◢", bg=BG, fg="#666", cursor="size_nw_se",
+                             font=("Segoe UI", 9))
+        self.grip.place(relx=1.0, rely=1.0, anchor="se")
+        self.grip.bind("<Button-1>", self._resize_start)
+        self.grip.bind("<B1-Motion>", self._resize)
+        self.grip.bind("<ButtonRelease-1>", lambda e: self.save_geometry())
+        self.place_window()
+
+        if "--preview" in sys.argv:
+            i = int(sys.argv[sys.argv.index("--preview") + 1])
+            self.preview = (i, datetime.now().astimezone() + timedelta(minutes=30))
+        self.poll_queue()
+        self.tick()
+        if first_run:
+            self.after(300, self.open_settings)
+
+    def report_callback_exception(self, exc, val, tb):
+        log("".join(traceback.format_exception(exc, val, tb)))
+
+    # ---- background work
+    def run_bg(self, func, callback):
+        def work():
+            try:
+                res, err = func(), None
+            except Exception as ex:
+                res, err = None, ex
+                log(f"network/API error: {ex!r}")
+            self.q.put((callback, res, err))
+        threading.Thread(target=work, daemon=True).start()
+
+    def poll_queue(self):
+        self.after(100, self.poll_queue)
+        while True:
+            try:
+                cb, res, err = self.q.get_nowait()
+            except queue.Empty:
+                return
+            cb(res, err)
+
+    # ---- layout
+    def build_rows(self):
+        for w in self.body.winfo_children():
+            w.destroy()
+        self.rows = []
+        for _ in range(int(self.cfg.get("show", 3))):
+            f = tk.Frame(self.body, bg=BG)
+            top = tk.Frame(f, bg=BG)
+            top.pack(fill="x")
+            line = tk.Label(top, bg=BG, fg=FG, font=self.fonts["line"])
+            line.pack(side="left")
+            real = tk.Label(top, bg=BG, fg=FG, font=self.fonts["big"])
+            real.pack(side="left", padx=(12, 0))
+            mins = tk.Label(top, bg=BG, fg=FG, font=self.fonts["big"])
+            mins.pack(side="right", padx=(16, 0))
+            detail = tk.Label(f, bg=BG, fg=DIM, font=self.fonts["detail"], anchor="w")
+            detail.pack(fill="x")
+            self.rows.append((f, line, real, mins, detail))
+        self.bind_mouse(self.body)
+
+    def bind_mouse(self, w):
+        if w is getattr(self, "grip", None):
+            return
+        w.bind("<Button-1>", self._drag_start)
+        w.bind("<B1-Motion>", self._drag)
+        w.bind("<ButtonRelease-1>", lambda e: self.save_geometry())
+        w.bind("<Button-3>", self.popup)
+        for c in w.winfo_children():
+            self.bind_mouse(c)
+
+    def _drag_start(self, e):
+        self._dx, self._dy = e.x_root - self.winfo_x(), e.y_root - self.winfo_y()
+
+    def _drag(self, e):
+        self.geometry(f"+{e.x_root - self._dx}+{e.y_root - self._dy}")
+
+    def _resize_start(self, e):
+        self._rs = (e.x_root, e.y_root, self.winfo_width(), self.winfo_height())
+
+    def _resize(self, e):
+        x0, y0, w0, h0 = self._rs
+        w, h = max(200, w0 + e.x_root - x0), max(70, h0 + e.y_root - y0)
+        self.geometry(f"{w}x{h}")
+        self.scale_fonts(w)
+
+    def scale_fonts(self, width):
+        s = max(0.7, min(4.0, width / BASE_WIDTH))
+        for k, f in self.fonts.items():
+            f.configure(size=max(6, round(FONT_SPECS[k][1] * s)))
+
+    def place_window(self):
+        pos, size = self.cfg.get("position"), self.cfg.get("size")
+        x, y = pos if pos else (self.winfo_screenwidth() - BASE_WIDTH - 40, 40)
+        if size:
+            self.geometry(f"{size[0]}x{size[1]}+{x}+{y}")
+            self.scale_fonts(size[0])
+        else:
+            self.geometry(f"+{x}+{y}")
+
+    def save_geometry(self):
+        self.cfg["position"] = [self.winfo_x(), self.winfo_y()]
+        if getattr(self, "_rs", None):
+            self.cfg["size"] = [self.winfo_width(), self.winfo_height()]
+            self._rs = None
+        try:
+            save_config(self.cfg)
+        except OSError as ex:
+            log(f"could not save config: {ex!r}")
+
+    def reset_size(self):
+        self.cfg["size"] = None
+        self.geometry("")
+        self.scale_fonts(BASE_WIDTH)
+        save_config(self.cfg)
+
+    # ---- menu
+    def popup(self, e):
+        m = tk.Menu(self, tearoff=0)
+        m.add_command(label="Trips & routes…", command=self.open_settings)
+        pv = tk.Menu(m, tearoff=0)
+        for i, t in enumerate(self.cfg["trips"]):
+            pv.add_command(label=t["name"], command=lambda i=i: self.start_preview(i))
+        m.add_cascade(label="Show trip now (30 min)", menu=pv)
+        if self.preview:
+            m.add_command(label="Stop showing", command=self.stop_preview)
+        m.add_command(label="Refresh now", command=self.force_refresh)
+        m.add_command(label="Reset size", command=self.reset_size)
+        m.add_separator()
+        m.add_command(label=f"About {APP_NAME}…", command=self.open_about)
+        m.add_command(label="Quit", command=self.quit_app)
+        m.tk_popup(e.x_root, e.y_root)
+
+    def start_preview(self, i):
+        self.preview = (i, datetime.now().astimezone() + timedelta(minutes=30))
+
+    def stop_preview(self):
+        self.preview = None
+
+    def force_refresh(self):
+        self.last_try = None
+
+    def quit_app(self):
+        self.save_geometry()
+        self.destroy()
+
+    def open_settings(self):
+        if self.settings and self.settings.winfo_exists():
+            self.settings.lift()
+        else:
+            self.settings = Settings(self)
+
+    def open_about(self):
+        if getattr(self, "about", None) and self.about.winfo_exists():
+            self.about.lift()
+        else:
+            self.about = About(self)
+
+    def restart(self):
+        import subprocess
+        self.save_geometry()
+        subprocess.Popen([sys.executable, os.path.join(HERE, updater.MAIN_FILE)], cwd=HERE)
+        self.destroy()
+
+    def apply_config(self, cfg):
+        cfg["position"], cfg["size"] = self.cfg.get("position"), self.cfg.get("size")
+        self.cfg = cfg
+        save_config(cfg)
+        self.build_rows()
+        self.active_key = None
+
+    # ---- which trip is on now?
+    def current_trip(self, now):
+        trips = self.cfg["trips"]
+        if self.preview:
+            i, until = self.preview
+            if now < until and i < len(trips):
+                return i, trips[i], True
+            self.preview = None
+        for i, t in enumerate(trips):
+            if now.weekday() not in t["days"] or not trip_ready(t):
+                continue
+            try:
+                start, _, end = trip_window(t, now.date())
+            except (ValueError, KeyError):
+                continue
+            if start <= now <= end:
+                return i, t, False
+        return None, None, False
+
+    def next_trip(self, now):
+        for d in range(8):
+            day = (now + timedelta(days=d)).date()
+            best = None
+            for t in self.cfg["trips"]:
+                if day.weekday() not in t["days"] or not trip_ready(t):
+                    continue
+                try:
+                    start, target, _ = trip_window(t, day)
+                except (ValueError, KeyError):
+                    continue
+                if start > now and (best is None or start < best[0]):
+                    best = (start, target, t)
+            if best:
+                return best
+        return None
+
+    # ---- main loop
+    def tick(self):
+        self.after(1000, self.tick)
+        now = datetime.now().astimezone()
+        idx, trip, preview = self.current_trip(now)
+        key = (idx, preview) if trip else None
+        if key != self.active_key:
+            self.active_key = key
+            self.items, self.err, self.updated, self.last_try = [], None, None, None
+        if trip and not self.fetching and (
+                self.last_try is None or
+                (datetime.now() - self.last_try).total_seconds() >= self.cfg["refresh_seconds"]):
+            self.fetching = True
+            self.last_try = datetime.now()
+            t = copy.deepcopy(trip)
+            # the API searches by *scheduled* time: look 30 min back so a bus that
+            # is very late (scheduled long ago, not yet gone) is still shown
+            limit = 60 if t["mode"] == "board" else 16
+            self.run_bg(lambda: fetch_trip(t, [datetime.now() - timedelta(minutes=30)], limit),
+                        lambda res, err, k=key: self.got(k, res, err))
+        self.render(trip, preview, now)
+
+    def got(self, key, res, err):
+        self.fetching = False
+        if key != self.active_key:
+            return
+        if err is None:
+            self.items, self.updated = res, datetime.now()
+        self.err = err
+
+    def render(self, trip, preview, now):
+        if trip is None:
+            for r in self.rows:
+                r[0].pack_forget()
+            nxt = self.next_trip(now)
+            if nxt:
+                start, target, t = nxt
+                self.header.config(text=f"next: {t['name']} · {target:%a %H:%M}")
+                self.status.config(text=f"appears at {start:%H:%M} · right-click for menu", fg=DIM)
+            else:
+                self.header.config(text="no trips planned")
+                self.status.config(text="right-click › Trips & routes", fg=DIM)
+            return
+
+        walk = int(trip["walk"])
+        watch = set(trip["watch"])
+        shown = []
+        for c in self.items:
+            if watch and c["sig"] not in watch:
+                continue
+            m = int((c["dep"] - now).total_seconds() // 60)
+            if m >= walk:
+                shown.append((c, m))
+
+        self.header.config(text=f"{trip['name']} · leave {trip['time']}" +
+                                ("  (shown manually)" if preview else ""))
+        for i, (f, line, real, mins, detail) in enumerate(self.rows):
+            if i >= len(shown):
+                f.pack_forget()
+                continue
+            c, m = shown[i]
+            f.pack(fill="x", pady=(0, 4))
+            line.config(text=c["lines"])
+            # the REAL departure time is the headline; scheduled time is only a footnote
+            real.config(text=f"{c['dep']:%H:%M}",
+                        fg=LATE if c["delay"] > 0 else (OK if c["live"] else DIM))
+            mins.config(text="now" if m <= 0 else f"in {m}'",
+                        fg=WARN if m - walk <= 2 else FG)
+            if not c["live"]:
+                state = "timetable only, no live data"
+            elif c["delay"] > 0:
+                state = f"{c['delay']}' late (sched. {c['planned']:%H:%M})"
+            elif c["delay"] < 0:
+                state = f"{-c['delay']}' early (sched. {c['planned']:%H:%M})"
+            else:
+                state = "on time"
+            bits = [state, short(c["start"])]
+            if c["dest"]:
+                bits.append(f"→ {short(c['dest'])}")
+            if c["via"]:
+                bits.append(f"via {c['via']}")
+            if c["arr"]:
+                bits.append(f"arr {c['arr']:%H:%M}")
+            detail.config(text="  ·  ".join(bits))
+
+        if self.err:
+            self.status.config(text="offline – showing last data", fg=LATE)
+        elif self.updated is None:
+            self.status.config(text="loading…", fg=DIM)
+        elif not shown:
+            self.status.config(text="no matching departures right now", fg=WARN)
+        else:
+            self.status.config(text=f"live data {self.updated:%H:%M:%S}", fg=DIM)
+
+
+# ================================================================= about
+ABOUT_TEXT = """Know when your bus really leaves.
+
+Pünktli is a small always-on-top window for Swiss public transport. It shows the \
+real, live departure time of your next bus, tram or train – not the timetable time \
+with a delay tacked on – and counts down to the moment it actually leaves.
+
+Pick your trips once, tick the routes or lines you care about, and Pünktli appears \
+by itself shortly before you need to go.
+
+Departure times are live predictions from the transport operators. Pünktli shows \
+them as they come; it cannot make your bus punctual.
+
+Not affiliated with SBB, ZVV or any transport company."""
+
+
+class About(tk.Toplevel):
+    def __init__(self, app):
+        super().__init__(app)
+        self.app = app
+        self.title(f"About {APP_NAME}")
+        self.resizable(False, False)
+        self.attributes("-topmost", True)
+        self.after(800, lambda: self.attributes("-topmost", False))
+        f = ttk.Frame(self, padding=16)
+        f.pack(fill="both", expand=True)
+
+        ttk.Label(f, text=APP_NAME, font=("Segoe UI Semibold", 18)).pack(anchor="w")
+        ttk.Label(f, text=f"Version {VERSION}", foreground="#666").pack(anchor="w")
+        ttk.Label(f, text=ABOUT_TEXT, wraplength=420, justify="left").pack(anchor="w", pady=(10, 10))
+
+        ttk.Label(f, text=f"Created by: {AUTHORS}").pack(anchor="w")
+        self.link(f, f"Contact: {CONTACT}", f"mailto:{CONTACT}")
+        ttk.Label(f, text="").pack()
+
+        ttk.Label(f, text="Data sources", font=("Segoe UI", 9, "bold")).pack(anchor="w")
+        self.link(f, "Live departures: transport.opendata.ch", "https://transport.opendata.ch")
+        self.link(f, "Stops: opentransportdata.swiss (official service points)",
+                  "https://opendata.swiss/en/dataset/service-point-v2")
+        if "/" in GITHUB_REPO and not GITHUB_REPO.startswith("YOUR-"):
+            self.link(f, f"Project page: github.com/{GITHUB_REPO}",
+                      f"https://github.com/{GITHUB_REPO}")
+
+        ttk.Separator(f).pack(fill="x", pady=12)
+        row = ttk.Frame(f)
+        row.pack(fill="x")
+        self.check_btn = ttk.Button(row, text="Check for updates", command=self.check)
+        self.check_btn.pack(side="left")
+        self.install_btn = ttk.Button(row, text="Install and restart", command=self.install)
+        self.status = ttk.Label(f, text="", foreground="#666", wraplength=420, justify="left")
+        self.status.pack(anchor="w", pady=(8, 0))
+        ttk.Button(f, text="Close", command=self.destroy).pack(anchor="e", pady=(12, 0))
+
+    def link(self, parent, text, url):
+        import webbrowser
+        lab = ttk.Label(parent, text=text, foreground="#2a6fdb", cursor="hand2")
+        lab.pack(anchor="w")
+        lab.bind("<Button-1>", lambda e: webbrowser.open(url))
+
+    def say(self, text):
+        if self.winfo_exists():
+            self.status.config(text=text)
+
+    def check(self):
+        if GITHUB_REPO.startswith("YOUR-"):
+            self.say("Updates are not set up yet: GITHUB_REPO in puenktli.pyw "
+                     "still points to a placeholder.")
+            return
+        self.check_btn.state(["disabled"])
+        self.say("Checking GitHub…")
+        self.app.run_bg(lambda: updater.remote_version(GITHUB_REPO), self.checked)
+
+    def checked(self, remote, err):
+        if not self.winfo_exists():
+            return
+        self.check_btn.state(["!disabled"])
+        if err:
+            self.say(f"Could not reach GitHub ({err}).")
+        elif updater.parse_version(remote) > updater.parse_version(VERSION):
+            self.say(f"Version {remote} is available (you have {VERSION}).")
+            self.install_btn.pack(side="left", padx=8)
+        else:
+            self.say(f"You have the latest version ({VERSION}).")
+
+    def install(self):
+        if not messagebox.askyesno(APP_NAME, "Download the new version, install it and "
+                                   "restart Pünktli?\nYour trips and settings are kept.",
+                                   parent=self):
+            return
+        self.install_btn.state(["disabled"])
+        self.check_btn.state(["disabled"])
+        self.say("Downloading and installing…")
+        self.app.run_bg(lambda: updater.install(GITHUB_REPO, HERE), self.installed)
+
+    def installed(self, backup, err):
+        if err:
+            self.say(f"Update failed: {err}\nIf any files were already replaced, the "
+                     f"previous version is in the .backup folder.")
+            if self.winfo_exists():
+                self.check_btn.state(["!disabled"])
+            return
+        log(f"updated; previous version backed up to {backup}")
+        self.say("Installed. Restarting…")
+        self.app.after(800, self.app.restart)
+
+
+# ======================================================= autocomplete box
+class StopEntry(ttk.Entry):
+    """Entry with a dropdown of matching stops from the offline database."""
+
+    def __init__(self, master, stops, variable, multi=False, **kw):
+        super().__init__(master, textvariable=variable, **kw)
+        self.stops, self.var, self.multi = stops, variable, multi
+        self.pop = self.lb = None
+        self.bind("<KeyRelease>", self.on_key)
+        self.bind("<Down>", self.focus_list)
+        self.bind("<Escape>", lambda e: self.hide())
+        self.bind("<Return>", self.accept_first)
+        self.bind("<FocusOut>", lambda e: self.after(250, self.maybe_hide))
+
+    def part(self):
+        text = self.var.get()
+        return text.split(";")[-1].strip() if self.multi else text.strip()
+
+    def on_key(self, e):
+        if e.keysym in ("Down", "Up", "Return", "Escape", "Tab", "Shift_L", "Shift_R"):
+            return
+        q = self.part()
+        matches = find_stops(self.stops, q) if len(q) >= 2 else []
+        if matches:
+            self.show(matches)
+        else:
+            self.hide()
+
+    def show(self, matches):
+        if self.pop is None:
+            self.pop = tk.Toplevel(self)
+            self.pop.overrideredirect(True)
+            self.pop.attributes("-topmost", True)
+            self.lb = tk.Listbox(self.pop, activestyle="dotbox", exportselection=False,
+                                 font=("Segoe UI", 10))
+            self.lb.pack(fill="both", expand=True)
+            self.lb.bind("<ButtonRelease-1>", lambda e: self.pick_selected())
+            self.lb.bind("<Return>", lambda e: self.pick_selected())
+            self.lb.bind("<Escape>", lambda e: (self.hide(), self.focus_set()))
+            self.lb.bind("<FocusOut>", lambda e: self.after(250, self.maybe_hide))
+        self.lb.delete(0, "end")
+        for m in matches:
+            self.lb.insert("end", m)
+        self.lb.configure(height=len(matches))
+        self.pop.geometry(f"{max(self.winfo_width(), 280)}x{len(matches) * 21 + 4}"
+                          f"+{self.winfo_rootx()}+{self.winfo_rooty() + self.winfo_height()}")
+        self.pop.deiconify()
+
+    def hide(self):
+        if self.pop is not None:
+            self.pop.destroy()
+            self.pop = self.lb = None
+
+    def maybe_hide(self):
+        try:
+            focus = self.focus_get()
+        except (KeyError, tk.TclError):
+            focus = None
+        if focus not in (self, self.lb):
+            self.hide()
+
+    def focus_list(self, _):
+        if self.lb is not None:
+            self.lb.focus_set()
+            self.lb.selection_set(0)
+            self.lb.activate(0)
+        return "break"
+
+    def accept_first(self, _):
+        if self.lb is not None and self.lb.size():
+            self.pick(self.lb.get(0))
+        return "break"
+
+    def pick_selected(self):
+        sel = self.lb.curselection() if self.lb is not None else ()
+        if sel:
+            self.pick(self.lb.get(sel[0]))
+
+    def pick(self, name):
+        if self.multi:
+            parts = [p.strip() for p in self.var.get().split(";")][:-1] + [name]
+            self.var.set("; ".join(p for p in parts if p))
+        else:
+            self.var.set(name)
+        self.hide()
+        self.focus_set()
+        self.icursor("end")
+
+
+# ============================================================== settings
+class Settings(tk.Toplevel):
+    def __init__(self, app):
+        super().__init__(app)
+        self.app = app
+        self.cfg = copy.deepcopy(app.cfg)
+        self.cur = None
+        self.route_vars = {}
+        self.title(f"{APP_NAME} – trips & routes")
+        self.attributes("-topmost", True)
+        self.after(800, lambda: self.attributes("-topmost", False))
+        pad = dict(padx=6, pady=3)
+
+        left = ttk.Frame(self, padding=8)
+        left.grid(row=0, column=0, sticky="ns")
+        ttk.Label(left, text="Trips").pack(anchor="w")
+        self.lb = tk.Listbox(left, width=20, height=14, exportselection=False)
+        self.lb.pack(fill="y", expand=True)
+        self.lb.bind("<<ListboxSelect>>", self.on_select)
+        b = ttk.Frame(left)
+        b.pack(fill="x", pady=(6, 0))
+        ttk.Button(b, text="Add", width=8, command=self.add).pack(side="left")
+        ttk.Button(b, text="Remove", width=8, command=self.remove).pack(side="left", padx=4)
+
+        form = ttk.Frame(self, padding=8)
+        form.grid(row=0, column=1, sticky="nsew")
+        self.vars = {k: tk.StringVar() for k in
+                     ("name", "from", "to", "time", "before", "after", "walk")}
+        self.mode = tk.StringVar(value="route")
+
+        r = 0
+        ttk.Label(form, text="Trip name").grid(row=r, column=0, sticky="w", **pad)
+        ttk.Entry(form, textvariable=self.vars["name"], width=30).grid(
+            row=r, column=1, sticky="w", **pad)
+        r += 1
+        ttk.Label(form, text="Show").grid(row=r, column=0, sticky="w", **pad)
+        mf = ttk.Frame(form)
+        mf.grid(row=r, column=1, sticky="w", **pad)
+        ttk.Radiobutton(mf, text="Routes from A to B", value="route", variable=self.mode,
+                        command=self.mode_changed).pack(side="left")
+        ttk.Radiobutton(mf, text="Departures at stop(s)", value="board", variable=self.mode,
+                        command=self.mode_changed).pack(side="left", padx=(12, 0))
+        r += 1
+        self.from_label = ttk.Label(form)
+        self.from_label.grid(row=r, column=0, sticky="w", **pad)
+        self.from_entry = StopEntry(form, app.stops, self.vars["from"], width=44)
+        self.from_entry.grid(row=r, column=1, sticky="w", **pad)
+        r += 1
+        self.to_label = ttk.Label(form, text="To")
+        self.to_label.grid(row=r, column=0, sticky="w", **pad)
+        self.to_entry = StopEntry(form, app.stops, self.vars["to"], width=44)
+        self.to_entry.grid(row=r, column=1, sticky="w", **pad)
+        r += 1
+        for k, label in (("time", "I want to leave at (HH:MM)"),
+                         ("before", "Start showing … min before"),
+                         ("after", "Keep showing … min after"),
+                         ("walk", "Walk to the stop (min)")):
+            ttk.Label(form, text=label).grid(row=r, column=0, sticky="w", **pad)
+            ttk.Entry(form, textvariable=self.vars[k], width=8).grid(
+                row=r, column=1, sticky="w", **pad)
+            r += 1
+        dayf = ttk.Frame(form)
+        dayf.grid(row=r, column=0, columnspan=2, sticky="w", **pad)
+        ttk.Label(dayf, text="Days: ").pack(side="left")
+        self.dayvars = [tk.BooleanVar() for _ in DAYS]
+        for d, v in zip(DAYS, self.dayvars):
+            ttk.Checkbutton(dayf, text=d, variable=v).pack(side="left")
+        r += 1
+        self.find_btn = ttk.Button(form, text="Find options", command=self.find)
+        self.find_btn.grid(row=r, column=0, sticky="w", **pad)
+        self.info = ttk.Label(form, text="", foreground="#666")
+        self.info.grid(row=r, column=1, sticky="w", **pad)
+        r += 1
+        self.watch_label = ttk.Label(form, font=("Segoe UI", 9, "bold"))
+        self.watch_label.grid(row=r, column=0, columnspan=2, sticky="w", padx=6, pady=(10, 3))
+        r += 1
+        self.routes = ttk.Frame(form)
+        self.routes.grid(row=r, column=0, columnspan=2, sticky="nsew", **pad)
+
+        bottom = ttk.Frame(self, padding=8)
+        bottom.grid(row=1, column=0, columnspan=2, sticky="e")
+        ttk.Button(bottom, text="Cancel", command=self.destroy).pack(side="right")
+        ttk.Button(bottom, text="Save", command=self.save).pack(side="right", padx=6)
+
+        self.refresh_list()
+        if self.cfg["trips"]:
+            self.select(0)
+        else:
+            self.add()
+
+    # ---- mode-dependent labels
+    def apply_mode_labels(self):
+        board = self.mode.get() == "board"
+        self.from_label.config(text="Stop(s), separate with ;" if board else "From")
+        self.from_entry.multi = board
+        self.to_entry.state(["disabled"] if board else ["!disabled"])
+        self.watch_label.config(
+            text=("Tick the lines to watch (nothing ticked = every line):" if board else
+                  "Tick the routes to watch (nothing ticked = every route):"))
+
+    def mode_changed(self):
+        self.route_vars = {}
+        if self.cur is not None:
+            self.cfg["trips"][self.cur]["watch"] = []
+        self.commit()
+        self.load_trip_fields()
+
+    # ---- trip list
+    def refresh_list(self):
+        self.lb.delete(0, "end")
+        for t in self.cfg["trips"]:
+            self.lb.insert("end", t["name"])
+
+    def select(self, i):
+        self.cur = i
+        self.lb.selection_clear(0, "end")
+        self.lb.selection_set(i)
+        self.mode.set(self.cfg["trips"][i]["mode"])
+        self.load_trip_fields()
+
+    def load_trip_fields(self):
+        t = self.cfg["trips"][self.cur]
+        board = t["mode"] == "board"
+        self.vars["name"].set(t["name"])
+        self.vars["from"].set("; ".join(t["stops"]) if board else t["from"])
+        self.vars["to"].set(t["to"])
+        for k in ("time", "before", "after", "walk"):
+            self.vars[k].set(str(t[k]))
+        for d, var in enumerate(self.dayvars):
+            var.set(d in t["days"])
+        self.info.config(text="")
+        self.apply_mode_labels()
+        self.show_options(None)
+
+    def on_select(self, _):
+        sel = self.lb.curselection()
+        if not sel or sel[0] == self.cur:
+            return
+        self.commit()
+        self.refresh_list()
+        self.select(sel[0])
+
+    def add(self):
+        self.commit()
+        self.cfg["trips"].append(copy.deepcopy(NEW_TRIP))
+        self.refresh_list()
+        self.select(len(self.cfg["trips"]) - 1)
+
+    def remove(self):
+        if self.cur is None:
+            return
+        del self.cfg["trips"][self.cur]
+        self.cur = None
+        self.refresh_list()
+        if self.cfg["trips"]:
+            self.select(0)
+        else:
+            self.add()
+
+    def commit(self):
+        if self.cur is None:
+            return
+        t = self.cfg["trips"][self.cur]
+        t["name"] = self.vars["name"].get().strip() or "Trip"
+        t["mode"] = self.mode.get()
+        text = self.vars["from"].get()
+        if t["mode"] == "board":
+            t["stops"] = [s.strip() for s in text.split(";") if s.strip()]
+        else:
+            t["from"] = text.split(";")[0].strip()
+            t["to"] = self.vars["to"].get().strip()
+        t["time"] = self.vars["time"].get().strip()
+        for k in ("before", "after", "walk"):
+            try:
+                t[k] = max(0, int(self.vars[k].get()))
+            except ValueError:
+                pass
+        t["days"] = [i for i, v in enumerate(self.dayvars) if v.get()]
+        t["watch"] = [s for s, v in self.route_vars.items() if v.get()]
+
+    # ---- options (routes or lines) to tick
+    def show_options(self, groups):
+        for w in self.routes.winfo_children():
+            w.destroy()
+        watched = list(self.cfg["trips"][self.cur]["watch"]) if self.cur is not None else []
+        entries = []
+        for g in groups or []:
+            times = ", ".join(g["times"][:8]) + (" …" if len(g["times"]) > 8 else "")
+            if self.mode.get() == "board":
+                text = f"{g['sig']}    (from {g['start']})\nleaves {times}"
+            else:
+                changes = "direct" if g["transfers"] == 0 else \
+                    f"{g['transfers']} change{'s' if g['transfers'] > 1 else ''}"
+                text = (f"{g['lines']}    {g['minutes']} min, {changes}\n"
+                        f"{sig_text(g['sig'])}\nleaves {times}")
+            entries.append((g["sig"], text))
+        found = {g["sig"] for g in groups or []}
+        for s in watched:
+            if s not in found:
+                entries.append((s, sig_text(s) + ("  (not seen in this search)" if groups else "")))
+        self.route_vars = {}
+        for s, text in entries:
+            v = tk.BooleanVar(value=s in watched)
+            self.route_vars[s] = v
+            ttk.Checkbutton(self.routes, text=text, variable=v).pack(anchor="w", pady=4)
+        if not entries:
+            ttk.Label(self.routes, text="Press “Find options” to see what runs at that time.",
+                      foreground="#666").pack(anchor="w")
+
+    def find(self):
+        if self.cur is None:
+            return
+        self.commit()
+        t = copy.deepcopy(self.cfg["trips"][self.cur])
+        try:
+            parse_hhmm(t["time"])
+        except ValueError:
+            self.info.config(text="time must look like 07:30")
+            return
+        if not trip_ready(t):
+            self.info.config(text="fill in the stop(s) first")
+            return
+        today = datetime.now().date()
+        day = next((today + timedelta(days=d) for d in range(7)
+                    if not t["days"] or (today + timedelta(days=d)).weekday() in t["days"]), today)
+        start, target, end = trip_window(t, day)
+        self.info.config(text="searching…")
+        cur, mode = self.cur, t["mode"]
+        times = [start, target] if mode == "route" else [start]
+        self.app.run_bg(lambda: fetch_trip(t, times, 16 if mode == "route" else 60),
+                        lambda res, err: self.found(cur, mode, day, start, end, res, err))
+
+    def found(self, cur, mode, day, start, end, res, err):
+        if not self.winfo_exists() or cur != self.cur or mode != self.mode.get():
+            return
+        if err:
+            self.info.config(text=f"error: {err}")
+            return
+        in_window = [c for c in res if start <= c["planned"] <= end] or res
+        groups = {}
+        for c in in_window:
+            g = groups.setdefault(c["sig"], dict(c, times=[]))
+            g["times"].append(f"{c['planned']:%H:%M}")
+        self.info.config(text=f"{day:%a %d %b}, {start:%H:%M}–{end:%H:%M}: "
+                              f"{len(groups)} option(s)")
+        self.show_options(sorted(groups.values(), key=lambda g: g["planned"]))
+
+    def save(self):
+        self.commit()
+        for t in self.cfg["trips"]:
+            try:
+                parse_hhmm(t["time"])
+            except ValueError:
+                messagebox.showerror(APP_NAME,
+                                     f"“{t['name']}”: time must look like 07:30", parent=self)
+                return
+            if not trip_ready(t):
+                messagebox.showerror(APP_NAME,
+                                     f"“{t['name']}”: fill in the stop(s)", parent=self)
+                return
+        self.app.apply_config(self.cfg)
+        self.destroy()
+
+
+if __name__ == "__main__":
+    if sys.platform == "win32":
+        try:  # crisp text and correct positions on scaled (HiDPI) displays
+            import ctypes
+            ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        except (AttributeError, OSError):
+            pass
+    App().mainloop()
