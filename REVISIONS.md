@@ -146,7 +146,14 @@ VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
 - CI builds with Nuitka; release notes carry the SHA-256s and a VirusTotal line to
   fill in.
 - README: third-party section.
-- Startup time on this PC: see the 0.3.0 release notes / the test below.
+- Tested on this PC, 2026-12-09:
+  - local Nuitka 4.4.2 build (zig compiler, downloaded by Nuitka): 22 min the first
+    time; the folder is 52 MB;
+  - window after 0.9–1.4 s, against 2.1–11.6 s for the 0.2.0 PyInstaller build;
+  - the 0.2.0 → 0.3.0 handover (`--apply-update`) swapped the folder, started the new
+    version and cleaned up `.new` / `.old`;
+  - nothing in app.log.
+- Still to do at release: the VirusTotal score of the CI-built exe.
 
 ---
 
