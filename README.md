@@ -4,7 +4,7 @@
 
 # Pünktli
 
-**Know when your bus *really* leaves.**
+**Know when your bus/train/tram *really* leaves.**
 
 A tiny always-on-top desktop window for Swiss public transport that shows the
 **real, live departure time** of your next bus, tram or train, and tells you when to leave.
