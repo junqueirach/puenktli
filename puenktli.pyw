@@ -73,7 +73,7 @@ import updater  # noqa: E402  (lives next to this file)
 try:  # tray icon + icons need pystray/Pillow; without them Pünktli still runs
     import icons
     import pystray
-except ImportError:
+except Exception:  # not installed, or (Linux) no tray backend / display it can use
     icons = pystray = None
 
 APP_NAME = "Pünktli"
@@ -102,7 +102,7 @@ CATEGORY_NAMES = {"B": "Bus ", "NFB": "Bus ", "BUS": "Bus ", "T": "Tram ", "NFT"
                   "TRAM": "Tram ", "BAT": "Boat ", "FUN": "Funicular "}
 
 # ---- line badges (the line number in a coloured box, as on Swiss signage)
-# VBZ (Zürich) line colours: route_color / route_text_color in the ZVV GTFS published by
+# VBZ (Zürich) tram colours: route_color / route_text_color in the ZVV GTFS published by
 # Stadt Zürich (data.stadt-zuerich.ch, vbz_fahrplandaten_gtfs), identical in FP2026 and
 # FP2027. Used only for lines the API says VBZ runs: tram 4 in Bern is another line.
 VBZ_COLOURS = {
@@ -114,11 +114,6 @@ VBZ_COLOURS = {
     ("Tram", "12"): ("#92D6E3", "#000000"), ("Tram", "13"): ("#FFCC00", "#000000"),
     ("Tram", "14"): ("#008DC5", "#FFFFFF"), ("Tram", "15"): ("#E20A16", "#FFFFFF"),
     ("Tram", "17"): ("#8E224D", "#FFFFFF"), ("Tram", "20"): ("#8E224D", "#FFFFFF"),
-    ("Bus", "31"): ("#A5A2C6", "#FFFFFF"), ("Bus", "32"): ("#CCB2D1", "#000000"),
-    ("Bus", "33"): ("#DAD69C", "#000000"), ("Bus", "46"): ("#C1D59F", "#000000"),
-    ("Bus", "61"): ("#A9A39B", "#FFFFFF"), ("Bus", "62"): ("#CAC0B6", "#000000"),
-    ("Bus", "72"): ("#C6A693", "#000000"), ("Bus", "80"): ("#CBCFB3", "#000000"),
-    ("Bus", "89"): ("#CAC0B6", "#000000"),
 }
 # How sbb.ch shows a line: a small blue tile with the vehicle (train, bus, tram, boat),
 # then the line. Long-distance trains get SBB's product badge (red box, white text,
@@ -518,7 +513,12 @@ class App(tk.Tk):
             pystray.MenuItem(f"About {APP_NAME}…", call(self.open_about)),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem("Quit", call(self.quit_app)))
-        self.tray = pystray.Icon("puenktli", icons.app_icon(64), APP_NAME, menu)
+        try:
+            self.tray = pystray.Icon("puenktli", icons.app_icon(64), APP_NAME, menu)
+        except Exception as ex:  # e.g. a Linux desktop without a tray: widget only
+            log(f"no tray icon: {ex!r}")
+            self.tray = None
+            return
         self.tray_state = None
         threading.Thread(target=self.tray.run, daemon=True).start()
 

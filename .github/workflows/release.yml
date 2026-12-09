@@ -52,8 +52,12 @@ jobs:
           Start-Sleep 20
           if ($p.HasExited) { throw "Puenktli.exe exited with code $($p.ExitCode)" }
           Stop-Process -Id $p.Id
+          # a failed request from a busy runner is not a build fault: ignore those lines
           $log = "$env:APPDATA\Pünktli\app.log"
-          if (Test-Path $log) { Get-Content $log; throw "errors in app.log" }
+          if (Test-Path $log) {
+            Get-Content $log
+            if (Get-Content $log | Where-Object { $_ -notmatch "network/API error" }) { throw "errors in app.log" }
+          }
 
       - name: Exe checksum for the release notes
         shell: pwsh
@@ -103,7 +107,11 @@ jobs:
           pgrep -f dist/Puenktli/Puenktli > /dev/null || { echo "Puenktli exited"; exit 1; }
           pkill -f dist/Puenktli/Puenktli || true
           log="$XDG_CONFIG_HOME/Pünktli/app.log"
-          if [ -f "$log" ]; then cat "$log"; exit 1; fi
+          if [ -f "$log" ]; then
+            cat "$log"
+            # a failed request from a busy runner, or no tray under xvfb, is no build fault
+            if grep -v -e "network/API error" -e "no tray icon" "$log" | grep -q .; then exit 1; fi
+          fi
 
       - uses: actions/upload-artifact@v7
         with:

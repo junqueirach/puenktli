@@ -95,7 +95,8 @@ signage and apps do, instead of plain text such as "Tram 51".
 - Reference: SRT Studio's `.github/workflows/linux-build.yml` does exactly this
   (Linux stays on PyInstaller there; see item 3).
 
-**Status (0.3.0):** done in code and CI; **not yet run on a real Linux desktop**.
+**Status (0.3.0):** written, **but not yet run anywhere on Linux**. The CI jobs and
+Python 3.10 run for the first time on the first push.
 - Paths: XDG config dir.
 - Windows-only parts: `windll` guarded; `iconphoto` with the PNG; DejaVu Sans
   fallback.
@@ -145,7 +146,9 @@ VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
   wants `Puenktli.exe` + `_internal`) can install 0.3.0.
 - CI builds with Nuitka; release notes carry the SHA-256s and a VirusTotal line to
   fill in.
-- README: third-party section.
+- README: third-party section. Correction to the notes above: Nuitka 4 is **AGPL 3.0 with
+  the Nuitka Runtime Library Exception** (not Apache 2.0); the exception lets compiled
+  programs keep their own licence, so Pünktli stays MIT.
 - Tested on this PC, 2026-12-09:
   - local Nuitka 4.4.2 build (zig compiler, downloaded by Nuitka): 22 min the first
     time; the folder is 52 MB;

@@ -98,7 +98,8 @@ afterwards. The scheduled time is still there, but only as a footnote.
 
 > **Tray icon:** GNOME needs the *AppIndicator and KStatusNotifierItem Support*
 > extension; without a tray the widget still works on its own.
-> Tested on X11; on Wayland the widget runs through XWayland.
+> The Linux build is new in 0.3.0 and hasn't been tried on a real desktop yet:
+> reports from X11 and Wayland (XWayland) are welcome.
 
 <details>
 <summary><b>Run from source instead</b></summary>
@@ -267,7 +268,7 @@ docs/                 screenshots
 
 ## Known limitations
 
-- Developed and used daily on **Windows**. The Linux build is tested automatically (it starts under a virtual display); real-desktop reports are welcome. macOS hasn't been tried.
+- Developed and used daily on **Windows**. The Linux build (new in 0.3.0) is checked by CI under a virtual display only; macOS hasn't been tried.
 - Only one trip is shown at a time. If two trip windows overlap, the first one in the list wins.
 - The journey planner may skip a departure when another option leaves later but arrives earlier.
 - Live predictions are only as good as the operators' data; some departures are timetable-only.
@@ -284,14 +285,16 @@ Pünktli is an independent project and is not affiliated with SBB, ZVV or any tr
 
 ## Third-party software
 
-The Windows app is compiled with [Nuitka](https://nuitka.net) (Apache 2.0); the Linux
-app is packaged with [PyInstaller](https://pyinstaller.org) (GPL 2.0 with an exception
-that allows distributing apps built with it). Both bundle Python (PSF License),
+The Windows app is compiled with [Nuitka](https://nuitka.net) (AGPL 3.0 with the
+Nuitka Runtime Library Exception, which lets compiled programs keep their own licence);
+the Linux app is packaged with [PyInstaller](https://pyinstaller.org) (GPL 2.0 or later,
+with an exception that allows distributing apps built with it). Both bundle Python (PSF License),
 Tcl/Tk (BSD-style), [pystray](https://github.com/moses-palmer/pystray) (LGPL 3.0) and
 [Pillow](https://python-pillow.org) (MIT-CMU).
 
 Line colours of Zürich trams are taken from the ZVV timetable data published by
-Stadt Zürich (open data). The vehicle pictograms are Pünktli's own drawings.
+Stadt Zürich (open data). The vehicle pictograms are Pünktli's own drawings. (The screenshots
+in `docs/` still show the 0.2.0 look.)
 
 ## License
 
