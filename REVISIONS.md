@@ -4,6 +4,8 @@ Planned changes, collected between releases. Read this file at the start of a re
 tick items off as they ship, and move finished ones to the release notes.
 
 Current release: **v0.2.0** (published 2026-12-09).
+Next: **v0.3.0**, on branch `revision-0.3.0` (all four items below done in code;
+see "Status" under each).
 
 ---
 
@@ -48,6 +50,25 @@ signage and apps do, instead of plain text such as "Tram 51".
 
 ---
 
+**Status (0.3.0):** done.
+- **Colours:** the official `route_color` / `route_text_color` from the ZVV GTFS (Stadt
+  Zürich open data, `vbz_fahrplandaten_gtfs`, FP2026 = FP2027). The national GTFS has
+  no colours.
+- **Scope:** only for trams the API says VBZ runs (field `operator`), so Bern's tram 7
+  stays plain.
+- **Look:** follows sbb.ch, checked 2026-12-09 on the user's own route. Each line gets
+  a blue mode tile (train / bus / tram / boat, drawn by Pünktli, not SBB's icons), then:
+  - long-distance trains: SBB product badge, red with white text ("IR 36");
+  - RE: framed in red;
+  - SN: black with yellow text;
+  - S-Bahn: number in a thin frame ("S21");
+  - bus: bold "B 485";
+  - other trams: "T 7".
+- `sig` / `lines` text is unchanged, so saved watch lists still match.
+- Not confirmed: an official S-Bahn badge colour (none published by SBB or ZVV).
+
+---
+
 ## 2. Linux support: in the code and as a download
 
 **Code:**
@@ -73,6 +94,16 @@ signage and apps do, instead of plain text such as "Tram 51".
   users; `sha256sum -c` to check the download).
 - Reference: SRT Studio's `.github/workflows/linux-build.yml` does exactly this
   (Linux stays on PyInstaller there; see item 3).
+
+**Status (0.3.0):** done in code and CI; **not yet run on a real Linux desktop**.
+- Paths: XDG config dir.
+- Windows-only parts: `windll` guarded; `iconphoto` with the PNG; DejaVu Sans
+  fallback.
+- Updater: picks `*-linux-x64.tar.gz`, unpacks it keeping the execute bit, and refuses
+  links that leave the archive. It waits for the old process with `os.kill(pid, 0)`.
+- CI: Linux build on ubuntu-22.04 with an xvfb smoke test; tests on Python 3.10 and
+  3.12 (`tests.yml`).
+- README: Linux section.
 
 ---
 
@@ -107,11 +138,27 @@ VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
 - Linux may stay on PyInstaller, as in SRT Studio. The antivirus flags are a
   Windows problem.
 
+**Status (0.3.0):** done.
+- `FROZEN` also checks `__compiled__`. Restart uses the program path from Windows
+  (`GetModuleFileNameW`).
+- Bundled data goes in `_internal/`, next to the exe, so the 0.2.0 updater (which
+  wants `Puenktli.exe` + `_internal`) can install 0.3.0.
+- CI builds with Nuitka; release notes carry the SHA-256s and a VirusTotal line to
+  fill in.
+- README: third-party section.
+- Startup time on this PC: see the 0.3.0 release notes / the test below.
+
 ---
 
 ## 4. Open from the 0.2.0 testing
 
-- [ ] Tray icon in the packaged app: is it there (under the **^** arrow)?
-- [ ] At most one red (unreachable) row, and the tray counts down to the next
-      catchable departure. Claude's suggestion: keep it or undo it?
-- [ ] The user's adjustments after testing 0.2.0: to be added here.
+- [x] Tray icon in the packaged app: there (checked by the user, 2026-12-09).
+- [x] At most one red (unreachable) row, the tray counting down to the next
+      catchable departure: **keep** (the user's decision, 2026-12-09).
+- [x] The user's adjustment after testing 0.2.0: **always show the next trip**.
+  - Before, the widget stayed empty ("appears at 17:00") until the trip's window
+    opened.
+  - Now the next trip's departures are listed right away, however far ahead, and
+    checked every 5 minutes (every minute again after a failed check).
+  - From "Update live from … min before" they update every minute.
+  - Settings labels, About text and README changed to match.
