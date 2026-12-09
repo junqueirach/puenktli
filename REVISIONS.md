@@ -7,6 +7,53 @@ Current release: **v0.2.0** (published 2026-12-09).
 Next: **v0.3.0**, on branch `revision-0.3.0` (all four items below done in code;
 see "Status" under each).
 
+## Release checklist for 0.3.0 (prepared 2026-12-09, for the user)
+
+Everything below is committed on branch `revision-0.3.0`. Nothing has been pushed.
+
+**Ready and tested on this PC (Windows 11):**
+- All tests pass (`python -m unittest discover tests`, 17 tests).
+- The Windows app was built with Nuitka through `python tools/build_exe.py`, into
+  `dist/`:
+  - `Puenktli-0.3.0-windows.zip`, 21.2 MB;
+  - zip SHA-256 `6efde024…0321d`;
+  - `Puenktli.exe` SHA-256 `a3338e56…5724`.
+- That build starts and stays up with nothing in app.log. Its window appears after
+  0.8–1.1 s; the very first start of a new exe took 5.7 s (the antivirus scan).
+- **Your installed 0.2.0 can update to it:**
+  - 0.2.0's own updater downloaded this zip (`file://`), checked its SHA-256 and
+    accepted the layout;
+  - the handover swapped the folder and started 0.3.0;
+  - no `.new` / `.old` folders were left behind.
+- The PyInstaller (Linux) build arguments, run here on Windows, put all data in
+  `_internal/`. The `.tar.gz` packing and the updater's unpacking of it work.
+- Python 3.10: the syntax check of every file passed. Python 3.10 itself isn't
+  installed here.
+
+**Not tested here (no Linux, no WSL or Docker, no Python 3.10 on this PC):**
+- the Linux app itself;
+- the GitHub workflows;
+- running on Python 3.10.
+
+These run for the first time on GitHub.
+
+**To publish:**
+1. **Push the branch first.** The Tests workflow then runs on Linux (Python 3.10 and
+   3.12) and Windows, including a start under a virtual display:
+   `git push -u origin revision-0.3.0`
+2. If the tests are green, merge and push `main`:
+   `git checkout main && git merge --ff-only revision-0.3.0 && git push origin main`
+3. **Tag the release.** This builds Windows (Nuitka) and Linux (PyInstaller), checks
+   that both start, and creates a **draft** release with the checksums:
+   `git tag v0.3.0 && git push origin v0.3.0`
+4. In the draft:
+   - upload `Puenktli.exe` from the release zip to VirusTotal and add its score;
+   - then publish. Installed copies only see published releases.
+5. If a Linux job fails, the Windows part is not affected. Fix it, then re-run the
+   Release workflow by hand ("Run workflow" with tag `v0.3.0`).
+
+---
+
 ---
 
 ## 1. Line badges in SBB / ZVV style
