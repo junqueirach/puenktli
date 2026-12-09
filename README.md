@@ -29,7 +29,7 @@ not freeze to death at the bus stop waiting for it.
 
 Timetable apps show you **`18:09 +11`**: the scheduled time, with the delay tacked on.
 You still have to do the maths, open the app again, and guess when to really walk out
-the door.
+the door. And you need to keep updating it to see real time info.
 
 I wanted a **small window in the corner of my screen** that just tells me the truth:
 
