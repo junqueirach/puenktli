@@ -59,8 +59,8 @@ signage and apps do, instead of plain text such as "Tram 51".
 - **Look:** follows sbb.ch, checked 2026-12-09 on the user's own route. Each line gets
   a blue mode tile (train / bus / tram / boat, drawn by Pünktli, not SBB's icons), then:
   - long-distance trains: SBB product badge, red with white text ("IR 36");
-  - RE: framed in red;
-  - SN: black with yellow text;
+  - RE: white frame and text; SN: yellow #FFDE15 frame and text (SBB's "negative"
+    icons for dark backgrounds, from lyne-components and icons.app.sbb.ch);
   - S-Bahn: number in a thin frame ("S21");
   - bus: bold "B 485";
   - other trams: "T 7".

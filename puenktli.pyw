@@ -122,8 +122,8 @@ VBZ_COLOURS = {
 }
 # How sbb.ch shows a line: a small blue tile with the vehicle (train, bus, tram, boat),
 # then the line. Long-distance trains get SBB's product badge (red box, white text,
-# "IR 36"; RE framed in red; night S-Bahn black with yellow), an S-Bahn its number in a
-# thin frame, a bus "B 485" in bold. Trams: the VBZ line colour (Zürich), else "T 7".
+# "IR 36"; RE and night S-Bahn framed, in SBB's "negative" colours for dark backgrounds),
+# an S-Bahn its number in a thin frame, a bus "B 485" in bold. Trams: the VBZ line colour (Zürich), else "T 7".
 # The pictograms are Pünktli's own drawings, not SBB's icons.
 LONG_DISTANCE = {"IC", "ICN", "IR", "EC", "ICE", "EN", "NJ", "TGV", "RJ", "RJX", "PE",
                  "CNL", "GEX", "BEX", "VAE", "RX", "OGV"}
@@ -142,9 +142,9 @@ def badge(category, number, operator=None):
     if cat in LONG_DISTANCE:
         return ("train", f"{cat} {num}".strip(), SBB_RED, "#FFFFFF", None)
     if cat == "RE":
-        return ("train", f"RE {num}".strip(), "#FFFFFF", SBB_RED, SBB_RED)
+        return ("train", f"RE {num}".strip(), None, FG, FG)
     if cat == "SN":
-        return ("train", f"SN{num}", "#000000", "#EFC800", None)
+        return ("train", f"SN{num}", None, "#FFDE15", "#FFDE15")
     if mode == "train":  # S-Bahn, regional trains: number in a thin frame
         return ("train", line_name(category, number), None, FG, FG)
     if mode == "tram" and (operator or "").split()[:1] == ["VBZ"] and ("Tram", num) in VBZ_COLOURS:
