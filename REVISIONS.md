@@ -1,0 +1,117 @@
+# Pünktli: changes for the next revision
+
+Planned changes, collected between releases. Read this file at the start of a revision,
+tick items off as they ship, and move finished ones to the release notes.
+
+Current release: **v0.2.0** (published 2026-12-09).
+
+---
+
+## 1. Line badges in SBB / ZVV style
+
+**Asked for:** show the line (e.g. `51`, `S6`, `485`) as a badge, as SBB/ZVV
+signage and apps do, instead of plain text such as "Tram 51".
+
+**What we know so far (to finish in the revision):**
+- **Zürich trams (VBZ)** have a colour of their own per line: the line signal
+  (*Liniensignal*). VBZ has used line colours since about 1900, before the numbers
+  came in 1906, so a tram can be recognised from far away. The colours change over
+  time (line 11 was white, yellow and brown before green in 1952), so take today's
+  values from VBZ, not from old photos.
+- **Other lines** (bus, S-Bahn, trains) use a plain badge in one colour (the user
+  remembers blue with the number in white). Confirm the exact colour and shape for
+  each mode (bus, S-Bahn, IR/IC, boat, cable car) before building it.
+- **Where to confirm:**
+  - VBZ / Stadt Zürich: the current line colours.
+  - German Wikipedia, *Linienchronik der Strassenbahn Zürich*: a line-signal
+    section for each line, with its history.
+  - ZVV Design Manual "Info 2011" (zvv.ch PDF): line icon and line number as
+    design elements on stop signs.
+  - SBB design system "Lyne" (digital.sbb.ch): its components and pictograms.
+  - Check whether the Swiss GTFS feed (opentransportdata.swiss) carries
+    `route_color` / `route_text_color` for ZVV lines. If so, use the colours from
+    the data instead of a hand-made table.
+- **Other cities' trams** (Winterthur, Bern, Basel, Geneva…) have colours of their
+  own. Fall back to the plain badge when a line isn't known.
+- **Design notes:**
+  - Draw the badge in the widget (Tk canvas: a rounded box with the number), and
+    keep the small "›" chain for changes (`S6 › S11`).
+  - Text colour on the badge must stay readable (white or black, picked by
+    contrast).
+  - Use colours only, no SBB/ZVV logos: Pünktli isn't affiliated with them.
+
+**Sources:**
+- [zueritoday.ch: the coloured number signs of Zürich trams](https://www.zueritoday.ch/zuerich/das-musst-du-zu-den-farbigen-nummernschildern-der-zuercher-trams-wissen-152895550)
+- [Wikipedia (de): Linienchronik der Strassenbahn Zürich](https://de.wikipedia.org/wiki/Linienchronik_der_Strassenbahn_Z%C3%BCrich)
+- [ZVV Design Manual Info 2011 (PDF)](https://www.zvv.ch/zvv-assets/stako/haltestelle/ZVV%20Design%20Manual%20Info%202011.pdf)
+- [SBB Lyne design system](https://digital.sbb.ch/de/design-system/lyne/components/signet)
+
+---
+
+## 2. Linux support: in the code and as a download
+
+**Code:**
+- Paths: settings in `~/.config/Pünktli` (XDG: `$XDG_CONFIG_HOME`), not `%APPDATA%`.
+- Guard the Windows-only parts:
+  - `ctypes.windll` (DPI awareness, `_wait_for_exit` in the updater);
+  - `iconbitmap` with an `.ico` (use `iconphoto` with the PNG on Linux);
+  - Segoe UI fonts in the widget and in `icons.py` (fall back to DejaVu Sans).
+- Tray icon: pystray on Linux needs AppIndicator (GNOME needs the AppIndicator
+  extension) or falls back to Xorg. Without a tray, the widget must still work.
+- Borderless window (`overrideredirect`), always on top, drag and resize: test on
+  X11 and Wayland (XWayland).
+- Updater: a Linux release is a `.tar.gz` with its `.sha256`. Swapping the folder
+  works the same way; the new binary must keep its execute bit.
+
+**Build and release:**
+- CI: a Linux job on `ubuntu-22.04` (oldest runner, so the binary runs on glibc
+  2.35 and newer) that builds, runs a smoke test under `xvfb-run` (still running
+  after 20 s), and attaches `Puenktli-<version>-linux-x64.tar.gz` + `.sha256` to
+  the release.
+- CI on Ubuntu with Python 3.10 and 3.12 for tests from source.
+- README: a Linux download section (`sudo apt install python3-tk` for source
+  users; `sha256sum -c` to check the download).
+- Reference: SRT Studio's `.github/workflows/linux-build.yml` does exactly this
+  (Linux stays on PyInstaller there; see item 3).
+
+---
+
+## 3. Compile the Windows app with Nuitka instead of PyInstaller
+
+**Why (from MediaClinic and SRT Studio):** VirusTotal engines flagged every
+PyInstaller exe with generic names. The flagged part was PyInstaller's loader,
+which every exe built that way starts with, not the app's own code. MediaClinic
+switched in build 3 of v0.19.5. Nuitka compiles the Python code to C and has no
+such loader. Its exes scored 0 of 69, 0 of 71, 0 of 70, 0 of 62 and 0 of 69 on
+VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
+
+**What has to change, as learned in those projects:**
+- A Nuitka build sets no `sys.frozen`; it defines `__compiled__`. "Running as the
+  app" must check both:
+  `FROZEN = getattr(sys, "frozen", False) or "__compiled__" in globals()`.
+- `sys.executable` in a Nuitka build names a `python.exe` that doesn't exist.
+  Restart and the updater handoff must ask Windows for the program's own path.
+  SRT Studio's "Restart now" started nothing until that was fixed.
+- `sys._MEIPASS` doesn't exist: find bundled data (`data/stops.json`, `VERSION`,
+  `assets/`) next to the compiled program instead.
+- `PYINSTALLER_RESET_ENVIRONMENT` in `updater.launch_app` is no longer needed.
+- CI: build with Nuitka on `windows-latest`, `--standalone` folder (not
+  onefile), windowed, with the icon. Include the tk/tkinter plugin, the data
+  files, and pystray/PIL. The zip is larger: about 32 MB instead of 20 MB in
+  MediaClinic.
+- Check the startup time on this PC again. Slow startup under the corporate
+  antivirus was the reason for PyInstaller's folder + noarchive build.
+- Release notes: VirusTotal score of the exe, and the SHA-256 of the zip and of
+  the exe (as MediaClinic does).
+- README "Third-party software": Nuitka (Apache 2.0).
+- Linux may stay on PyInstaller, as in SRT Studio. The antivirus flags are a
+  Windows problem.
+
+---
+
+## 4. Open from the 0.2.0 testing
+
+- [ ] Tray icon in the packaged app: is it there (under the **^** arrow)?
+- [ ] At most one red (unreachable) row, and the tray counts down to the next
+      catchable departure. Claude's suggestion: keep it or undo it?
+- [ ] The user's adjustments after testing 0.2.0: to be added here.
