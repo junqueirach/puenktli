@@ -369,18 +369,20 @@ def is_detour(c, items):
                o["arr_planned"] <= c["arr_planned"] for o in items)
 
 
-def drop_detours(items, keep=()):
-    """items without detours; options in `keep` (ticked by the user) always stay."""
-    return [c for c in items if c["sig"] in keep or not is_detour(c, items)]
+def drop_detours(items):
+    """items without detours. A detour makes no sense, so it goes even when ticked."""
+    return [c for c in items if not is_detour(c, items)]
 
 
 def visible(items, trip):
     """The departures a trip lists: its ticked options (every option when none is
-    ticked), only direct ones if the trip asks for that, and no detours."""
+    ticked), only direct ones if the trip asks for that, and no detours. Detours are
+    judged against every connection found, ticked or not: a faster or equally fast
+    option with fewer changes always wins."""
     watch = set(trip.get("watch") or [])
     direct = trip.get("mode") == "route" and trip.get("direct")
-    return drop_detours([c for c in items if (not watch or c["sig"] in watch) and
-                         (not direct or c["transfers"] == 0)], keep=watch)
+    return [c for c in drop_detours(items) if (not watch or c["sig"] in watch) and
+            (not direct or c["transfers"] == 0)]
 
 
 def sig_text(sig):
@@ -1454,8 +1456,7 @@ class Settings(tk.Toplevel):
         in_window = [c for c in res if start <= c["planned"] <= end] or res
         if mode == "route" and self.direct.get():
             in_window = [c for c in in_window if c["transfers"] == 0]
-        watched = set(self.cfg["trips"][cur]["watch"])
-        in_window = drop_detours(in_window, keep=watched)
+        in_window = drop_detours(in_window)
         groups = {}
         for c in in_window:
             g = groups.setdefault(c["sig"], dict(c, times=[], mins=[], paths=[]))

@@ -188,6 +188,7 @@ VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
     Tüffenwies, then the same 485: 17:16 → 17:36, like the direct 485.
   - Fixes:
     - **Detours are dropped:** another option leaves no earlier, arrives no later,
-      with fewer changes, by the timetable. Ticked options are always kept.
+      with fewer changes, by the timetable. This applies even to ticked options (the
+      user's decision: a detour never makes sense).
     - **"Direct connections only"** per trip (the user's idea).
     - **Ticks are cleared** when From/To change, not only on Swap.

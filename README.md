@@ -144,7 +144,7 @@ Press **Save**.
 
 Detours are left out: an option with a change is dropped when another one leaves no
 earlier and arrives no later with fewer changes (e.g. *Bus 80, then Bus 485* next to
-the direct *Bus 485*). An option you ticked is always kept. Changing **From** or **To**
+the direct *Bus 485*), even if you ticked it. Changing **From** or **To**
 clears the ticks, because they belong to the old stops.
 
 > **Tip:** with several trips, the one shown between trips is the next to start. Tick

@@ -114,8 +114,8 @@ class Choosing(unittest.TestCase):
     def test_detour_dropped(self):
         self.assertEqual(pk.visible(self.items, self.trip()), [self.direct, self.s11])
 
-    def test_ticked_detour_stays(self):
-        self.assertEqual(pk.visible(self.items, self.trip(watch=[self.detour["sig"]])), [self.detour])
+    def test_ticked_detour_goes_too(self):
+        self.assertEqual(pk.visible(self.items, self.trip(watch=[self.detour["sig"]])), [])
 
     def test_a_faster_change_is_no_detour(self):
         self.assertFalse(pk.is_detour(self.s11, self.items))
