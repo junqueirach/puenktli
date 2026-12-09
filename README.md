@@ -11,7 +11,7 @@ A tiny always-on-top desktop window for Swiss public transport that shows the
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![Data](https://img.shields.io/badge/data-transport.opendata.ch-red)
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
 
 <img src="docs/widget-board.png" alt="Pünktli showing live tram departures at Zürich Bellevue" width="370">
 
