@@ -21,15 +21,24 @@ A tiny always-on-top desktop window for Swiss public transport that shows the
 
 ## Why Pünktli?
 
-Timetable apps show you **`18:09 +11`**: the scheduled time, with the delay added on.
-You then have to do the maths while putting your shoes on.
+Because my bus is **always late**. Zürich traffic jams see to that. And I'd rather
+not freeze to death at the bus stop waiting for it.
 
-Pünktli shows **`18:20`**, the time the bus is actually predicted to leave, in big
-type, with a countdown to *that* moment. The scheduled time is still there, but only
-as a footnote.
+Timetable apps show you **`18:09 +11`**: the scheduled time, with the delay tacked on.
+You still have to do the maths, open the app again, and guess when to really walk out
+the door.
 
-It sits quietly in a corner of your screen, appears by itself shortly before your
-commute, and disappears again afterwards.
+I wanted a **small window in the corner of my screen** that just tells me the truth:
+
+> **`18:20`** · *in 7'*: the time the bus is actually predicted to leave, and how long
+> until then.
+
+So now I keep working until Pünktli turns orange, then leave. I get to the stop just
+before the bus, not ten minutes before it in the cold. ❄️🚌
+
+Pünktli appears by itself shortly before your commute, counts down to the *real*
+departure, and goes away again afterwards. The scheduled time is still there, but
+only as a footnote.
 
 ## Features
 
