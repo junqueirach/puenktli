@@ -9,8 +9,8 @@ Two kinds of trip:
                  finds (bus, tram, train, nearby stops included).
   * Departures - the departure board of one or more stops.
 
-Tick the routes / lines you care about; the widget appears from N minutes
-before your leave time. Drag to move, drag the corner grip to resize,
+Tick the routes / lines you care about; the widget goes live from N minutes
+before your leave time (and lists the next trip's departures before that). Drag to move, drag the corner grip to resize,
 right-click for the menu.
 
 Run:   pythonw puenktli.pyw              (no console)
@@ -63,6 +63,7 @@ ICON_FILE = os.path.join(BUNDLE, "assets", "puenktli.ico")
 LOG_FILE = os.path.join(USER_DIR, "app.log")
 API = "https://transport.opendata.ch/v1"
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+UPCOMING_REFRESH = 300   # between trips: reload the next trip's departures this often (s)
 
 BG, FG, DIM, WARN, LATE, OK = "#1e1e1e", "#f0f0f0", "#8a8a8a", "#ffb02e", "#ff5c5c", "#7bd88f"
 BASE_WIDTH = 330
@@ -647,24 +648,38 @@ class App(tk.Tk):
         self.after(1000, self.tick)
         now = datetime.now().astimezone()
         idx, trip, preview = self.current_trip(now)
-        key = (idx, preview) if trip else None
-        if key != self.active_key:
+        # no trip on now: show the next one's departures already, however far ahead
+        upcoming = self.next_trip(now) if trip is None else None
+        if trip:
+            key = (idx, preview)
+        elif upcoming:
+            key = ("next", upcoming[2]["name"], upcoming[0])
+        else:
+            key = None
+        if key != self.active_key:  # also when an upcoming trip goes live: fetch at once
             self.active_key = key
             self.items, self.err, self.updated, self.last_try = [], None, None, None
-        if trip and not self.fetching and (
+        source = trip or (upcoming and upcoming[2])
+        # upcoming: reload slowly, but retry a failed load as quickly as a live trip
+        interval = self.cfg["refresh_seconds"] if trip or self.err else UPCOMING_REFRESH
+        if source and not self.fetching and (
                 self.last_try is None or
-                (datetime.now() - self.last_try).total_seconds() >= self.cfg["refresh_seconds"]):
+                (datetime.now() - self.last_try).total_seconds() >= interval):
             self.fetching = True
             self.last_try = datetime.now()
-            t = copy.deepcopy(trip)
-            # the API searches by *scheduled* time: one query from 30 min ago catches
-            # very late vehicles (scheduled long ago, not yet gone); a second one from
-            # now makes sure busy stops still list what is coming next
+            t = copy.deepcopy(source)
             limit = 60 if t["mode"] == "board" else 16
-            now_ = datetime.now()
-            self.run_bg(lambda: fetch_trip(t, [now_ - timedelta(minutes=30), now_], limit),
+            if trip:
+                # the API searches by *scheduled* time: one query from 30 min ago catches
+                # very late vehicles (scheduled long ago, not yet gone); a second one from
+                # now makes sure busy stops still list what is coming next
+                now_ = datetime.now()
+                times = [now_ - timedelta(minutes=30), now_]
+            else:  # upcoming: what leaves from the moment the trip appears
+                times = [upcoming[0].replace(tzinfo=None)]
+            self.run_bg(lambda: fetch_trip(t, times, limit),
                         lambda res, err, k=key: self.got(k, res, err))
-        self.render(trip, preview, now)
+        self.render(trip, preview, now, upcoming)
         self.update_tray(trip)
 
     def got(self, key, res, err):
@@ -675,8 +690,10 @@ class App(tk.Tk):
             self.items, self.updated = res, datetime.now()
         self.err = err
 
-    def render(self, trip, preview, now):
-        if trip is None:
+    def render(self, trip, preview, now, upcoming=None):
+        if trip is None and upcoming:
+            start, target, trip = upcoming
+        elif trip is None:
             self.shown = []
             for r in self.rows:
                 r[0].pack_forget()
@@ -703,8 +720,12 @@ class App(tk.Tk):
         shown = red[-1:] + [x for x in shown if x[1] - walk > 0]  # at most one red row
         self.shown = shown
 
-        self.header.config(text=f"{trip['name']} · leave {trip['time']}" +
-                                ("  (shown manually)" if preview else ""))
+        if upcoming:
+            day = "" if target.date() == now.date() else f"{target:%a} "
+            self.header.config(text=f"next: {trip['name']} · leave {day}{trip['time']}")
+        else:
+            self.header.config(text=f"{trip['name']} · leave {trip['time']}" +
+                                    ("  (shown manually)" if preview else ""))
         for i, (f, line, real, dly, mins, detail) in enumerate(self.rows):
             if i >= len(shown):
                 f.pack_forget()
@@ -719,10 +740,11 @@ class App(tk.Tk):
             else:
                 dly.config(text="")
             # countdown colour answers "when do I leave?": walk time + safety buffer
-            mins.config(text="now" if m <= 0 else f"in {m}'",
+            mins.config(text="now" if m <= 0 else f"in {m}'" if m < 100 else
+                        f"in {m // 60}h{m % 60:02d}" if m < 24 * 60 else f"{c['dep']:%a}",
                         fg=leave_colour(m, walk, buffer))
             if not c["live"]:
-                state = "timetable only, no live data"
+                state = "timetable" if upcoming else "timetable only, no live data"
             elif c["delay"]:
                 state = f"sched. {c['planned']:%H:%M}"
             else:
@@ -742,6 +764,10 @@ class App(tk.Tk):
             self.status.config(text="loading…", fg=DIM)
         elif not shown:
             self.status.config(text="no matching departures right now", fg=WARN)
+        elif upcoming:
+            when = f"{start:%H:%M}" if start.date() == now.date() else f"{start:%a %H:%M}"
+            self.status.config(text=f"coming up · checked {self.updated:%H:%M} · "
+                                    f"every minute from {when}", fg=DIM)
         else:
             self.status.config(text=f"live data {self.updated:%H:%M:%S}", fg=DIM)
 
