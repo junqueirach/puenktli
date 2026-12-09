@@ -82,7 +82,8 @@ def build_pyinstaller(app):
         "--onedir", "--windowed", "--debug", "noarchive", "--name", NAME,
         *[f"--add-data={path(*d)}{sep}{os.path.dirname(os.path.join(*d)) or '.'}"
           for d in DATA],
-        "--hidden-import", "pystray._appindicator", "--hidden-import", "pystray._xorg",
+        # the X11 tray backend; AppIndicator would need GTK (gi), which isn't bundled
+        "--hidden-import", "pystray._xorg",
         "--distpath", "dist", "--workpath", os.path.join("build", "work"),
         "--specpath", "build",
         path("puenktli.pyw"),
