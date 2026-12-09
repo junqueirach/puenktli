@@ -61,7 +61,7 @@ afterwards. The scheduled time is still there, but only as a footnote.
 
 | Route trip | Choosing what to watch |
 |:---:|:---:|
-| <img src="docs/widget-route.png" width="330" alt="Route trip in the widget"> | <img src="docs/settings.png" width="460" alt="Trips and routes settings"> |
+| <img src="docs/widget-route.png" width="345" alt="Route trip in the widget"> | <img src="docs/settings.png" width="460" alt="Trips and routes settings"> |
 
 ## Getting started (Windows)
 
@@ -303,8 +303,7 @@ Tcl/Tk (BSD-style), [pystray](https://github.com/moses-palmer/pystray) (LGPL 3.0
 [Pillow](https://python-pillow.org) (MIT-CMU).
 
 Line colours of Zürich trams are taken from the ZVV timetable data published by
-Stadt Zürich (open data). The vehicle pictograms are Pünktli's own drawings. (The screenshots
-in `docs/` still show the 0.2.0 look.)
+Stadt Zürich (open data). The vehicle pictograms are Pünktli's own drawings.
 
 ## License
 
