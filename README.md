@@ -45,7 +45,7 @@ afterwards. The scheduled time is still there, but only as a footnote.
 
 ## Features
 
-- ⏱️ **Real departure time first.** Live predictions from the operators; the delay sits next to it as a small red `+11`.
+- ⏱️ **Real departure time first.** Live predictions from the operators; the timetable time sits below it with the delay in red: `sched. 18:09 +11`.
 - 🚦 **Tells you when to leave.** The countdown uses your walking time: 🟢 time to spare · 🟠 leave soon · 🔴 leave now (or run).
 - 🕒 **Lives next to the clock.** A tray icon shows the minutes left in the same colours; hover it for the line, real time and delay. Hide the widget completely if you like.
 - 🗺️ **Route trips (A → B).** Options are grouped by the first vehicle you board, e.g. *Tram 9*, *S11* or *Bus 31*. Pünktli picks the fastest change for each departure and shows the journey time.
@@ -146,14 +146,15 @@ Add as many trips as you like, e.g. *To work* in the morning and *Home* in the e
 ### Reading the widget
 
 ```
-[bus] B 33    18:20 +11               in 9'
-sched. 18:09 · Bahnhof Wiedikon · arr 18:37 (17 min)
+[bus] B 33    18:20                   in 9'
+sched. 18:09 +11 · Bahnhof Wiedikon · arr 18:37 (17 min)
 ```
 
 - **`[bus] B 33`**: the line, as sbb.ch shows it: a small tile for the kind of vehicle,
   then the line. Changes are joined by `›` (`S11 › S6`).
 
-- **`18:20`**: the real predicted departure (grey if there is no live data). **`+11`** is the delay.
+- **`18:20`**: the real predicted departure, delay included (grey if there is no live data).
+- **`sched. 18:09 +11`**: the timetable time and the delay, in red (green if early).
 - **`in 9'`**: minutes until it actually leaves, coloured by when *you* must go. With a
   4-minute walk and a 3-minute warning:
 
@@ -163,7 +164,7 @@ sched. 18:09 · Bahnhof Wiedikon · arr 18:37 (17 min)
   | 5'–7' | 🟠 orange | get ready, leave soon |
   | 4' or less | 🔴 red | leave now, or run |
 
-- The small line shows the scheduled time, the stop, any change, and the arrival time with the journey length.
+- The rest of the small line shows the stop, any change, and the arrival time with the journey length.
 
 At most one red departure is listed, so the ones you can still catch stay visible.
 
@@ -175,7 +176,7 @@ At most one red departure is listed, so the ones you can still catch stay visibl
 | the app icon | minutes until the next departure you can catch, in the leave colour |
 
 Left-click shows or hides the widget; right-click opens the menu. Hovering shows
-e.g. *Tram 9 · 07:31 (+3) · in 7'*.
+e.g. *Tram 9 · 07:31 (sched. 07:28 +3) · in 7'*.
 
 ### Right-click menu
 

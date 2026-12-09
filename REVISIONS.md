@@ -175,3 +175,8 @@ VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
     checked every 5 minutes (every minute again after a failed check).
   - From "Update live from … min before" they update every minute.
   - Settings labels, About text and README changed to match.
+- [x] The user's adjustment (2026-12-09): **the delay goes with the scheduled time**.
+  - "17:33 +2" next to the real time read as 17:35.
+  - The headline is now the real time alone, and the small line reads
+    "sched. 17:31 +2" with the delay in colour.
+  - Same in the tray tooltip.

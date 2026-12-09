@@ -559,7 +559,8 @@ class App(tk.Tk):
             colour = {LATE: "red", WARN: "orange", OK: "green"}[
                 leave_colour(m, int(trip["walk"]), int(trip["buffer"]))]
             state = (str(min(m, 99)), colour)
-            delay = f" ({c['delay']:+d})" if c["live"] and c["delay"] else ""
+            delay = (f" (sched. {c['planned']:%H:%M} {c['delay']:+d})"
+                     if c["live"] and c["delay"] else "")
             title = f"{c['lines']} · {c['dep']:%H:%M}{delay} · in {m}'"
         else:
             state = None
@@ -603,13 +604,19 @@ class App(tk.Tk):
             line.pack(side="left")
             real = tk.Label(top, bg=BG, fg=FG, font=self.fonts["big"])
             real.pack(side="left", padx=(12, 0))
-            dly = tk.Label(top, bg=BG, fg=LATE, font=self.fonts["line"])
-            dly.pack(side="left", padx=(4, 0))
             mins = tk.Label(top, bg=BG, fg=FG, font=self.fonts["big"])
             mins.pack(side="right", padx=(16, 0))
-            detail = tk.Label(f, bg=BG, fg=DIM, font=self.fonts["detail"], anchor="w")
-            detail.pack(fill="x")
-            self.rows.append((f, line, real, dly, mins, detail))
+            # small line: "sched. 17:31 +2 · stop · ..." with the delay in colour, next to
+            # the scheduled time it belongs to (beside the real time it read as 17:33 + 2)
+            low = tk.Frame(f, bg=BG)
+            low.pack(fill="x")
+            sched = tk.Label(low, bg=BG, fg=DIM, font=self.fonts["detail"])
+            sched.pack(side="left")
+            dly = tk.Label(low, bg=BG, fg=LATE, font=self.fonts["detail"])
+            dly.pack(side="left")
+            detail = tk.Label(low, bg=BG, fg=DIM, font=self.fonts["detail"], anchor="w")
+            detail.pack(side="left", fill="x", expand=True)
+            self.rows.append((f, line, real, sched, dly, mins, detail))
         self.bind_mouse(self.body)
 
     def draw_badges(self, cv, badges):
@@ -884,19 +891,15 @@ class App(tk.Tk):
         else:
             self.header.config(text=f"{trip['name']} · leave {trip['time']}" +
                                     ("  (shown manually)" if preview else ""))
-        for i, (f, line, real, dly, mins, detail) in enumerate(self.rows):
+        for i, (f, line, real, sched, dly, mins, detail) in enumerate(self.rows):
             if i >= len(shown):
                 f.pack_forget()
                 continue
             c, m = shown[i]
             f.pack(fill="x", pady=(0, 4))
             self.draw_badges(line, c.get("badges") or [("train", c["lines"], None, FG, None)])
-            # the REAL departure time is the headline; the delay sits beside it in red
+            # the REAL departure time is the headline, on its own: the delay is already in it
             real.config(text=f"{c['dep']:%H:%M}", fg=FG if c["live"] else DIM)
-            if c["live"] and c["delay"]:
-                dly.config(text=f"{c['delay']:+d}", fg=LATE if c["delay"] > 0 else OK)
-            else:
-                dly.config(text="")
             # countdown colour answers "when do I leave?": walk time + safety buffer
             mins.config(text="now" if m <= 0 else f"in {m}'" if m < 100 else
                         f"in {m // 60}h{m % 60:02d}" if m < 24 * 60 else f"{c['dep']:%a}",
@@ -904,10 +907,15 @@ class App(tk.Tk):
             if not c["live"]:
                 state = "timetable" if upcoming else "timetable only, no live data"
             elif c["delay"]:
-                state = f"sched. {c['planned']:%H:%M}"
+                state = f"sched. {c['planned']:%H:%M} "
             else:
                 state = "on time"
-            bits = [state, short(c["start"])]
+            sched.config(text=state)
+            if c["live"] and c["delay"]:
+                dly.config(text=f"{c['delay']:+d}", fg=LATE if c["delay"] > 0 else OK)
+            else:
+                dly.config(text="")
+            bits = ["", short(c["start"])]
             if c["dest"]:
                 bits.append(f"→ {short(c['dest'])}")
             if c["via"]:
