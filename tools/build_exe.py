@@ -56,6 +56,7 @@ def main():
             for f in files:
                 full = os.path.join(root, f)
                 z.write(full, os.path.relpath(full, "dist"))  # keeps the Puenktli/ folder
+        z.write(path("LICENSE"), f"{NAME}/LICENSE.txt")
     size = os.path.getsize(zip_path) / 1e6
     print(f"\nbuilt {app}\\{NAME}.exe  and  {zip_path} ({size:.1f} MB), version {version}")
 

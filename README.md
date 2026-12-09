@@ -13,6 +13,7 @@ A tiny always-on-top desktop window for Swiss public transport that shows the
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![Data](https://img.shields.io/badge/data-transport.opendata.ch-red)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 <img src="docs/widget-board.png" alt="Pünktli showing live tram departures at Zürich Bellevue" width="370">
 
@@ -245,6 +246,10 @@ docs/                 screenshots
   the official Swiss open data for public transport.
 
 Pünktli is an independent project and is not affiliated with SBB, ZVV or any transport company.
+
+## License
+
+[MIT](LICENSE) © 2026 Luiz Junqueira. Free to use, change and share.
 
 ## Authors
 
