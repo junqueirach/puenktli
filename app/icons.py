@@ -78,8 +78,8 @@ def save_ico(path):
     return path
 
 
-if __name__ == "__main__":  # python icons.py  -> regenerates assets/
-    here = os.path.dirname(os.path.abspath(__file__))
+if __name__ == "__main__":  # python -m app.icons  -> regenerates assets/
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the project
     print(save_ico(os.path.join(here, "assets", "puenktli.ico")))
     app_icon(512).save(os.path.join(here, "assets", "puenktli.png"))
     minutes_icon("7", "orange", 256).save(os.path.join(here, "assets", "tray-example.png"))

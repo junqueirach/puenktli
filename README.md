@@ -276,7 +276,7 @@ Stops that aren't in the list can still be typed in by hand. Pünktli works anyw
 ## Configuration
 
 Settings live in `%APPDATA%\Pünktli\config.json` for the Windows app,
-`~/.config/Pünktli/config.json` for the Linux app, or next to `puenktli.pyw` when run
+`~/.config/Pünktli/config.json` for the Linux app, or in the `local/` folder when run
 from source. Besides your trips, it holds:
 
 | Key | Default | Meaning |
@@ -299,9 +299,18 @@ Pünktli has no account, no tracking and no analytics. It only talks to:
 ## Project structure
 
 ```
-puenktli.pyw          the app (widget, tray, settings, about)
-updater.py            self-update from GitHub
-icons.py              draws the app and tray icons
+puenktli.pyw          starts the app (run this)
+app/                  the app, one file per part:
+  base.py               where it runs, its files, constants, settings and log
+  lines.py              line names, badges and vehicle pictograms
+  stops.py              offline stop list and stop search
+  transit.py            timetable API, and what a trip shows and when
+  widget.py             the always-on-top window and the tray icon
+  settings.py           the Trips & routes window
+  about.py              the About window and the update check
+  updater.py            self-update from GitHub releases
+  icons.py              draws the app and tray icons
+local/                your settings and log when run from source (not in git)
 VERSION               current version number
 assets/               icon files
 data/stops.json       offline stop list for autocomplete
@@ -310,6 +319,8 @@ tools/build_exe.py    builds the app and its release archive (Windows: Nuitka, L
 tests/                unit tests (python -m unittest discover tests)
 .github/workflows/    CI: tests on every push; builds and attaches release files on each v* tag
 docs/                 screenshots
+REVISIONS.md          what changed in each revision, and what's still open
+build/, dist/         made by tools/build_exe.py (not in git); dist/Puenktli/ is the built app
 ```
 
 ## Known limitations

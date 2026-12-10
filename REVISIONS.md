@@ -334,3 +334,24 @@ source.
 - **To do:**
   - the user should try the new window on their own trips.
 
+---
+
+## 6. A tidier project folder, the code split by part (0.3.1, in progress, 2026-12-10)
+
+**Asked for:** organize the app folder so things are easy to find, keeping in mind that
+the code keeps being revised.
+
+**Done (branch `revision-0.3.1`):**
+- `puenktli.pyw` only starts the app. The code is in `app/`, one file per part:
+  `base` (where it runs, files, constants, settings, log), `lines` (names, badges,
+  pictograms), `stops` (stop list and search), `transit` (the API, and what a trip
+  shows and when), `widget` (the window and tray), `settings` (Trips & routes),
+  `about`, `updater` and `icons`. `app/__init__.py` lists them.
+- Nothing changes for users: same exe name, same `_internal/` data folder, same
+  settings place. Installed apps update as before.
+- A copy run from source keeps its settings and log in `local/` (not in git); an
+  existing `config.json` / `app.log` next to `puenktli.pyw` moves there by itself.
+- Checks: no undefined names in any part (checked against each module); 23 tests
+  pass; a 15-second run from source, and the settings and About windows, without
+  errors.
+
