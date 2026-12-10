@@ -49,7 +49,7 @@ afterwards. The scheduled time is still there, but only as a footnote.
 - 🚦 **Tells you when to leave.** The countdown uses your walking time: 🟢 time to spare · 🟠 leave soon · 🔴 leave now (or run).
 - 🕒 **Lives next to the clock.** A tray icon shows the minutes left in the same colours; hover it for the line, real time and delay. Hide the widget completely if you like.
 - 🗺️ **Route trips (A → B).** Options are grouped by the first vehicle you board, e.g. *Tram 9*, *S11* or *Bus 31*. Pünktli picks the fastest change for each departure and shows the journey time.
-- 🚏 **Departure-board trips.** The next departures at one or more stops you pick.
+- 🚏 **Lines at a stop.** A stop's timetable cut down to the lines (and directions) you pick, at one or more stops.
 - ⇅ **Swap button.** Turn the morning trip into the evening one in one click.
 - 📅 **Always ready.** Your next trip's departures are listed as soon as Pünktli starts; from *N* minutes before your leave time they update every minute, on the days you choose.
 - 🚦 **Lines as on the timetable.** A small mode tile (train, bus, tram, boat) and the line as sbb.ch shows it: `S11` framed, `B 485`, `IR 36` in red. Zürich trams in their VBZ line colours.
@@ -124,33 +124,40 @@ packages, everything works except the tray icon.
 
 Right-click the widget (or the tray icon) → **Trips & routes…**
 
-| Field | What it means |
+On the left are your trips, each with a one-line summary (*To work · Mon–Fri 07:30 ·
+2 ticked*). A trip with no days ticked is shown in red, because it never appears.
+**Add…** asks which kind you want:
+
+- **Route from A to B**: the journey planner's connections between two stops.
+- **Lines at a stop**: the departures of the lines you pick at one or more stops. This
+  is a stop's timetable, cut down to what you need. It helps at big stations with
+  dozens of lines.
+
+Then fill in the four sections on the right:
+
+| Section | What goes in it |
 |---|---|
-| **Show** | *Routes from A to B* (journey planner) or *Departures at stop(s)* (departure board) |
-| **From / To** | Start typing and pick a stop from the list. **⇅ Swap** exchanges them. For a departure board, list several stops separated by `;` (e.g. a train station and the bus stop in front of it). |
-| **I want to leave at** | Your usual departure time, e.g. `07:30` |
-| **Update live from … min before** | From when the departures refresh every minute (default 30). Before that, the next trip's departures are already listed and checked every 5 minutes. |
-| **Keep live … min after** | When the trip ends and the next one is shown (default 15) |
-| **Walk to the stop** | Minutes you need to reach the stop |
-| **Orange warning … min before I must go** | How early the countdown turns orange (default 3) |
-| **Days** | Which weekdays the trip applies to |
-| **Direct connections only** | Routes: list only connections without a change |
+| **1 Where** | *From* and *To* (**⇅ Swap** exchanges them), or the stop(s): start typing and pick from the list. Several stops are separated by `;`, e.g. a station and the bus stop in front of it. |
+| **2 When** | The days, and the time you want to leave, e.g. `07:30`. A sentence below says when the trip is live: *Live Mon–Fri 07:00–07:45*. |
+| **3 What to watch** | Searched by itself as soon as the stops are filled in. Tick what you want; with nothing ticked, everything is shown, and the text above the list says so. A **filter** box narrows long lists. |
+| **Fine-tuning** | *Go live … min before* (30) and *Stay live … min after* (15) the leaving time; *Walk to the stop* in minutes; *Orange … min before I must go* (3). |
 
-Then press **Find options**. For a route, Pünktli lists each first vehicle you can
-board (e.g. *S11 from Zürich Stadelhofen · journey 16 min · direct*, or
-*S15 · journey 31 min · then S8 from Zürich HB*) with the departure times in that
-window. Tick the ones you want to watch; if nothing is ticked, everything is shown.
-Press **Save**.
-
-Detours are left out: an option with a change is dropped when another one leaves no
+**Routes** are listed by the first vehicle you board (e.g. *S11 from Zürich
+Stadelhofen · journey 16 min · direct*, or *S15 · then S8 from Zürich HB*).
+**Direct connections only** keeps the ones without a change. Detours are always left
+out, even if ticked: an option with a change is dropped when another one leaves no
 earlier and arrives no later with fewer changes (e.g. *Bus 80, then Bus 485* next to
-the direct *Bus 485*), even if you ticked it. Changing **From** or **To**
-clears the ticks, because they belong to the old stops.
+the direct *Bus 485*).
 
-> **Tip:** with several trips, the one shown between trips is the next to start. Tick
-> the options in every trip you keep, or remove trips you don't use.
+**Lines at a stop** are grouped by kind (trains, trams, buses, boats) and listed with
+their next departures. Tick a line to see all its departures. A ticked line shows its
+directions: tick one or more of those to keep only them.
 
-Add as many trips as you like, e.g. *To work* in the morning and *Home* in the evening.
+Changing the stops clears the ticks, because they belong to the old stops. Press
+**Save** at the end.
+
+> **Tip:** between trips, Pünktli lists the next trip to start. Remove trips you don't
+> use, or tick what you want in each one.
 
 ### Reading the widget
 
@@ -184,7 +191,9 @@ At most one red departure is listed, so the ones you can still catch stay visibl
 | <img src="assets/puenktli.png" width="48" alt="App icon"> | <img src="assets/tray-example.png" width="48" alt="Tray icon showing 7 minutes"> |
 | the app icon | minutes until the next departure you can catch, in the leave colour |
 
-Left-click shows or hides the widget; right-click opens the menu. Hovering shows
+Left-click shows or hides the widget; right-click opens the menu. The **–** in the
+widget's top-right corner hides it to the tray too (or to the taskbar when the tray
+icon is off). Hovering shows
 e.g. *Tram 9 · 07:31 (sched. 07:28 +3) · in 7'*.
 
 ### Right-click menu

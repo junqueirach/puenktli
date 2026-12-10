@@ -11,6 +11,12 @@ see "Status" under each).
 
 Everything below is committed on branch `revision-0.3.0`. Nothing has been pushed.
 
+> **2026-12-10: rebuild before releasing.** Item 5 (lines at a stop, new settings
+> window, minimise button) came after the build below. Run `python tools/build_exe.py`
+> again with Pünktli closed. Then repeat the smoke test and the 0.2.0 → 0.3.0 update
+> test. The build, sizes and checksums listed here are from 2026-12-09. There are now
+> 22 tests.
+
 **Ready and tested on this PC (Windows 11):**
 - All tests pass (`python -m unittest discover tests`, 17 tests).
 - The Windows app was built with Nuitka through `python tools/build_exe.py`, into
@@ -268,3 +274,50 @@ VirusTotal. SRT Studio switched in v0.10.1 for the same reason.
       user's decision: a detour never makes sense).
     - **"Direct connections only"** per trip (the user's idea).
     - **Ticks are cleared** when From/To change, not only on Swap.
+
+---
+
+## 5. Lines at a stop, a clearer settings window, a minimise button (2026-12-10)
+
+**Asked for:**
+- see the times of chosen lines at a stop, guided by the stop, like its timetable but
+  only with the lines you pick (big stations have dozens);
+- a settings window that is easier to understand;
+- a minimise button that hides the widget to the tray.
+
+**Decided with the user:**
+- a stop board works like a trip (days and a time);
+- lines are picked by line, then optionally by direction;
+- settings stay one window, reorganised.
+
+**Status:** done in code; 22 tests pass. Tried on a copy of the user's settings, from
+source.
+- **Ticks per stop:** `Stop | Line` (any direction) or `Stop | Line → destination`.
+  0.2.0 ticks (`Line → destination`) still match at any stop. The settings window
+  turns them into the new form, as a ticked line with that direction ticked
+  (checked on "Tram 4 → Zürich, Bahnhofstrasse/HB" at Zürich, Central).
+- **Busy stops:** 60 departures at Zürich HB cover only 42 minutes. Now:
+  - the settings search reads 300 departures (about 3½ hours, 43 lines);
+  - the widget reads 100, and only the kinds of vehicle that are ticked (the API's
+    `transportations[]` filter; a funicular is a "cableway").
+- **Long-distance trains** come with their train number (EC 000019), not a line
+  number, so they are grouped as one line ("EC").
+- **Settings window:**
+  - Add asks the kind of trip;
+  - each trip has a one-line summary, and one with no days shows in red;
+  - sections 1 Where, 2 When (with a sentence saying when it is live), 3 What to
+    watch, Fine-tuning;
+  - the options are searched by themselves once the stops are filled in;
+  - the list scrolls, has a filter, is grouped by kind of vehicle, and says in words
+    what is shown;
+  - Save warns about trips that never show;
+  - a busy timetable service (HTTP 429) is explained.
+- **Minimise button** ("–", top right of the widget): hides it to the tray. Without a
+  tray it goes to the taskbar, with a frame until it is restored. Both paths tested.
+- **API note:** during the many tests on 2026-12-10, transport.opendata.ch answered
+  "429 Too Many Requests" for a while, for connections only. Normal use stays far
+  below that.
+- **To do:**
+  - `docs/settings.png` still shows the old window;
+  - the user should try the new window on their own trips.
+
