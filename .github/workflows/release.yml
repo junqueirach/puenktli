@@ -1,7 +1,8 @@
 name: Release
 
 # Push a tag like v0.3.0 (matching the VERSION file) and this builds the
-# Windows app, then attaches the zip and its SHA-256 checksum to the
+# Windows app (Nuitka) and the Linux app (PyInstaller), checks that each one
+# starts, then attaches both archives and their SHA-256 checksums to the
 # GitHub Release for that tag (creating the release if needed).
 on:
   push:
@@ -9,18 +10,18 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to (re)build, e.g. v0.2.0"
+        description: "Existing tag to (re)build, e.g. v0.3.0"
         required: true
 
 permissions:
   contents: write
 
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
 jobs:
   windows:
     runs-on: windows-latest
-    env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -38,18 +39,10 @@ jobs:
           "VERSION=$v" >> $env:GITHUB_ENV
 
       - name: Install build tools
-        run: python -m pip install --upgrade pip pyinstaller -r requirements.txt
+        run: python -m pip install --upgrade pip nuitka ordered-set zstandard -r requirements.txt
 
-      - name: Build
+      - name: Build (Nuitka)
         run: python tools/build_exe.py
-
-      - name: Checksum
-        shell: pwsh
-        run: |
-          $zip = "Puenktli-$env:VERSION-windows.zip"
-          $hash = (Get-FileHash "dist/$zip" -Algorithm SHA256).Hash.ToLower()
-          [IO.File]::WriteAllText("$PWD/dist/$zip.sha256", "$hash  $zip`n")
-          Get-Content "dist/$zip.sha256"
 
       - name: Smoke test (the app starts and stays up)
         shell: pwsh
@@ -59,15 +52,108 @@ jobs:
           Start-Sleep 20
           if ($p.HasExited) { throw "Puenktli.exe exited with code $($p.ExitCode)" }
           Stop-Process -Id $p.Id
+          # a failed request from a busy runner is not a build fault: ignore those lines
           $log = "$env:APPDATA\Pünktli\app.log"
-          if (Test-Path $log) { Get-Content $log; throw "errors in app.log" }
+          if (Test-Path $log) {
+            Get-Content $log
+            if (Get-Content $log | Where-Object { $_ -notmatch "network/API error" }) { throw "errors in app.log" }
+          }
 
-      - name: Publish to the GitHub Release
+      - name: Exe checksum for the release notes
         shell: pwsh
         run: |
-          $zip = "dist/Puenktli-$env:VERSION-windows.zip"
-          gh release view $env:TAG *> $null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $env:TAG --title "Pünktli $env:VERSION" --generate-notes
-          }
-          gh release upload $env:TAG $zip "$zip.sha256" --clobber
+          $h = (Get-FileHash dist/Puenktli/Puenktli.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  Puenktli.exe" | Out-File -Encoding ascii dist/Puenktli.exe.sha256
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: |
+            dist/Puenktli-*-windows.zip
+            dist/Puenktli-*-windows.zip.sha256
+            dist/Puenktli.exe.sha256
+
+  linux:
+    # the oldest runner, so the binary also runs on older systems (glibc 2.35+)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check tag matches VERSION
+        run: |
+          v=$(tr -d '[:space:]' < VERSION)
+          [ "v$v" = "$TAG" ] || { echo "tag $TAG does not match VERSION $v"; exit 1; }
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb fonts-dejavu-core
+          python -m pip install --upgrade pip pyinstaller -r requirements.txt
+
+      - name: Build (PyInstaller)
+        run: python tools/build_exe.py
+
+      - name: Smoke test (the app starts and stays up)
+        run: |
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/config"
+          xvfb-run -a dist/Puenktli/Puenktli &
+          sleep 20
+          pgrep -f dist/Puenktli/Puenktli > /dev/null || { echo "Puenktli exited"; exit 1; }
+          pkill -f dist/Puenktli/Puenktli || true
+          log="$XDG_CONFIG_HOME/Pünktli/app.log"
+          if [ -f "$log" ]; then
+            cat "$log"
+            # a failed request from a busy runner, or no tray under xvfb, is no build fault
+            if grep -v -e "network/API error" -e "no tray icon" "$log" | grep -q .; then exit 1; fi
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: |
+            dist/Puenktli-*-linux-x64.tar.gz
+            dist/Puenktli-*-linux-x64.tar.gz.sha256
+
+  publish:
+    # Windows decides; a failed Linux job leaves its files out instead of blocking the
+    # release (the Linux build is newer and less tried). The notes then say so.
+    needs: [windows, linux]
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Publish to the GitHub Release
+        run: |
+          v="${TAG#v}"
+          {
+            echo "## Checksums (SHA-256)"
+            echo '```'
+            cat out/*.sha256
+            echo '```'
+            echo
+            echo "VirusTotal (Puenktli.exe): _add the score here before publishing_"
+            if [ "${{ needs.linux.result }}" != "success" ]; then
+              echo
+              echo "**Linux build failed in CI: no Linux download in this release.**"
+            fi
+          } > notes.md
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --title "Pünktli $v" --generate-notes --notes-file notes.md --draft
+          fi
+          gh release upload "$TAG" out/Puenktli-* --clobber

@@ -75,32 +75,67 @@ def install(repo, here, branch="main"):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-# ------------------------------------------------------------ the .exe
-# The exe is a folder (Puenktli.exe + _internal\). It updates from the latest GitHub
-# Release, whose tag is the version (v0.2.0) and whose .zip asset holds that folder.
+# ------------------------------------------------------------ the packaged app
+# The app is a folder (Puenktli.exe + _internal\ on Windows, Puenktli + _internal/ on
+# Linux). It updates from the latest GitHub Release, whose tag is the version (v0.3.0)
+# and which holds that folder as Puenktli-<version>-windows.zip and
+# Puenktli-<version>-linux-x64.tar.gz, each with its .sha256.
 #
-#   1. stage_update   download the zip, unpack it next to the app as <app>.new
+#   1. stage_update   download the archive, unpack it next to the app as <app>.new
 #   2. the NEW exe is started with  --apply-update <app dir> <old pid>
 #   3. apply_update   waits for the old app to exit, moves <app> to <app>.old,
 #                     copies the new files to <app> and starts it
 #   4. cleanup_update the new app removes <app>.new and <app>.old on its next start
 # Any failure in step 3 puts the old folder back and starts it again.
 
-EXE_NAME = "Puenktli.exe"
+WINDOWS = os.name == "nt"
+EXE_NAME = "Puenktli.exe" if WINDOWS else "Puenktli"
+# the release archive for this system (0.2.0 and earlier took the first .zip: keep
+# the Windows build a .zip, and the only one)
+ARCHIVE_SUFFIX = "-windows.zip" if WINDOWS else "-linux-x64.tar.gz"
 
 
 def latest_release(repo):
-    """(version, {"zip": url, "sha256": url}) of the newest release's Windows zip.
-    The release must carry <zip name>.sha256 next to the zip (CI publishes both)."""
+    """(version, {"zip": url, "sha256": url, "name": file name}) of the newest
+    release's archive for this system. The release must carry <archive>.sha256
+    next to it (CI publishes both)."""
     data = json.loads(_get(f"https://api.github.com/repos/{repo}/releases/latest", timeout=15))
     assets = {a["name"]: a["browser_download_url"] for a in data.get("assets", [])}
-    zip_name = next((n for n in assets if n.lower().endswith(".zip")), None)
-    if zip_name is None:
-        raise ValueError("the latest release has no .zip attached")
-    if zip_name + ".sha256" not in assets:
-        raise ValueError("the latest release has no checksum (.sha256) for its zip")
-    return data["tag_name"].lstrip("vV"), {"zip": assets[zip_name],
-                                           "sha256": assets[zip_name + ".sha256"]}
+    name = next((n for n in assets if n.lower().endswith(ARCHIVE_SUFFIX)), None)
+    if name is None:
+        raise ValueError(f"the latest release has no *{ARCHIVE_SUFFIX} for this system")
+    if name + ".sha256" not in assets:
+        raise ValueError(f"the latest release has no checksum (.sha256) for {name}")
+    return data["tag_name"].lstrip("vV"), {"zip": assets[name], "name": name,
+                                           "sha256": assets[name + ".sha256"]}
+
+
+def _unpack(data, name, dest):
+    """Unpack a release archive (.zip or .tar.gz) into dest, refusing unsafe paths."""
+    def check(member):
+        if member.startswith(("/", "\\")) or ".." in member.replace("\\", "/").split("/"):
+            raise ValueError(f"unsafe path in update: {member}")
+    if name.lower().endswith(".tar.gz"):
+        import tarfile
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
+            for m in t.getmembers():
+                check(m.name)
+                if m.issym():  # a link may point up a level, but not out of the archive
+                    import posixpath
+                    target = posixpath.normpath(posixpath.join(posixpath.dirname(m.name),
+                                                               m.linkname))
+                    check(target)
+                if not (m.isfile() or m.isdir() or m.issym()):
+                    raise ValueError(f"unexpected entry in update: {m.name}")
+            if hasattr(tarfile, "data_filter"):  # keeps the execute bit, blocks escapes
+                t.extractall(dest, filter="data")
+            else:
+                t.extractall(dest)
+    else:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            for member in z.namelist():
+                check(member)
+            z.extractall(dest)
 
 
 def verify_sha256(data, checksum_file):
@@ -130,11 +165,7 @@ def stage_update(asset, app_dir):
     verify_sha256(data, _get(asset["sha256"], timeout=30).decode("utf-8", "replace"))
     staging = app_dir + ".new"
     shutil.rmtree(staging, ignore_errors=True)
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        for name in z.namelist():
-            if name.startswith(("/", "\\")) or ".." in name.replace("\\", "/").split("/"):
-                raise ValueError(f"unsafe path in update: {name}")
-        z.extractall(staging)
+    _unpack(data, asset.get("name") or asset["zip"].rsplit("/", 1)[-1], staging)
     root = _app_root(staging)
     if root is None:
         shutil.rmtree(staging, ignore_errors=True)
@@ -143,7 +174,16 @@ def stage_update(asset, app_dir):
 
 
 def _wait_for_exit(pid, seconds=30):
-    if not pid or os.name != "nt":
+    if not pid:
+        return
+    if not WINDOWS:
+        import time
+        for _ in range(int(seconds * 10)):
+            try:
+                os.kill(int(pid), 0)  # signal 0: only asks whether the process is alive
+            except OSError:
+                return
+            time.sleep(0.1)
         return
     import ctypes
     k32 = ctypes.windll.kernel32
@@ -167,7 +207,8 @@ def _retry(fn, tries=20):
 
 def launch_app(exe, *args):
     """Start a Pünktli exe as an independent program. PYINSTALLER_RESET_ENVIRONMENT
-    stops a frozen parent from passing its own runtime folder to the child."""
+    stops a PyInstaller parent (0.2.0 on Windows, the Linux build) from passing its
+    own runtime folder to the child; the Nuitka build ignores it."""
     import subprocess
     env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
     return subprocess.Popen([exe, *args], cwd=os.path.dirname(exe), env=env)

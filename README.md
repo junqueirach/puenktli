@@ -10,8 +10,8 @@ A tiny always-on-top desktop window for Swiss public transport that shows the
 **real, live departure time** of your next bus, tram or train, and tells you when to leave.
 
 [![Download](https://img.shields.io/github/v/release/junqueirach/puenktli?label=download&color=EB0000)](https://github.com/junqueirach/puenktli/releases/latest)
-![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
-![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0078D6)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Data](https://img.shields.io/badge/data-transport.opendata.ch-red)
 [![Release build](https://github.com/junqueirach/puenktli/actions/workflows/release.yml/badge.svg)](https://github.com/junqueirach/puenktli/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -39,30 +39,55 @@ I wanted a **small window in the corner of my screen** that just tells me the tr
 So now I keep working until Pünktli turns orange, then leave. I get to the stop just
 before the bus, not ten minutes before it in the cold. ❄️🚌
 
-Pünktli appears by itself shortly before your commute, counts down to the *real*
-departure, and goes away again afterwards. The scheduled time is still there, but
-only as a footnote.
+Pünktli always shows your next trip's departures, goes live shortly before your
+commute, counts down to the *real* departure, and moves on to the next trip
+afterwards. The scheduled time is still there, but only as a footnote.
 
 ## Features
 
-- ⏱️ **Real departure time first.** Live predictions from the operators; the delay sits next to it as a small red `+11`.
+- ⏱️ **Real departure time first.** Live predictions from the operators; the timetable time sits below it with the delay in red: `sched. 18:09 +11`.
 - 🚦 **Tells you when to leave.** The countdown uses your walking time: 🟢 time to spare · 🟠 leave soon · 🔴 leave now (or run).
 - 🕒 **Lives next to the clock.** A tray icon shows the minutes left in the same colours; hover it for the line, real time and delay. Hide the widget completely if you like.
-- 🗺️ **Route trips (A → B).** Options are grouped by the first vehicle you board, e.g. *Tram 9*, *S11* or *Bus 31*. Pünktli picks the fastest change for each departure and shows the journey time.
-- 🚏 **Departure-board trips.** The next departures at one or more stops you pick.
+- 🗺️ **Route trips (A → B).** Options are grouped by the first vehicle you board, e.g. *Tram 9*, *S11* or *Bus 31*. Pünktli picks the fastest change for each departure and shows the journey time. Detours are left out, and *Direct connections only* keeps the ones without a change.
+- 🚏 **Lines at a stop.** A stop's timetable cut down to the lines you pick, and if you like to some of their directions, at one or more stops. Handy at big stations with dozens of lines.
+- 🧭 **Settings that explain themselves.** Each trip has a one-line summary; the options are searched as soon as the stops are filled in; a sentence says when the trip is live and what will be shown.
 - ⇅ **Swap button.** Turn the morning trip into the evening one in one click.
-- 📅 **Shows up on its own.** From *N* minutes before your leave time, on the days you choose.
+- 📅 **Always ready.** Your next trip's departures are listed as soon as Pünktli starts; from *N* minutes before your leave time they update every minute, on the days you choose.
+- 🚦 **Lines as on the timetable.** A small mode tile (train, bus, tram, boat) and the line as sbb.ch shows it: `S11` framed, `B 485`, `IR 36` in red. Zürich trams in their VBZ line colours.
 - 🔎 **Offline stop autocomplete** for all 2,600+ stops in Canton Zürich. Tolerates typos and missing umlauts (`buelach`, `oerlikon nord`).
 - ↘️ **Resizable.** Drag the corner and the text scales with it. Drag anywhere else to move it.
+- ➖ **Minimise to the tray.** The **–** button hides the widget; click the tray icon to bring it back.
+- 🐧 **Windows and Linux.** A ready-to-run download for each; or run it from source with Python.
 - 🔄 **Self-updating.** *About → Check for updates* installs new versions in one click.
 
 ## Screenshots
 
-| Route trip | Choosing what to watch |
+| Route trip | Choosing what to watch: lines at a stop |
 |:---:|:---:|
-| <img src="docs/widget-route.png" width="330" alt="Route trip in the widget"> | <img src="docs/settings.png" width="460" alt="Trips and routes settings"> |
+| <img src="docs/widget-route.png" width="345" alt="Route trip in the widget: S2, S16, and S7 then IR 36 to Zürich Flughafen"> | <img src="docs/settings.png" width="520" alt="Trips and routes settings: Tram 4 at Zürich, Bellevue ticked, narrowed to the direction Rehalp"> |
+
+## What's new in 0.3.0
+
+- **Lines at a stop:** pick lines, then optionally their directions, at one or more stops.
+- **A clearer settings window:** sections *Where · When · What to watch · Fine-tuning*,
+  automatic search, a filter for long lists, and a summary for each trip.
+- **Always something to see:** the next trip's departures are listed as soon as Pünktli
+  starts, not only shortly before you leave.
+- **Lines look like on sbb.ch**, with a tile for the kind of vehicle; Zürich trams in
+  their VBZ colours.
+- **The delay goes with the scheduled time** (`sched. 18:09 +11`), so the big time is
+  always the real one.
+- **No more detours:** an option with a change is dropped when a direct one is as fast;
+  *Direct connections only* for routes.
+- **Minimise button**, and the widget can live in the tray only.
+- **Linux build**, and the Windows app is now compiled with Nuitka instead of
+  PyInstaller, whose exes antivirus scanners often flag by mistake.
+
+Your 0.2.0 settings keep working: ticked lines are taken over.
 
 ## Getting started (Windows)
+
+> On Linux? See [Getting started (Linux)](#getting-started-linux).
 
 1. Download **`Puenktli-<version>-windows.zip`** from the
    [latest release](https://github.com/junqueirach/puenktli/releases/latest).
@@ -80,19 +105,38 @@ only as a footnote.
 > **Start with Windows:** press `Win + R`, type `shell:startup`, and put a shortcut to
 > `Puenktli.exe` in the folder that opens.
 
+## Getting started (Linux)
+
+1. Download **`Puenktli-<version>-linux-x64.tar.gz`** and its `.sha256` from the
+   [latest release](https://github.com/junqueirach/puenktli/releases/latest)
+   (built on Ubuntu 22.04; runs on glibc 2.35 and newer).
+2. Check and unpack it into a folder of your own:
+   ```bash
+   sha256sum -c Puenktli-*-linux-x64.tar.gz.sha256
+   tar xzf Puenktli-*-linux-x64.tar.gz -C ~/Applications   # or any folder you own
+   ~/Applications/Puenktli/Puenktli
+   ```
+3. Settings are kept in `~/.config/Pünktli/`.
+
+> **Tray icon:** GNOME needs the *AppIndicator and KStatusNotifierItem Support*
+> extension; without a tray the widget still works on its own.
+> The Linux build is new in 0.3.0 and hasn't been tried on a real desktop yet:
+> reports from X11 and Wayland (XWayland) are welcome.
+
 <details>
 <summary><b>Run from source instead</b></summary>
 
-Install **Python 3.9 or newer** from [python.org](https://www.python.org/downloads/), then:
+Install **Python 3.10 or newer** from [python.org](https://www.python.org/downloads/), then:
 
 ```bash
 git clone https://github.com/junqueirach/puenktli.git
 cd puenktli
 pip install -r requirements.txt   # optional: tray icon (pystray, Pillow)
-pythonw puenktli.pyw
+pythonw puenktli.pyw              # Linux: python3 puenktli.pyw
 ```
 
-Without the optional packages, everything works except the tray icon.
+On Linux, install Tk first: `sudo apt install python3-tk`. Without the optional
+packages, everything works except the tray icon.
 
 </details>
 
@@ -102,33 +146,53 @@ Without the optional packages, everything works except the tray icon.
 
 Right-click the widget (or the tray icon) → **Trips & routes…**
 
-| Field | What it means |
+On the left are your trips, each with a one-line summary (*To work · Mon–Fri 07:30 ·
+2 ticked*). A trip with no days ticked is shown in red, because it never appears.
+**Add…** asks which kind you want:
+
+- **Route from A to B**: the journey planner's connections between two stops.
+- **Lines at a stop**: the departures of the lines you pick at one or more stops. This
+  is a stop's timetable, cut down to what you need. It helps at big stations with
+  dozens of lines.
+
+Then fill in the four sections on the right:
+
+| Section | What goes in it |
 |---|---|
-| **Show** | *Routes from A to B* (journey planner) or *Departures at stop(s)* (departure board) |
-| **From / To** | Start typing and pick a stop from the list. **⇅ Swap** exchanges them. For a departure board, list several stops separated by `;` (e.g. a train station and the bus stop in front of it). |
-| **I want to leave at** | Your usual departure time, e.g. `07:30` |
-| **Start showing … min before** | When the widget wakes up (default 30) |
-| **Keep showing … min after** | When it goes back to sleep (default 15) |
-| **Walk to the stop** | Minutes you need to reach the stop |
-| **Orange warning … min before I must go** | How early the countdown turns orange (default 3) |
-| **Days** | Which weekdays the trip applies to |
+| **1 Where** | *From* and *To* (**⇅ Swap** exchanges them), or the stop(s): start typing and pick from the list. Several stops are separated by `;`, e.g. a station and the bus stop in front of it. |
+| **2 When** | The days, and the time you want to leave, e.g. `07:30`. A sentence below says when the trip is live: *Live Mon–Fri 07:00–07:45*. |
+| **3 What to watch** | Searched by itself as soon as the stops are filled in. Tick what you want; with nothing ticked, everything is shown, and the text above the list says so. A **filter** box narrows long lists. |
+| **Fine-tuning** | *Go live … min before* (30) and *Stay live … min after* (15) the leaving time; *Walk to the stop* in minutes; *Orange … min before I must go* (3). |
 
-Then press **Find options**. For a route, Pünktli lists each first vehicle you can
-board (e.g. *S11 from Zürich Stadelhofen · journey 16 min · direct*, or
-*S15 · journey 31 min · then S8 from Zürich HB*) with the departure times in that
-window. Tick the ones you want to watch; if nothing is ticked, everything is shown.
-Press **Save**.
+**Routes** are listed by the first vehicle you board (e.g. *S11 from Zürich
+Stadelhofen · journey 16 min · direct*, or *S15 · then S8 from Zürich HB*).
+**Direct connections only** keeps the ones without a change. Detours are always left
+out, even if ticked: an option with a change is dropped when another one leaves no
+earlier and arrives no later with fewer changes (e.g. *Bus 80, then Bus 485* next to
+the direct *Bus 485*).
 
-Add as many trips as you like, e.g. *To work* in the morning and *Home* in the evening.
+**Lines at a stop** are grouped by kind (trains, trams, buses, boats) and listed with
+their next departures. Tick a line to see all its departures. A ticked line shows its
+directions: tick one or more of those to keep only them.
+
+Changing the stops clears the ticks, because they belong to the old stops. Press
+**Save** at the end.
+
+> **Tip:** between trips, Pünktli lists the next trip to start. Remove trips you don't
+> use, or tick what you want in each one.
 
 ### Reading the widget
 
 ```
-Bus 33    18:20 +11               in 9'
-sched. 18:09 · Bahnhof Wiedikon · arr 18:37 (17 min)
+[bus] B 33    18:20                   in 9'
+sched. 18:09 +11 · Bahnhof Wiedikon · arr 18:37 (17 min)
 ```
 
-- **`18:20`**: the real predicted departure (grey if there is no live data). **`+11`** is the delay.
+- **`[bus] B 33`**: the line, as sbb.ch shows it: a small tile for the kind of vehicle,
+  then the line. Changes are joined by `›` (`S11 › S6`).
+
+- **`18:20`**: the real predicted departure, delay included (grey if there is no live data).
+- **`sched. 18:09 +11`**: the timetable time and the delay, in red (green if early).
 - **`in 9'`**: minutes until it actually leaves, coloured by when *you* must go. With a
   4-minute walk and a 3-minute warning:
 
@@ -138,7 +202,7 @@ sched. 18:09 · Bahnhof Wiedikon · arr 18:37 (17 min)
   | 5'–7' | 🟠 orange | get ready, leave soon |
   | 4' or less | 🔴 red | leave now, or run |
 
-- The small line shows the scheduled time, the stop, any change, and the arrival time with the journey length.
+- The rest of the small line shows the stop, any change, and the arrival time with the journey length.
 
 At most one red departure is listed, so the ones you can still catch stay visible.
 
@@ -149,15 +213,17 @@ At most one red departure is listed, so the ones you can still catch stay visibl
 | <img src="assets/puenktli.png" width="48" alt="App icon"> | <img src="assets/tray-example.png" width="48" alt="Tray icon showing 7 minutes"> |
 | the app icon | minutes until the next departure you can catch, in the leave colour |
 
-Left-click shows or hides the widget; right-click opens the menu. Hovering shows
-e.g. *Tram 9 · 07:31 (+3) · in 7'*.
+Left-click shows or hides the widget; right-click opens the menu. The **–** in the
+widget's top-right corner hides it to the tray too (or to the taskbar when the tray
+icon is off). Hovering shows
+e.g. *Tram 9 · 07:31 (sched. 07:28 +3) · in 7'*.
 
 ### Right-click menu
 
 | Item | Action |
 |---|---|
 | Trips & routes… | Edit your trips |
-| Show trip now (30 min) | Show a trip immediately, outside its usual time |
+| Show trip now (30 min) | Show a trip live immediately, outside its usual time |
 | Refresh now | Reload live data |
 | Reset size | Back to the default size |
 | Icon next to the clock | Turn the tray icon on or off |
@@ -176,12 +242,16 @@ goes wrong, the previous version is put back. Your settings are never touched.
 
 1. Commit your changes and raise the number in `VERSION` (e.g. `0.2.0` → `0.3.0`).
 2. Push to `main`, then push a matching tag: `git tag v0.3.0 && git push origin v0.3.0`.
-3. The **Release** workflow builds the Windows app on GitHub, checks that it starts,
-   and attaches `Puenktli-<version>-windows.zip` plus its `.sha256` checksum to the
-   release for that tag. Review the release notes and publish it.
+3. The **Release** workflow builds the Windows app (Nuitka) and the Linux app
+   (PyInstaller) on GitHub, checks that each one starts, and attaches
+   `Puenktli-<version>-windows.zip`, `Puenktli-<version>-linux-x64.tar.gz` and their
+   `.sha256` checksums to a **draft** release for that tag. The draft's notes list the
+   SHA-256 of both archives and of `Puenktli.exe`.
+4. Upload `Puenktli.exe` to [VirusTotal](https://www.virustotal.com), add its score to
+   the notes, and publish the release. Installed copies only see published releases.
 
-The Windows app updates from the latest release's zip and refuses a download whose
-SHA-256 doesn't match. Copies run from source compare `VERSION` on `main`.
+Each app updates from the latest release's archive for its system and refuses a
+download whose SHA-256 doesn't match. Copies run from source compare `VERSION` on `main`.
 To build locally instead: `python tools/build_exe.py`. The repository must stay public.
 
 </details>
@@ -200,13 +270,14 @@ Stops that aren't in the list can still be typed in by hand. Pünktli works anyw
 
 ## Configuration
 
-Settings live in `%APPDATA%\Pünktli\config.json` for the Windows app, or next to
-`puenktli.pyw` when run from source. Besides your trips, it holds:
+Settings live in `%APPDATA%\Pünktli\config.json` for the Windows app,
+`~/.config/Pünktli/config.json` for the Linux app, or next to `puenktli.pyw` when run
+from source. Besides your trips, it holds:
 
 | Key | Default | Meaning |
 |---|---|---|
 | `show` | `3` | Number of departures listed |
-| `refresh_seconds` | `60` | How often live data is reloaded while a trip is shown |
+| `refresh_seconds` | `60` | How often live data is reloaded while a trip is live (between trips: every 5 minutes) |
 | `tray` | `true` | Icon next to the clock |
 | `hidden` | `false` | Widget hidden, tray icon only |
 | `position`, `size` | – | Remembered window position and size |
@@ -217,7 +288,7 @@ Errors are written to `app.log` in the same folder.
 
 Pünktli has no account, no tracking and no analytics. It only talks to:
 
-- **transport.opendata.ch**, for departures and connections, while a trip is shown;
+- **transport.opendata.ch**, for departures and connections of your next trip;
 - **github.com**, only when you click *Check for updates*.
 
 ## Project structure
@@ -230,14 +301,15 @@ VERSION               current version number
 assets/               icon files
 data/stops.json       offline stop list for autocomplete
 tools/build_stops.py  rebuilds the stop list from official data
-tools/build_exe.py    builds the Windows app and release zip
-.github/workflows/    CI: builds and attaches release files on each v* tag
+tools/build_exe.py    builds the app and its release archive (Windows: Nuitka, Linux: PyInstaller)
+tests/                unit tests (python -m unittest discover tests)
+.github/workflows/    CI: tests on every push; builds and attaches release files on each v* tag
 docs/                 screenshots
 ```
 
 ## Known limitations
 
-- Developed and tested on **Windows**. The source may run on macOS or Linux, but that hasn't been tried.
+- Developed and used daily on **Windows**. The Linux build (new in 0.3.0) is checked by CI under a virtual display only; macOS hasn't been tried.
 - Only one trip is shown at a time. If two trip windows overlap, the first one in the list wins.
 - The journey planner may skip a departure when another option leaves later but arrives earlier.
 - Live predictions are only as good as the operators' data; some departures are timetable-only.
@@ -251,6 +323,18 @@ docs/                 screenshots
   the official Swiss open data for public transport.
 
 Pünktli is an independent project and is not affiliated with SBB, ZVV or any transport company.
+
+## Third-party software
+
+The Windows app is compiled with [Nuitka](https://nuitka.net) (AGPL 3.0 with the
+Nuitka Runtime Library Exception, which lets compiled programs keep their own licence);
+the Linux app is packaged with [PyInstaller](https://pyinstaller.org) (GPL 2.0 or later,
+with an exception that allows distributing apps built with it). Both bundle Python (PSF License),
+Tcl/Tk (BSD-style), [pystray](https://github.com/moses-palmer/pystray) (LGPL 3.0) and
+[Pillow](https://python-pillow.org) (MIT-CMU).
+
+Line colours of Zürich trams are taken from the ZVV timetable data published by
+Stadt Zürich (open data). The vehicle pictograms are Pünktli's own drawings.
 
 ## License
 
