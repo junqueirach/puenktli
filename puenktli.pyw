@@ -1461,6 +1461,18 @@ class Settings(tk.Toplevel):
             self.select(0)
         else:
             self.add("route")
+        self.after(50, self.keep_on_screen)
+
+    def keep_on_screen(self):
+        """Windows may open it low on the screen, hiding Save: move it up if needed."""
+        if not self.winfo_exists():
+            return
+        self.update_idletasks()
+        h, w = self.winfo_height(), self.winfo_width()
+        x = min(max(0, self.winfo_x()), max(0, self.winfo_screenwidth() - w))
+        y = min(max(0, self.winfo_y()), max(0, self.winfo_screenheight() - h - 60))
+        if (x, y) != (self.winfo_x(), self.winfo_y()):
+            self.geometry(f"+{x}+{y}")
 
     # ---- the trip list
     def summary(self, t):
