@@ -129,6 +129,49 @@ class Choosing(unittest.TestCase):
         self.assertEqual(len(pk.visible(self.items, t)), 2)
 
 
+def _dep(line_cat, num, dest, stop="Zürich, Central", t="10:07"):
+    d = {"category": line_cat, "number": num, "operator": "VBZ", "to": dest,
+         "stop": {"departure": f"2026-12-10T{t}:00+0100", "prognosis": {}}}
+    return pk.parse_board(d, stop)
+
+
+class StopBoards(unittest.TestCase):
+    """Lines at a stop: per-stop ticks, by line or by line and direction."""
+    def setUp(self):
+        self.t4_hb = _dep("T", "4", "Zürich, Bahnhofstrasse/HB")
+        self.t4_rehalp = _dep("T", "4", "Zürich, Rehalp", t="10:08")
+        self.t3 = _dep("T", "3", "Zürich, Albisrieden")
+        self.t4_elsewhere = _dep("T", "4", "Zürich, Bahnhofstrasse/HB", stop="Zürich, Bellevue")
+        self.items = [self.t4_hb, self.t4_rehalp, self.t3, self.t4_elsewhere]
+
+    def board(self, watch):
+        return dict(pk.NEW_TRIP, mode="board", stops=["Zürich, Central"], watch=watch)
+
+    def test_line_any_direction_at_this_stop_only(self):
+        shown = pk.visible(self.items, self.board(["Zürich, Central | Tram 4"]))
+        self.assertEqual(shown, [self.t4_hb, self.t4_rehalp])
+
+    def test_line_and_direction(self):
+        shown = pk.visible(self.items, self.board(["Zürich, Central | Tram 4 → Zürich, Rehalp"]))
+        self.assertEqual(shown, [self.t4_rehalp])
+
+    def test_0_2_0_ticks_still_match_at_any_stop(self):
+        shown = pk.visible(self.items, self.board(["Tram 4 → Zürich, Bahnhofstrasse/HB"]))
+        self.assertEqual(shown, [self.t4_hb, self.t4_elsewhere])
+
+    def test_vehicle_filter_for_the_api(self):
+        self.assertEqual(pk.board_transportations(["HB | Bus 31", "HB | S11 → Winterthur"]),
+                         ["bus", "train"])
+        self.assertEqual(pk.board_transportations(["HB | Funicular 1"]), ["cableway"])
+        self.assertEqual(pk.board_transportations(["Bus 31 → Hegibachplatz"]), [])  # 0.2.0
+        self.assertEqual(pk.board_transportations([]), [])
+
+    def test_train_numbers_are_not_lines(self):
+        self.assertEqual(pk.line_name("EC", "000019"), "EC")
+        self.assertEqual(pk.line_name("IC", "1"), "IC1")
+        self.assertEqual(pk.badge("IR", "36")[1], "IR 36")
+
+
 class TripWindow(unittest.TestCase):
     def test_window(self):
         t = dict(pk.NEW_TRIP, time="17:30", before=30, after=15)

@@ -135,7 +135,8 @@ def badge(category, number, operator=None):
     cat, num = (category or "").strip().upper(), (number or "").strip()
     mode = MODES.get(cat, "train")
     if cat in LONG_DISTANCE:
-        return ("train", f"{cat} {num}".strip(), SBB_RED, "#FFFFFF", None)
+        return ("train", line_name(cat, num).replace(cat, cat + " ", 1).strip(), SBB_RED,
+                "#FFFFFF", None)
     if cat == "RE":
         return ("train", f"RE {num}".strip(), None, FG, FG)
     if cat == "SN":
@@ -251,7 +252,7 @@ def find_stops(stops, query, n=12):
 
 # -------------------------------------------------------------------- API
 def api_get(path, params):
-    url = f"{API}/{path}?{urllib.parse.urlencode(params)}"
+    url = f"{API}/{path}?{urllib.parse.urlencode(params, doseq=True)}"
     req = urllib.request.Request(url, headers={"User-Agent": "puenktli"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
@@ -267,6 +268,8 @@ def short(name):
 
 def line_name(category, number):
     category, number = (category or "").strip(), (number or "").strip()
+    if number.isdigit() and (number.startswith("0") or len(number) >= 4):
+        number = ""  # a train's own number (EC 000019), not a line: group as "EC"
     if category in CATEGORY_NAMES:
         return CATEGORY_NAMES[category] + number
     return f"{category}{number}" or "?"
@@ -321,30 +324,36 @@ def parse_board(d, stop_name):
     planned, dep, delay, live = info
     line = line_name(d.get("category"), d.get("number"))
     return {"sig": f"{line} → {d.get('to')}", "path": "", "lines": line, "start": stop_name,
+            "board": True,
             "badges": [badge(d.get("category"), d.get("number"), d.get("operator"))],
             "via": "",
             "dest": d.get("to") or "", "planned": planned, "dep": dep, "delay": delay,
             "live": live, "arr": None, "arr_planned": None, "minutes": None, "transfers": 0}
 
 
-def fetch_trip(trip, times, limit):
+def fetch_trip(trip, times, limit, filtered=True):
     """All departures for a trip, for each start time, de-duplicated and sorted by real time.
-    When one departure has several onward connections, the earliest arrival wins."""
+    When one departure has several onward connections, the earliest arrival wins.
+    filtered: a stop board asks only for the kinds of vehicle its ticked lines are."""
     best = {}
 
     def add(p):
         if not p:
             return
-        key = (p["sig"], p["planned"])
+        key = (p["start"] if p.get("board") else "", p["sig"], p["planned"])
         old = best.get(key)
         if old is None or (p["arr"] and old["arr"] and p["arr"] < old["arr"]):
             best[key] = p
 
+    modes = board_transportations(trip.get("watch") or []) if filtered else []
     for when in times:
         if trip["mode"] == "board":
             for stop in trip["stops"]:
-                data = api_get("stationboard", {"station": stop, "limit": limit,
-                                                "datetime": when.strftime("%Y-%m-%d %H:%M")})
+                params = {"station": stop, "limit": limit,
+                          "datetime": when.strftime("%Y-%m-%d %H:%M")}
+                if modes:
+                    params["transportations[]"] = modes
+                data = api_get("stationboard", params)
                 name = (data.get("station") or {}).get("name") or stop
                 for d in data.get("stationboard") or []:
                     add(parse_board(d, name))
@@ -356,6 +365,41 @@ def fetch_trip(trip, times, limit):
             for c in data.get("connections") or []:
                 add(parse_connection(c))
     return sorted(best.values(), key=lambda p: p["dep"])
+
+
+# ---- what a trip watches. Route: the first vehicle and where you board it ("S11: Zürich
+# Altstetten"). Stop board, per stop: "Zürich HB | Bus 31" (any direction) or
+# "Zürich HB | Bus 31 → Hegibachplatz" (one direction). 0.2.0 saved "Bus 31 → Hegibachplatz",
+# which still matches, at any stop.
+TRANSPORT = {"Bus": "bus", "Tram": "tram", "Boat": "ship", "Funicular": "cableway"}
+
+
+def line_key(stop, line, dest=None):
+    return f"{stop} | {line}" + (f" → {dest}" if dest else "")
+
+
+def watch_keys(c):
+    """The ticks a departure answers to."""
+    if not c.get("board"):
+        return {c["sig"]}
+    return {c["sig"], line_key(c["start"], c["lines"]), line_key(c["start"], c["lines"], c["dest"])}
+
+
+def line_mode(line):
+    """The API's kind of vehicle for a line name ("Bus 31" -> bus, "S11" -> train)."""
+    return TRANSPORT.get(line.split(" ")[0], "train")
+
+
+def board_transportations(watch):
+    """The kinds of vehicle a stop board's ticks need, for the API's filter: at a busy
+    stop, asking only for buses reaches hours further ahead. Empty (no filter) when
+    nothing is ticked or a tick is in the 0.2.0 form."""
+    modes = set()
+    for k in watch:
+        if " | " not in k:
+            return []
+        modes.add(line_mode(k.split(" | ", 1)[1].split(" → ")[0]))
+    return sorted(modes)
 
 
 def is_detour(c, items):
@@ -381,7 +425,7 @@ def visible(items, trip):
     option with fewer changes always wins."""
     watch = set(trip.get("watch") or [])
     direct = trip.get("mode") == "route" and trip.get("direct")
-    return [c for c in drop_detours(items) if (not watch or c["sig"] in watch) and
+    return [c for c in drop_detours(items) if (not watch or watch_keys(c) & watch) and
             (not direct or c["transfers"] == 0)]
 
 
@@ -479,13 +523,20 @@ class App(tk.Tk):
                       for k, (f, s, w) in FONT_SPECS.items()}
 
         self.header = tk.Label(self, bg=BG, fg=DIM, font=self.fonts["head"], anchor="w")
-        self.header.pack(fill="x", padx=10, pady=(6, 2))
+        self.header.pack(fill="x", padx=(10, 26), pady=(6, 2))
         self.body = tk.Frame(self, bg=BG)
         self.body.pack(fill="x", padx=10)
         self.status = tk.Label(self, bg=BG, fg=DIM, font=self.fonts["status"], anchor="w")
         self.status.pack(fill="x", padx=10, pady=(0, 6))
         self.build_rows()
         self.bind_mouse(self)
+        # minimise: to the tray (its icon brings the widget back), else to the taskbar
+        self.min_btn = tk.Label(self, text="–", bg=BG, fg=DIM, cursor="hand2",
+                                font=(UI_FONT, 12, "bold"))
+        self.min_btn.place(relx=1.0, x=-7, y=1, anchor="ne")
+        self.min_btn.bind("<Button-1>", lambda e: self.minimise())
+        self.min_btn.bind("<Enter>", lambda e: self.min_btn.config(fg=FG))
+        self.min_btn.bind("<Leave>", lambda e: self.min_btn.config(fg=DIM))
 
         self.grip = tk.Label(self, text="◢", bg=BG, fg="#666", cursor="size_nw_se",
                              font=(UI_FONT, 9))
@@ -575,6 +626,22 @@ class App(tk.Tk):
             self.withdraw()
             self.cfg["hidden"] = True
             save_config(self.cfg)
+
+    def minimise(self):
+        if self.tray:
+            self.toggle_widget()  # hidden; a click on the tray icon shows it again
+            return
+        # no tray icon: to the taskbar. A borderless window can't minimise, so it gets
+        # its frame back until it is restored.
+        self.overrideredirect(False)
+        self.iconify()
+        self.bind("<Map>", self._restored)
+
+    def _restored(self, e):
+        if e.widget is self:
+            self.unbind("<Map>")
+            self.overrideredirect(True)
+            self.attributes("-topmost", True)
 
     def update_tray(self, trip):
         """Between trips: the app icon. During a trip: minutes to the next departure,
@@ -676,7 +743,7 @@ class App(tk.Tk):
         cv.config(width=x + 1, height=h + 1)
 
     def bind_mouse(self, w):
-        if w is getattr(self, "grip", None):
+        if w in (getattr(self, "grip", None), getattr(self, "min_btn", None)):
             return
         w.bind("<Button-1>", self._drag_start)
         w.bind("<B1-Motion>", self._drag)
@@ -861,7 +928,7 @@ class App(tk.Tk):
             self.fetching = True
             self.last_try = datetime.now()
             t = copy.deepcopy(source)
-            limit = 60 if t["mode"] == "board" else 16
+            limit = 100 if t["mode"] == "board" else 16
             if trip:
                 # the API searches by *scheduled* time: one query from 30 min ago catches
                 # very late vehicles (scheduled long ago, not yet gone); a second one from
@@ -1180,154 +1247,262 @@ class StopEntry(ttk.Entry):
 
 
 # ============================================================== settings
+def days_text(days):
+    days = sorted(set(days))
+    if not days:
+        return "no days"
+    if days == list(range(7)):
+        return "every day"
+    if days == list(range(5)):
+        return "Mon–Fri"
+    if days == [5, 6]:
+        return "Sat–Sun"
+    return ", ".join(DAYS[d] for d in days)
+
+
+def line_sort(line):
+    """Natural order: S2 before S12, Bus 31 before Bus 302."""
+    m = re.match(r"(\D*)(\d*)(.*)", line)
+    return (m.group(1), int(m.group(2) or 0), m.group(3))
+
+
+MODE_TITLES = [("train", "Trains"), ("tram", "Trams"), ("bus", "Buses"), ("ship", "Boats"),
+               ("cableway", "Cable cars & funiculars")]
+
+
+class ScrollList(ttk.Frame):
+    """A fixed-height list that scrolls, for long lists of options."""
+
+    def __init__(self, master, height=250):
+        super().__init__(master)
+        bg = ttk.Style().lookup("TFrame", "background") or "SystemButtonFace"
+        self.canvas = tk.Canvas(self, height=height, highlightthickness=0, bg=bg)
+        bar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
+        self.inner = ttk.Frame(self.canvas)
+        self.inner.bind("<Configure>", lambda e: self.canvas.configure(
+            scrollregion=self.canvas.bbox("all")))
+        self.item = self.canvas.create_window((0, 0), window=self.inner, anchor="nw")
+        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(self.item,
+                                                                            width=e.width))
+        self.canvas.configure(yscrollcommand=bar.set)
+        self.canvas.pack(side="left", fill="both", expand=True)
+        bar.pack(side="right", fill="y")
+        self.bind_all("<MouseWheel>", self._wheel, add="+")
+        self.bind("<Destroy>", lambda e: e.widget is self and self.unbind_all("<MouseWheel>"))
+
+    def _wheel(self, e):
+        """Scroll when the pointer is anywhere over the list (also over its checkboxes)."""
+        try:
+            w = self.winfo_containing(e.x_root, e.y_root)
+        except (KeyError, tk.TclError):
+            return
+        while w is not None and w is not self:
+            w = w.master
+        if w is self:
+            self.canvas.yview_scroll(int(-e.delta / 120) or (-1 if e.delta > 0 else 1), "units")
+
+    def clear(self):
+        for w in self.inner.winfo_children():
+            w.destroy()
+        self.canvas.yview_moveto(0)
+
+
 class Settings(tk.Toplevel):
+    """Trips & routes. Left: the trips, each with a one-line summary. Right, top to
+    bottom: where (stops), when (days and time, said in a sentence), what to watch (a
+    scrolling list, searched by itself once the stops are filled in), fine-tuning."""
+
     def __init__(self, app):
         super().__init__(app)
         self.app = app
         self.cfg = copy.deepcopy(app.cfg)
         self.cur = None
-        self.route_vars = {}
+        self.tick_vars = {}     # tick key -> BooleanVar
+        self.line_dirs = {}     # stop board: line key -> its direction keys
+        self.results = None     # (trip index, mode, start, end, departures) of the last search
+        self._search_job = None
+        self._loading = False
         self.title(f"{APP_NAME} – trips & routes")
         self.attributes("-topmost", True)
         self.after(800, lambda: self.attributes("-topmost", False))
         pad = dict(padx=6, pady=3)
 
+        # ---- left: the trips
         left = ttk.Frame(self, padding=8)
         left.grid(row=0, column=0, sticky="ns")
-        ttk.Label(left, text="Trips").pack(anchor="w")
-        self.lb = tk.Listbox(left, width=20, height=14, exportselection=False)
-        self.lb.pack(fill="y", expand=True)
+        ttk.Label(left, text="Your trips", font=(UI_FONT, 10, "bold")).pack(anchor="w")
+        self.lb = tk.Listbox(left, width=44, height=12, exportselection=False,
+                             font=(UI_FONT, 9), activestyle="none")
+        self.lb.pack(fill="y", expand=True, pady=(4, 0))
         self.lb.bind("<<ListboxSelect>>", self.on_select)
         b = ttk.Frame(left)
         b.pack(fill="x", pady=(6, 0))
-        ttk.Button(b, text="Add", width=8, command=self.add).pack(side="left")
+        self.add_btn = ttk.Button(b, text="Add…", width=8, command=self.add_menu)
+        self.add_btn.pack(side="left")
         ttk.Button(b, text="Remove", width=8, command=self.remove).pack(side="left", padx=4)
+        ttk.Label(left, text="Between trips, Pünktli lists the next one\nto start.",
+                  foreground="#666", justify="left").pack(anchor="w", pady=(8, 0))
 
-        form = ttk.Frame(self, padding=8)
+        # ---- right: one trip
+        form = ttk.Frame(self, padding=(4, 8, 8, 8))
         form.grid(row=0, column=1, sticky="nsew")
+        self.columnconfigure(1, weight=1)
         self.vars = {k: tk.StringVar() for k in
-                     ("name", "from", "to", "time", "before", "after", "walk", "buffer")}
+                     ("name", "from", "to", "time", "before", "after", "walk", "buffer",
+                      "filter")}
         self.mode = tk.StringVar(value="route")
-
-        r = 0
-        ttk.Label(form, text="Trip name").grid(row=r, column=0, sticky="w", **pad)
-        ttk.Entry(form, textvariable=self.vars["name"], width=30).grid(
-            row=r, column=1, sticky="w", **pad)
-        r += 1
-        ttk.Label(form, text="Show").grid(row=r, column=0, sticky="w", **pad)
-        mf = ttk.Frame(form)
-        mf.grid(row=r, column=1, sticky="w", **pad)
-        ttk.Radiobutton(mf, text="Routes from A to B", value="route", variable=self.mode,
-                        command=self.mode_changed).pack(side="left")
-        ttk.Radiobutton(mf, text="Departures at stop(s)", value="board", variable=self.mode,
-                        command=self.mode_changed).pack(side="left", padx=(12, 0))
-        r += 1
-        self.from_label = ttk.Label(form)
-        self.from_label.grid(row=r, column=0, sticky="w", **pad)
-        self.from_entry = StopEntry(form, app.stops, self.vars["from"], width=44)
-        self.from_entry.grid(row=r, column=1, sticky="w", **pad)
-        r += 1
-        self.to_label = ttk.Label(form, text="To")
-        self.to_label.grid(row=r, column=0, sticky="w", **pad)
-        self.to_entry = StopEntry(form, app.stops, self.vars["to"], width=44)
-        self.to_entry.grid(row=r, column=1, sticky="w", **pad)
-        self.swap_btn = ttk.Button(form, text="⇅ Swap", width=8, command=self.swap)
-        self.swap_btn.grid(row=r - 1, column=2, rowspan=2, sticky="w", padx=(0, 6))
-        r += 1
-        for k, label in (("time", "I want to leave at (HH:MM)"),
-                         ("before", "Update live from … min before"),
-                         ("after", "Keep live … min after"),
-                         ("walk", "Walk to the stop (min)"),
-                         ("buffer", "Orange warning … min before I must go")):
-            ttk.Label(form, text=label).grid(row=r, column=0, sticky="w", **pad)
-            ttk.Entry(form, textvariable=self.vars[k], width=8).grid(
-                row=r, column=1, sticky="w", **pad)
-            r += 1
-        dayf = ttk.Frame(form)
-        dayf.grid(row=r, column=0, columnspan=2, sticky="w", **pad)
-        ttk.Label(dayf, text="Days: ").pack(side="left")
-        self.dayvars = [tk.BooleanVar() for _ in DAYS]
-        for d, v in zip(DAYS, self.dayvars):
-            ttk.Checkbutton(dayf, text=d, variable=v).pack(side="left")
-        r += 1
         self.direct = tk.BooleanVar()
-        self.direct_box = ttk.Checkbutton(form, text="Direct connections only (no change)",
+        self.dayvars = [tk.BooleanVar() for _ in DAYS]
+
+        top = ttk.Frame(form)
+        top.pack(fill="x")
+        ttk.Label(top, text="Name").pack(side="left", padx=(6, 6))
+        ttk.Entry(top, textvariable=self.vars["name"], width=28).pack(side="left")
+
+        where = ttk.LabelFrame(form, text=" 1  Where ", padding=6)
+        where.pack(fill="x", pady=(8, 0))
+        kind = ttk.Frame(where)
+        kind.grid(row=0, column=0, columnspan=3, sticky="w")
+        ttk.Radiobutton(kind, text="Route from A to B", value="route", variable=self.mode,
+                        command=self.mode_changed).pack(side="left")
+        ttk.Radiobutton(kind, text="Lines at a stop", value="board", variable=self.mode,
+                        command=self.mode_changed).pack(side="left", padx=(14, 0))
+        self.from_label = ttk.Label(where)
+        self.from_label.grid(row=1, column=0, sticky="w", **pad)
+        self.from_entry = StopEntry(where, app.stops, self.vars["from"], width=46)
+        self.from_entry.grid(row=1, column=1, sticky="w", **pad)
+        self.to_label = ttk.Label(where, text="To")
+        self.to_label.grid(row=2, column=0, sticky="w", **pad)
+        self.to_entry = StopEntry(where, app.stops, self.vars["to"], width=46)
+        self.to_entry.grid(row=2, column=1, sticky="w", **pad)
+        self.swap_btn = ttk.Button(where, text="⇅ Swap", width=8, command=self.swap)
+        self.swap_btn.grid(row=1, column=2, rowspan=2, sticky="w", padx=(0, 4))
+        self.where_hint = ttk.Label(where, foreground="#666")
+        self.where_hint.grid(row=3, column=1, columnspan=2, sticky="w", padx=6)
+
+        when = ttk.LabelFrame(form, text=" 2  When ", padding=6)
+        when.pack(fill="x", pady=(8, 0))
+        row = ttk.Frame(when)
+        row.pack(fill="x")
+        ttk.Label(row, text="On").pack(side="left", padx=(6, 4))
+        for d, v in zip(DAYS, self.dayvars):
+            ttk.Checkbutton(row, text=d, variable=v, command=self.fields_changed).pack(
+                side="left")
+        ttk.Label(row, text="   leaving at").pack(side="left")
+        ttk.Entry(row, textvariable=self.vars["time"], width=6).pack(side="left", padx=4)
+        ttk.Label(row, text="(HH:MM)", foreground="#666").pack(side="left")
+        self.when_text = ttk.Label(when, foreground="#444", wraplength=560, justify="left")
+        self.when_text.pack(anchor="w", padx=6, pady=(6, 0))
+
+        watch = ttk.LabelFrame(form, text=" 3  What to watch ", padding=6)
+        watch.pack(fill="both", expand=True, pady=(8, 0))
+        bar = ttk.Frame(watch)
+        bar.pack(fill="x")
+        ttk.Label(bar, text="Filter").pack(side="left", padx=(6, 4))
+        ttk.Entry(bar, textvariable=self.vars["filter"], width=16).pack(side="left")
+        self.direct_box = ttk.Checkbutton(bar, text="Direct connections only",
                                           variable=self.direct, command=self.direct_changed)
-        self.direct_box.grid(row=r, column=0, columnspan=2, sticky="w", **pad)
-        r += 1
-        self.find_btn = ttk.Button(form, text="Find options", command=self.find)
-        self.find_btn.grid(row=r, column=0, sticky="w", **pad)
-        self.info = ttk.Label(form, text="", foreground="#666")
-        self.info.grid(row=r, column=1, sticky="w", **pad)
-        r += 1
-        self.watch_label = ttk.Label(form, font=(UI_FONT, 9, "bold"))
-        self.watch_label.grid(row=r, column=0, columnspan=2, sticky="w", padx=6, pady=(10, 3))
-        r += 1
-        self.routes = ttk.Frame(form)
-        self.routes.grid(row=r, column=0, columnspan=2, sticky="nsew", **pad)
+        self.direct_box.pack(side="left", padx=(14, 0))
+        ttk.Button(bar, text="Search again", command=self.find).pack(side="right")
+        self.info = ttk.Label(watch, foreground="#444", wraplength=560, justify="left")
+        self.info.pack(anchor="w", padx=6, pady=(6, 4))
+        self.list = ScrollList(watch, height=230)
+        self.list.pack(fill="both", expand=True)
+
+        fine = ttk.LabelFrame(form, text=" Fine-tuning ", padding=6)
+        fine.pack(fill="x", pady=(8, 0))
+        for i, (k, label) in enumerate((("before", "Go live … min before"),
+                                        ("after", "Stay live … min after"),
+                                        ("walk", "Walk to the stop (min)"),
+                                        ("buffer", "Orange … min before I must go"))):
+            ttk.Label(fine, text=label).grid(row=i // 2, column=(i % 2) * 2, sticky="w", **pad)
+            ttk.Entry(fine, textvariable=self.vars[k], width=5).grid(
+                row=i // 2, column=(i % 2) * 2 + 1, sticky="w", padx=(0, 18), pady=3)
 
         bottom = ttk.Frame(self, padding=8)
         bottom.grid(row=1, column=0, columnspan=2, sticky="e")
         ttk.Button(bottom, text="Cancel", command=self.destroy).pack(side="right")
         ttk.Button(bottom, text="Save", command=self.save).pack(side="right", padx=6)
 
+        for k in ("time", "before", "after"):
+            self.vars[k].trace_add("write", lambda *a: self.fields_changed())
+        for k in ("from", "to"):
+            self.vars[k].trace_add("write", lambda *a: self.stops_changed())
+        self.vars["filter"].trace_add("write", lambda *a: self.render_results())
+
         self.refresh_list()
         if self.cfg["trips"]:
             self.select(0)
         else:
-            self.add()
+            self.add("route")
 
-    # ---- mode-dependent labels
-    def apply_mode_labels(self):
-        board = self.mode.get() == "board"
-        self.from_label.config(text="Stop(s), separate with ;" if board else "From")
-        self.from_entry.multi = board
-        self.to_entry.state(["disabled"] if board else ["!disabled"])
-        self.swap_btn.state(["disabled"] if board else ["!disabled"])
-        self.direct_box.state(["disabled"] if board else ["!disabled"])
-        self.watch_label.config(
-            text=("Tick the lines to watch (nothing ticked = every line):" if board else
-                  "Tick the options to watch, by first vehicle (nothing ticked = all):"))
+    # ---- the trip list
+    def summary(self, t):
+        board = t["mode"] == "board"
+        where = ("; ".join(short(s) for s in t["stops"]) if board else
+                 f"{short(t['from'])} → {short(t['to'])}") or "no stops yet"
+        n = len(t.get("watch") or [])
+        what = f"{n} ticked" if n else ("all lines" if board else "all options")
+        warn = "  ⚠ never shows" if not t["days"] else ""
+        return f"{t['name']} · {days_text(t['days'])} {t['time']} · {what}{warn}", where
 
-    def swap(self):
-        """Origin <-> destination, e.g. turn the morning trip into the evening one."""
-        a, b = self.vars["from"].get(), self.vars["to"].get()
-        self.vars["from"].set(b)
-        self.vars["to"].set(a)
-        # ticked options belong to the old origin, so they no longer apply
-        self.route_vars = {}
-        if self.cur is not None:
-            self.cfg["trips"][self.cur]["watch"] = []
-        self.show_options(None)
-        self.info.config(text="swapped – press “Find options”")
-
-    def direct_changed(self):
-        if self.cur is not None and self.routes.winfo_children():
-            self.find()  # list the options again, with or without changes
-
-    def mode_changed(self):
-        self.route_vars = {}
-        if self.cur is not None:
-            self.cfg["trips"][self.cur]["watch"] = []
-        self.commit()
-        self.load_trip_fields()
-
-    # ---- trip list
     def refresh_list(self):
         self.lb.delete(0, "end")
         for t in self.cfg["trips"]:
-            self.lb.insert("end", t["name"])
+            line, where = self.summary(t)
+            self.lb.insert("end", line)
+            self.lb.insert("end", "     " + where)
+        for i, t in enumerate(self.cfg["trips"]):
+            self.lb.itemconfig(2 * i + 1, foreground="#777", selectforeground="#ddd")
+            if not t["days"]:
+                self.lb.itemconfig(2 * i, foreground="#B00000")
+        if self.cur is not None:
+            self.lb.selection_set(2 * self.cur)
+
+    def on_select(self, _):
+        sel = self.lb.curselection()
+        if not sel or sel[0] // 2 == self.cur:
+            if self.cur is not None:  # keep the highlight on the trip's first line
+                self.lb.selection_clear(0, "end")
+                self.lb.selection_set(2 * self.cur)
+            return
+        self.commit()
+        self.select(sel[0] // 2)
 
     def select(self, i):
         self.cur = i
-        self.lb.selection_clear(0, "end")
-        self.lb.selection_set(i)
+        self.refresh_list()
         self.mode.set(self.cfg["trips"][i]["mode"])
         self.load_trip_fields()
 
+    def add_menu(self):
+        m = tk.Menu(self, tearoff=0)
+        m.add_command(label="Route from A to B…", command=lambda: self.add("route"))
+        m.add_command(label="Lines at a stop…", command=lambda: self.add("board"))
+        m.tk_popup(self.add_btn.winfo_rootx(),
+                   self.add_btn.winfo_rooty() + self.add_btn.winfo_height())
+
+    def add(self, mode):
+        self.commit()
+        name = "New route" if mode == "route" else "New stop"
+        self.cfg["trips"].append(dict(copy.deepcopy(NEW_TRIP), name=name, mode=mode))
+        self.select(len(self.cfg["trips"]) - 1)
+
+    def remove(self):
+        if self.cur is None:
+            return
+        del self.cfg["trips"][self.cur]
+        self.cur = None
+        if self.cfg["trips"]:
+            self.select(0)
+        else:
+            self.add("route")
+
+    # ---- the form
     def load_trip_fields(self):
         t = self.cfg["trips"][self.cur]
         board = t["mode"] == "board"
+        self._loading = True
         self.vars["name"].set(t["name"])
         self.vars["from"].set("; ".join(t["stops"]) if board else t["from"])
         self.vars["to"].set(t["to"])
@@ -1336,52 +1511,105 @@ class Settings(tk.Toplevel):
         for d, var in enumerate(self.dayvars):
             var.set(d in t["days"])
         self.direct.set(bool(t.get("direct")))
-        self.info.config(text="")
+        self.vars["filter"].set("")
+        self._loading = False
         self.apply_mode_labels()
-        self.show_options(None)
+        self.results = None
+        self.show_saved()
+        self.fields_changed()
+        if trip_ready(t):
+            self.find()
 
-    def on_select(self, _):
-        sel = self.lb.curselection()
-        if not sel or sel[0] == self.cur:
+    def apply_mode_labels(self):
+        board = self.mode.get() == "board"
+        self.from_label.config(text="Stop" if board else "From")
+        self.from_entry.multi = board
+        self.where_hint.config(text="Several stops: separate them with ;" if board else "")
+        for w in (self.to_label, self.to_entry):
+            w.grid() if not board else w.grid_remove()
+        self.swap_btn.state(["disabled"] if board else ["!disabled"])
+        self.direct_box.state(["disabled"] if board else ["!disabled"])
+
+    def form_trip(self):
+        """The trip as the form shows it now (not saved yet)."""
+        t = dict(self.cfg["trips"][self.cur])
+        t["days"] = [i for i, v in enumerate(self.dayvars) if v.get()]
+        for k in ("time", "before", "after"):
+            t[k] = self.vars[k].get().strip()
+        return t
+
+    def fields_changed(self):
+        """Say in words when the trip is live."""
+        if self._loading or self.cur is None:
             return
-        self.commit()
-        self.refresh_list()
-        self.select(sel[0])
-
-    def add(self):
-        self.commit()
-        self.cfg["trips"].append(copy.deepcopy(NEW_TRIP))
-        self.refresh_list()
-        self.select(len(self.cfg["trips"]) - 1)
-
-    def remove(self):
-        if self.cur is None:
+        t = self.form_trip()
+        try:
+            t["before"], t["after"] = int(t["before"]), int(t["after"])
+            start, _, end = trip_window(t, datetime.now().date())
+        except (ValueError, KeyError):
+            self.when_text.config(text="Leaving time: write it as 07:30.", foreground="#B00000")
             return
-        del self.cfg["trips"][self.cur]
-        self.cur = None
-        self.refresh_list()
-        if self.cfg["trips"]:
-            self.select(0)
-        else:
-            self.add()
+        if not t["days"]:
+            self.when_text.config(text="No days ticked: this trip never shows.",
+                                  foreground="#B00000")
+            return
+        self.when_text.config(
+            foreground="#444",
+            text=f"Live {days_text(t['days'])} {start:%H:%M}–{end:%H:%M}: departures update "
+                 f"every minute. Before that, while it is the next trip, they are listed "
+                 f"ahead and checked every 5 minutes.")
+        self.schedule_search()
+
+    def stops_changed(self):
+        if not self._loading:
+            self.schedule_search()
+
+    def schedule_search(self, delay=900):
+        """Search by itself once the stops are filled in (after typing stops for a bit)."""
+        if self._search_job:
+            self.after_cancel(self._search_job)
+        self._search_job = self.after(delay, self._auto_search)
+
+    def _auto_search(self):
+        self._search_job = None
+        if self.cur is None or not self.winfo_exists():
+            return
+        t = self.cfg["trips"][self.cur]
+        text = self.vars["from"].get().strip()
+        ready = bool(text) and (self.mode.get() == "board" or self.vars["to"].get().strip())
+        key = (self.mode.get(), text, self.vars["to"].get().strip(), self.vars["time"].get(),
+               tuple(v.get() for v in self.dayvars), self.vars["before"].get(),
+               self.vars["after"].get())
+        if ready and key != getattr(self, "_searched", None) and t is not None:
+            self.find()
+
+    def swap(self):
+        """Origin <-> destination, e.g. turn the morning trip into the evening one."""
+        a, b = self.vars["from"].get(), self.vars["to"].get()
+        self.vars["from"].set(b)
+        self.vars["to"].set(a)
+
+    def direct_changed(self):
+        self.render_results()
+
+    def mode_changed(self):
+        self.commit()
+        self.load_trip_fields()
 
     def commit(self):
         if self.cur is None:
             return
         t = self.cfg["trips"][self.cur]
         t["name"] = self.vars["name"].get().strip() or "Trip"
+        old_mode = t["mode"]
         t["mode"] = self.mode.get()
         text = self.vars["from"].get()
-        before = (t["mode"], t["from"], t["to"], list(t["stops"]))
+        before = (old_mode, t["from"], t["to"], list(t["stops"]))
         if t["mode"] == "board":
             t["stops"] = [s.strip() for s in text.split(";") if s.strip()]
         else:
             t["from"] = text.split(";")[0].strip()
             t["to"] = self.vars["to"].get().strip()
-        if (t["mode"], t["from"], t["to"], t["stops"]) != before:
-            # ticked options belong to the old stops: they would hide everything now
-            self.route_vars = {}
-        t["direct"] = bool(self.direct.get()) and t["mode"] == "route"
         t["time"] = self.vars["time"].get().strip()
         for k in ("before", "after", "walk", "buffer"):
             try:
@@ -1389,40 +1617,36 @@ class Settings(tk.Toplevel):
             except ValueError:
                 pass
         t["days"] = [i for i, v in enumerate(self.dayvars) if v.get()]
-        t["watch"] = [s for s, v in self.route_vars.items() if v.get()]
+        t["direct"] = bool(self.direct.get()) and t["mode"] == "route"
+        if (t["mode"], t["from"], t["to"], t["stops"]) != before:
+            # ticks belong to the old stops: they would hide everything now
+            t["watch"], self.tick_vars, self.line_dirs = [], {}, {}
+            return
+        t["watch"] = self.ticked()
 
-    # ---- options (routes or lines) to tick
-    def show_options(self, groups):
-        for w in self.routes.winfo_children():
-            w.destroy()
-        watched = list(self.cfg["trips"][self.cur]["watch"]) if self.cur is not None else []
-        entries = []
-        for g in groups or []:
-            times = ", ".join(g["times"][:8]) + (" …" if len(g["times"]) > 8 else "")
-            if self.mode.get() == "board":
-                text = f"{g['sig']}    (from {g['start']})\nleaves {times}"
-            else:
-                lo, hi = min(g["mins"]), max(g["mins"])
-                dur = f"{lo} min" if lo == hi else f"{lo}–{hi} min"
-                ways = "\n".join("   " + ("direct" if "|" not in p else
-                                          "then " + sig_text(p.split(" | ", 1)[1]))
-                                 for p in g["paths"])
-                text = (f"{g['sig'].replace(': ', ' from ')}    journey {dur}\n"
-                        f"{ways}\nleaves {times}")
-            entries.append((g["sig"], text))
-        found = {g["sig"] for g in groups or []}
-        for s in watched:
-            if s not in found:
-                entries.append((s, s.replace(": ", " from ") +
-                                ("  (not seen in this search)" if groups else "")))
-        self.route_vars = {}
-        for s, text in entries:
-            v = tk.BooleanVar(value=s in watched)
-            self.route_vars[s] = v
-            ttk.Checkbutton(self.routes, text=text, variable=v).pack(anchor="w", pady=4)
-        if not entries:
-            ttk.Label(self.routes, text="Press “Find options” to see what runs at that time.",
-                      foreground="#666").pack(anchor="w")
+    def ticked(self):
+        """The ticks to save. At a stop: a line with no direction ticked means every
+        direction; with some ticked, just those."""
+        done, watch = set(), []
+        for lk, dirs in self.line_dirs.items():
+            done.update([lk, *dirs])
+            if self.tick_vars[lk].get():
+                picked = [d for d in dirs if self.tick_vars[d].get()]
+                watch += picked or [lk]
+        watch += [k for k, v in self.tick_vars.items() if k not in done and v.get()]
+        return watch
+
+    # ---- what to watch
+    def show_saved(self):
+        """Before (or without) a search: the saved ticks, so they are kept."""
+        self.list.clear()
+        self.tick_vars, self.line_dirs = {}, {}
+        for k in self.cfg["trips"][self.cur]["watch"]:
+            self.tick_vars[k] = v = tk.BooleanVar(value=True)
+            ttk.Checkbutton(self.list.inner, text=k.replace(": ", " from "), variable=v).pack(
+                anchor="w", pady=2)
+        if not self.cfg["trips"][self.cur]["watch"]:
+            self.info.config(text="Fill in the stops: the options are searched by themselves.")
 
     def find(self):
         if self.cur is None:
@@ -1432,44 +1656,162 @@ class Settings(tk.Toplevel):
         try:
             parse_hhmm(t["time"])
         except ValueError:
-            self.info.config(text="time must look like 07:30")
+            self.info.config(text="Write the leaving time as 07:30 to see what runs then.")
             return
         if not trip_ready(t):
-            self.info.config(text="fill in the stop(s) first")
+            self.info.config(text="Fill in the stops: the options are searched by themselves.")
             return
+        self._searched = (t["mode"], self.vars["from"].get().strip(),
+                          self.vars["to"].get().strip(), self.vars["time"].get(),
+                          tuple(v.get() for v in self.dayvars), self.vars["before"].get(),
+                          self.vars["after"].get())
         today = datetime.now().date()
         day = next((today + timedelta(days=d) for d in range(7)
                     if not t["days"] or (today + timedelta(days=d)).weekday() in t["days"]), today)
         start, target, end = trip_window(t, day)
-        self.info.config(text="searching…")
+        self.info.config(text="Searching…")
         cur, mode = self.cur, t["mode"]
-        times = [start, target] if mode == "route" else [start]
-        self.app.run_bg(lambda: fetch_trip(t, times, 16 if mode == "route" else 60),
+        if mode == "route":
+            times, limit = [start, target], 16
+        else:  # a long board from the start of the window, so rare lines turn up too
+            times, limit = [start], 300
+        self.app.run_bg(lambda: fetch_trip(t, times, limit, filtered=False),
                         lambda res, err: self.found(cur, mode, day, start, end, res, err))
 
     def found(self, cur, mode, day, start, end, res, err):
         if not self.winfo_exists() or cur != self.cur or mode != self.mode.get():
             return
         if err:
-            self.info.config(text=f"error: {err}")
+            busy = "429" in str(err)
+            self.info.config(text="The timetable service is busy (too many requests). Press "
+                                  "“Search again” in a minute." if busy else
+                                  f"Could not search: {err}")
             return
+        self.commit()  # keep what was ticked while searching
+        self.results = (cur, mode, day, start, end, res)
+        self.render_results()
+
+    def render_results(self):
+        if self.cur is None or not self.results or self.results[0] != self.cur:
+            return
+        self.cfg["trips"][self.cur]["watch"] = self.ticked() if self.tick_vars else \
+            self.cfg["trips"][self.cur]["watch"]
+        _, mode, day, start, end, res = self.results
+        (self.render_route if mode == "route" else self.render_board)(day, start, end, res)
+
+    def _filter_ok(self, *texts):
+        f = norm(self.vars["filter"].get().strip())
+        return not f or any(f in norm(x) for x in texts)
+
+    def _leftovers(self, watched, found):
+        missing = [k for k in watched if k not in found]
+        if missing:
+            ttk.Label(self.list.inner, text="Ticked earlier, not seen in this search:",
+                      foreground="#666").pack(anchor="w", pady=(10, 2))
+        for k in missing:
+            self.tick_vars[k] = v = tk.BooleanVar(value=True)
+            ttk.Checkbutton(self.list.inner, text=k.replace(": ", " from "), variable=v).pack(
+                anchor="w", padx=12, pady=2)
+
+    def render_route(self, day, start, end, res):
+        watched = list(self.cfg["trips"][self.cur]["watch"])
         in_window = [c for c in res if start <= c["planned"] <= end] or res
-        if mode == "route" and self.direct.get():
+        if self.direct.get():
             in_window = [c for c in in_window if c["transfers"] == 0]
-        in_window = drop_detours(in_window)
         groups = {}
-        for c in in_window:
+        for c in drop_detours(in_window):
             g = groups.setdefault(c["sig"], dict(c, times=[], mins=[], paths=[]))
             g["times"].append(f"{c['planned']:%H:%M}")
             if c["minutes"] is not None:
                 g["mins"].append(c["minutes"])
             if c["path"] and c["path"] not in g["paths"]:
                 g["paths"].append(c["path"])
-        for g in groups.values():
-            g["mins"] = g["mins"] or [0]
-        self.info.config(text=f"{day:%a %d %b}, {start:%H:%M}–{end:%H:%M}: "
-                              f"{len(groups)} option(s)")
-        self.show_options(sorted(groups.values(), key=lambda g: g["planned"]))
+        self.list.clear()
+        self.tick_vars, self.line_dirs = {}, {}
+        shown = 0
+        for g in sorted(groups.values(), key=lambda g: g["planned"]):
+            visible = self._filter_ok(g["sig"], *g["paths"])  # the filter only hides
+            shown += visible
+            mins = g["mins"] or [0]
+            dur = f"{min(mins)} min" if min(mins) == max(mins) else f"{min(mins)}–{max(mins)} min"
+            ways = "\n".join("   " + ("direct" if "|" not in p else
+                                      "then " + sig_text(p.split(" | ", 1)[1]))
+                             for p in g["paths"])
+            times = ", ".join(g["times"][:8]) + (" …" if len(g["times"]) > 8 else "")
+            self.tick_vars[g["sig"]] = v = tk.BooleanVar(value=g["sig"] in watched)
+            cb = ttk.Checkbutton(self.list.inner, variable=v,
+                                 text=f"{g['sig'].replace(': ', ' from ')}    journey {dur}\n"
+                                      f"{ways}\nleaves {times}")
+            if visible:
+                cb.pack(anchor="w", pady=4)
+        self._leftovers(watched, set(groups))
+        n, k = len(groups), len([s for s in watched if s in groups])
+        what = (f"Nothing ticked, so all {n} options are shown. Tick some to show only those."
+                if not watched else f"Showing the {len(watched)} ticked option(s)"
+                + (f" ({k} of the {n} found here)." if n else "."))
+        self.info.config(text=f"{day:%a %d %b} {start:%H:%M}–{end:%H:%M}: {n} option(s) by the "
+                              f"first vehicle you board. {what}"
+                              + (f"  Filter: {shown} shown." if self.vars['filter'].get() else ""))
+
+    def render_board(self, day, start, end, res):
+        watched = list(self.cfg["trips"][self.cur]["watch"])
+        old = {k for k in watched if " | " not in k}  # 0.2.0 ticks: "Bus 31 → Hegibach"
+        stops = {}
+        for c in res:
+            dirs = stops.setdefault(c["start"], {}).setdefault(c["lines"], {})
+            dirs.setdefault(c["dest"], []).append(f"{c['planned']:%H:%M}")
+        self.list.clear()
+        self.tick_vars, self.line_dirs = {}, {}
+        found, n_lines = set(), 0
+        for stop, lines in stops.items():
+            ttk.Label(self.list.inner, text=f"At {stop}", font=(UI_FONT, 10, "bold")).pack(
+                anchor="w", pady=(6, 0))
+            for mode, title in MODE_TITLES:
+                names = sorted((ln for ln in lines if line_mode(ln) == mode), key=line_sort)
+                if not names:
+                    continue
+                visible = [ln for ln in names if self._filter_ok(ln, *lines[ln])]
+                if visible:
+                    ttk.Label(self.list.inner, text=title, foreground="#666").pack(
+                        anchor="w", padx=8, pady=(4, 0))
+                for ln in names:  # every line keeps its tick; the filter only hides rows
+                    n_lines += ln in visible
+                    self._line_row(stop, ln, lines[ln], watched, old, found, ln in visible)
+        self._leftovers([k for k in watched if k not in found], found)
+        total = sum(len(v) for v in stops.values())
+        span = (f"{res[0]['planned']:%H:%M}–{res[-1]['planned']:%H:%M}" if res else "")
+        if not watched:
+            what = f"Nothing ticked, so all {total} lines are shown. Tick the ones you want."
+        else:
+            what = f"Showing only the ticked lines ({len(watched)} ticked)."
+        self.info.config(text=f"{day:%a %d %b}, {span}: {total} line(s). {what} A ticked "
+                              f"line shows its directions: tick one to narrow it down.")
+
+    def _line_row(self, stop, ln, dirs, watched, old, found, visible=True):
+        lk = line_key(stop, ln)
+        dir_keys = {d: line_key(stop, ln, d) for d in dirs}
+        old_hit = [d for d in dirs if f"{ln} → {d}" in old]
+        on = lk in watched or any(dir_keys[d] in watched for d in dirs) or bool(old_hit)
+        found.update([lk, *dir_keys.values(), *(f"{ln} → {d}" for d in old_hit)])
+        row = ttk.Frame(self.list.inner)
+        if visible:
+            row.pack(fill="x", anchor="w", padx=14)
+        self.tick_vars[lk] = v = tk.BooleanVar(value=on)
+        times = sorted(t for ts in dirs.values() for t in ts)
+        sub = ttk.Frame(row)
+
+        def toggle():
+            sub.pack(anchor="w", padx=24) if v.get() else sub.pack_forget()
+        ttk.Checkbutton(row, variable=v, command=toggle,
+                        text=f"{ln}    {', '.join(times[:6])}{' …' if len(times) > 6 else ''}"
+                        ).pack(anchor="w")
+        for d in sorted(dirs):
+            k = dir_keys[d]
+            self.tick_vars[k] = dv = tk.BooleanVar(value=k in watched or d in old_hit)
+            ttk.Checkbutton(sub, variable=dv, text=f"→ {short(d)}   ({len(dirs[d])}×)").pack(
+                anchor="w")
+        self.line_dirs[lk] = list(dir_keys.values())
+        toggle()
 
     def save(self):
         self.commit()
@@ -1484,6 +1826,11 @@ class Settings(tk.Toplevel):
                 messagebox.showerror(APP_NAME,
                                      f"“{t['name']}”: fill in the stop(s)", parent=self)
                 return
+        never = [t["name"] for t in self.cfg["trips"] if not t["days"]]
+        if never and not messagebox.askyesno(
+                APP_NAME, "No days are ticked for: " + ", ".join(f"“{n}”" for n in never) +
+                ". These never show.\n\nSave anyway?", parent=self):
+            return
         self.app.apply_config(self.cfg)
         self.destroy()
 
