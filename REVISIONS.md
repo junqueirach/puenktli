@@ -3,8 +3,8 @@
 Planned changes, collected between releases. Read this file at the start of a revision,
 tick items off as they ship, and move finished ones to the release notes.
 
-Current release: **v0.2.0** (published 2026-12-09).
-Next: **v0.3.1** (decided 2026-12-10). It holds everything below, items 1–6.
+Current release: **v0.3.1** (published 2026-12-10; VirusTotal 0 of 56). Before:
+v0.2.0 (2026-12-09). 0.3.1 holds everything below, items 1–6.
 0.3.0 was built as a draft but never published. The user chose to skip it and
 release 0.3.1, so users update once, to the newest code. The draft and the `v0.3.0`
 tag were deleted. The 0.3.0 checklist below is kept as a record.
@@ -15,8 +15,8 @@ Linux and the draft step passed.
 - `Puenktli.exe` SHA-256 `b4494471b54e8636eccc8a8c29214f887f56a165623c10b317d098fb57e16e77`
 - `Puenktli-0.3.1-linux-x64.tar.gz` SHA-256 `5e416cd2e641cdd627a25017b8589240d46eee0cb5ad477ad777f9c35cf2a84e`
 - A copy, checked against these, is on the user's PC in `dist/release/` (zip and unzipped).
-- Release notes have the "New" list. Left for the user: the VirusTotal score of this
-  exe, then Publish.
+- Release notes have the "New" list and the VirusTotal score (0 of 56, scanned by the
+  user). Published on 2026-12-10, as the latest release.
 
 ## Release checklist for 0.3.0 (prepared 2026-12-09, for the user)
 
