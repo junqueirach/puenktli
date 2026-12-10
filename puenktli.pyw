@@ -558,7 +558,8 @@ class App(tk.Tk):
         self.min_btn.bind("<Enter>", lambda e: self.min_btn.config(fg=FG))
         self.min_btn.bind("<Leave>", lambda e: self.min_btn.config(fg=DIM))
 
-        self.grip = tk.Label(self, text="◢", bg=BG, fg="#666", cursor="size_nw_se",
+        corner = "size_nw_se" if WINDOWS else "bottom_right_corner"  # Linux has no size_*
+        self.grip = tk.Label(self, text="◢", bg=BG, fg="#666", cursor=corner,
                              font=(UI_FONT, 9))
         self.grip.place(relx=1.0, rely=1.0, anchor="se")
         self.grip.bind("<Button-1>", self._resize_start)
