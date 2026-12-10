@@ -4,8 +4,10 @@ Planned changes, collected between releases. Read this file at the start of a re
 tick items off as they ship, and move finished ones to the release notes.
 
 Current release: **v0.2.0** (published 2026-12-09).
-Next: **v0.3.0**, on branch `revision-0.3.0` (all four items below done in code;
-see "Status" under each).
+Next: **v0.3.1** (decided 2026-12-10). It holds everything below, items 1–6.
+0.3.0 was built as a draft but never published. The user chose to skip it and
+release 0.3.1, so users update once, to the newest code. The draft and the `v0.3.0`
+tag were deleted. The 0.3.0 checklist below is kept as a record.
 
 ## Release checklist for 0.3.0 (prepared 2026-12-09, for the user)
 
