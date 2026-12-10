@@ -107,6 +107,10 @@ Your 0.2.0 settings keep working: ticked lines are taken over.
 > **"Windows protected your PC"?** Pünktli isn't code-signed, so SmartScreen may warn
 > the first time. Click **More info → Run anyway**.
 >
+> **Checked on VirusTotal:** every release's `Puenktli.exe` is scanned before it is
+> published. 0.3.1: [0 of 56 security vendors](https://www.virustotal.com/gui/file/b4494471b54e8636eccc8a8c29214f887f56a165623c10b317d098fb57e16e77)
+> flagged it. The release notes list the SHA-256 of every download.
+>
 > **Tray icon hidden?** Windows 11 puts new icons under the **^** arrow next to the
 > clock. Drag the red Pünktli icon from there onto the taskbar once.
 >
