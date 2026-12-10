@@ -16,7 +16,9 @@ A tiny always-on-top desktop window for Swiss public transport that shows the
 [![Release build](https://github.com/junqueirach/puenktli/actions/workflows/release.yml/badge.svg)](https://github.com/junqueirach/puenktli/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<img src="docs/widget-board.png" alt="Pünktli showing live tram departures at Zürich Bellevue" width="370">
+<img src="docs/widget-mixed.png" alt="Pünktli at Zürich Oerlikon: Tram 10 at 14:09 (scheduled 14:08, +1), Bus 768 at 14:11 (+1) and IC 1 at 14:16 (+1), with countdowns of 5, 7 and 12 minutes" width="413">
+
+<sub>A tram, a bus and a train at Zürich Oerlikon: the big time is the real one, the delay sits with the timetable time below.</sub>
 
 </div>
 
@@ -45,7 +47,7 @@ afterwards. The scheduled time is still there, but only as a footnote.
 
 ## Features
 
-- ⏱️ **Real departure time first.** Live predictions from the operators; the timetable time sits below it with the delay in red: `sched. 18:09 +11`.
+- ⏱️ **Real departure time first.** Live predictions from the operators; the timetable time sits below it with the delay in red: `sched. 14:08 +1`.
 - 🚦 **Tells you when to leave.** The countdown uses your walking time: 🟢 time to spare · 🟠 leave soon · 🔴 leave now (or run).
 - 🕒 **Lives next to the clock.** A tray icon shows the minutes left in the same colours; hover it for the line, real time and delay. Hide the widget completely if you like.
 - 🗺️ **Route trips (A → B).** Options are grouped by the first vehicle you board, e.g. *Tram 9*, *S11* or *Bus 31*. Pünktli picks the fastest change for each departure and shows the journey time. Detours are left out, and *Direct connections only* keeps the ones without a change.
@@ -62,9 +64,13 @@ afterwards. The scheduled time is still there, but only as a footnote.
 
 ## Screenshots
 
-| Route trip | Choosing what to watch: lines at a stop |
+| Route trip (A → B) | Lines at a stop |
 |:---:|:---:|
-| <img src="docs/widget-route.png" width="345" alt="Route trip in the widget: S2, S16, and S7 then IR 36 to Zürich Flughafen"> | <img src="docs/settings.png" width="520" alt="Trips and routes settings: Tram 4 at Zürich, Bellevue ticked, narrowed to the direction Rehalp"> |
+| <img src="docs/widget-route.png" width="345" alt="Route trip in the widget: S2, S16, and S7 then IR 36 to Zürich Flughafen"> | <img src="docs/widget-board.png" width="345" alt="Trams at Zürich Bellevue: Tram 9, 15 and 5 with delays"> |
+
+**Choosing what to watch** (here: Tram 4 at Zürich Bellevue, only towards Rehalp):
+
+<img src="docs/settings.png" width="640" alt="Trips and routes settings: Tram 4 at Zürich, Bellevue ticked, narrowed to the direction Rehalp">
 
 ## What's new in 0.3.0
 
@@ -183,17 +189,16 @@ Changing the stops clears the ticks, because they belong to the old stops. Press
 
 ### Reading the widget
 
-```
-[bus] B 33    18:20                   in 9'
-sched. 18:09 +11 · Bahnhof Wiedikon · arr 18:37 (17 min)
-```
+<img src="docs/widget-row.png" width="365" alt="One row: S16, 13:42, in 12 minutes; below: sched. 13:41 +1, Stadelhofen, arr 13:59 (17 min)">
 
-- **`[bus] B 33`**: the line, as sbb.ch shows it: a small tile for the kind of vehicle,
-  then the line. Changes are joined by `›` (`S11 › S6`).
+- **`S16`**: the line, as sbb.ch shows it, after a tile for the kind of vehicle.
+  Changes are joined by `›`:
 
-- **`18:20`**: the real predicted departure, delay included (grey if there is no live data).
-- **`sched. 18:09 +11`**: the timetable time and the delay, in red (green if early).
-- **`in 9'`**: minutes until it actually leaves, coloured by when *you* must go. With a
+  <img src="docs/badges.png" width="420" alt="Line badges: tram 4 in its VBZ colour, bus B 31, S11 framed, IR 36 in red, boat, and S7 then IR 36">
+
+- **`13:42`**: the real predicted departure, delay included (grey if there is no live data).
+- **`sched. 13:41 +1`**: the timetable time and the delay, in red (green if early).
+- **`in 12'`**: minutes until it actually leaves, coloured by when *you* must go. With a
   4-minute walk and a 3-minute warning:
 
   | Countdown | Colour | Meaning |

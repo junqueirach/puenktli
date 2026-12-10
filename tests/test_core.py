@@ -172,6 +172,20 @@ class StopBoards(unittest.TestCase):
         self.assertEqual(pk.badge("IR", "36")[1], "IR 36")
 
 
+class TrayText(unittest.TestCase):
+    def test_linux_tooltip_is_latin1(self):
+        old = pk.WINDOWS
+        try:
+            pk.WINDOWS = False
+            t = pk.tray_text("Pünktli – S7 › IR 36 → Zürich ✓")
+            t.encode("latin-1")  # must not raise
+            self.assertIn("Pünktli - S7 > IR 36 -> Zürich", t)
+            pk.WINDOWS = True
+            self.assertEqual(pk.tray_text("a – b"), "a – b")
+        finally:
+            pk.WINDOWS = old
+
+
 class TripWindow(unittest.TestCase):
     def test_window(self):
         t = dict(pk.NEW_TRIP, time="17:30", before=30, after=15)
