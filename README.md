@@ -144,6 +144,10 @@ pythonw puenktli.pyw              # Linux: python3 puenktli.pyw
 On Linux, install Tk first: `sudo apt install python3-tk`. Without the optional
 packages, everything works except the tray icon.
 
+A copy run from source keeps its settings and log in the `local/` folder next to
+`puenktli.pyw`. The code itself is in `app/`, one file per part; see
+[Project structure](#project-structure).
+
 </details>
 
 ## How to use it
