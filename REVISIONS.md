@@ -348,10 +348,22 @@ the code keeps being revised.
   shows and when), `widget` (the window and tray), `settings` (Trips & routes),
   `about`, `updater` and `icons`. `app/__init__.py` lists them.
 - Nothing changes for users: same exe name, same `_internal/` data folder, same
-  settings place. Installed apps update as before.
+  settings place.
+- `VERSION` is 0.3.1 on this branch, so a local build can't be mistaken for the
+  0.3.0 release.
 - A copy run from source keeps its settings and log in `local/` (not in git); an
   existing `config.json` / `app.log` next to `puenktli.pyw` moves there by itself.
-- Checks: no undefined names in any part (checked against each module); 23 tests
-  pass; a 15-second run from source, and the settings and About windows, without
-  errors.
+- Checks on this PC (2026-12-10):
+  - no undefined names in any part (checked per scope with `symtable`);
+  - 23 tests pass;
+  - from source: a 15-second run, and the settings and About windows, without errors;
+  - Nuitka build of 0.3.1 (`dist/Puenktli-0.3.1-windows.zip`, SHA-256
+    `4f9ef27a…6fff`; exe `cd61ab31…70a6`): first run with an empty `APPDATA` puts
+    `config.json` there, not in the app folder;
+  - update from a real 0.2.0 install: 0.2.0's own updater staged this zip
+    (`file://`, checksum checked), the new exe swapped the folder (now 0.3.1),
+    restarted, and left no `.new` / `.old` folders.
+- Not yet: CI on Linux and Python 3.10 with the new layout (runs when the branch is
+  pushed). Don't merge into `main` before the 0.3.0 draft is published, or a re-tag
+  would pick this up.
 
