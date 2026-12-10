@@ -11,19 +11,21 @@ see "Status" under each).
 
 Everything below is committed on branch `revision-0.3.0`. Nothing has been pushed.
 
-> **2026-12-10: rebuild before releasing.** Item 5 (lines at a stop, new settings
-> window, minimise button) came after the build below. Run `python tools/build_exe.py`
-> again with Pünktli closed. Then repeat the smoke test and the 0.2.0 → 0.3.0 update
-> test. The build, sizes and checksums listed here are from 2026-12-09. There are now
-> 22 tests.
+> **Rebuilt 2026-12-10** with item 5 (lines at a stop, new settings window, minimise
+> button). The first-run test was repeated on this build. The 0.2.0 → 0.3.0 update
+> test was not: it is from the 2026-12-09 build. The updater and the folder layout
+> have not changed since. The Linux build is made only by CI (no Linux on this PC).
 
 **Ready and tested on this PC (Windows 11):**
-- All tests pass (`python -m unittest discover tests`, 17 tests).
+- All tests pass (`python -m unittest discover tests`, 22 tests).
 - The Windows app was built with Nuitka through `python tools/build_exe.py`, into
   `dist/`:
   - `Puenktli-0.3.0-windows.zip`, 21.2 MB;
-  - zip SHA-256 `6efde024…0321d`;
-  - `Puenktli.exe` SHA-256 `a3338e56…5724`.
+  - zip SHA-256 `1c53e4d3…05c7f`;
+  - `Puenktli.exe` SHA-256 `03400166…4574`.
+- First run of this build with an empty `APPDATA` (2026-12-10): it creates
+  `config.json`, opens the new settings window fully on screen, and finds the
+  example trip's options by itself.
 - That build starts and stays up with nothing in app.log. Its window appears after
   0.8–1.1 s; the very first start of a new exe took 5.7 s (the antivirus scan).
 - **Your installed 0.2.0 can update to it:**
@@ -324,8 +326,6 @@ source.
   Pünktli doesn't know (a cable car code) turns the vehicle filter off rather than
   losing it; on screens under 900 px high the list is shorter so Save stays visible.
 - **To do:**
-  - rebuild the exe and repeat the first-run test (empty `APPDATA`): the compiled app
-    has not opened the new window yet;
   - `docs/settings.png` still shows the old window;
   - the user should try the new window on their own trips.
 
