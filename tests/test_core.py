@@ -3,8 +3,6 @@
     python -m unittest discover tests
 """
 
-import importlib.machinery
-import importlib.util
 import io
 import os
 import sys
@@ -18,16 +16,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 
-def _load_app():
-    loader = importlib.machinery.SourceFileLoader("puenktli", os.path.join(ROOT, "puenktli.pyw"))
-    spec = importlib.util.spec_from_loader("puenktli", loader)
-    module = importlib.util.module_from_spec(spec)
-    loader.exec_module(module)
-    return module
+import app.widget  # noqa: E402  (loads every part of the app)
+from app import updater  # noqa: E402
 
 
-pk = _load_app()
-import updater  # noqa: E402
+class _App:
+    """All the app's parts as one namespace, as tests used to see puenktli.pyw."""
+    def __getattr__(self, name):
+        for m in (app.widget, app.settings, app.transit, app.stops, app.lines, app.base):
+            if hasattr(m, name):
+                return getattr(m, name)
+        raise AttributeError(name)
+
+
+pk = _App()
 
 
 class Stops(unittest.TestCase):
@@ -174,16 +176,10 @@ class StopBoards(unittest.TestCase):
 
 class TrayText(unittest.TestCase):
     def test_linux_tooltip_is_latin1(self):
-        old = pk.WINDOWS
-        try:
-            pk.WINDOWS = False
-            t = pk.tray_text("Pünktli – S7 › IR 36 → Zürich ✓")
-            t.encode("latin-1")  # must not raise
-            self.assertIn("Pünktli - S7 > IR 36 -> Zürich", t)
-            pk.WINDOWS = True
-            self.assertEqual(pk.tray_text("a – b"), "a – b")
-        finally:
-            pk.WINDOWS = old
+        t = pk.tray_text("Pünktli – S7 › IR 36 → Zürich ✓", windows=False)
+        t.encode("latin-1")  # must not raise
+        self.assertIn("Pünktli - S7 > IR 36 -> Zürich", t)
+        self.assertEqual(pk.tray_text("a – b", windows=True), "a – b")
 
 
 class TripWindow(unittest.TestCase):

@@ -72,7 +72,7 @@ afterwards. The scheduled time is still there, but only as a footnote.
 
 <img src="docs/settings.png" width="640" alt="Trips and routes settings: Tram 4 at Zürich, Bellevue ticked, narrowed to the direction Rehalp">
 
-## What's new in 0.3.0
+## What's new in 0.3.1
 
 - **Lines at a stop:** pick lines, then optionally their directions, at one or more stops.
 - **A clearer settings window:** sections *Where · When · What to watch · Fine-tuning*,
@@ -86,6 +86,8 @@ afterwards. The scheduled time is still there, but only as a footnote.
 - **No more detours:** an option with a change is dropped when a direct one is as fast;
   *Direct connections only* for routes.
 - **Minimise button**, and the widget can live in the tray only.
+- **Tidier code:** the app is split into one file per part (`app/`), to make the
+  next revisions easier.
 - **Linux build**, and the Windows app is now compiled with Nuitka instead of
   PyInstaller, whose exes antivirus scanners often flag by mistake.
 
@@ -126,7 +128,7 @@ Your 0.2.0 settings keep working: ticked lines are taken over.
 
 > **Tray icon:** GNOME needs the *AppIndicator and KStatusNotifierItem Support*
 > extension; without a tray the widget still works on its own.
-> The Linux build is new in 0.3.0 and hasn't been tried on a real desktop yet:
+> The Linux build is new in 0.3.1 and hasn't been tried on a real desktop yet:
 > reports from X11 and Wayland (XWayland) are welcome.
 
 <details>
@@ -143,6 +145,10 @@ pythonw puenktli.pyw              # Linux: python3 puenktli.pyw
 
 On Linux, install Tk first: `sudo apt install python3-tk`. Without the optional
 packages, everything works except the tray icon.
+
+A copy run from source keeps its settings and log in the `local/` folder next to
+`puenktli.pyw`. The code itself is in `app/`, one file per part; see
+[Project structure](#project-structure).
 
 </details>
 
@@ -276,7 +282,7 @@ Stops that aren't in the list can still be typed in by hand. Pünktli works anyw
 ## Configuration
 
 Settings live in `%APPDATA%\Pünktli\config.json` for the Windows app,
-`~/.config/Pünktli/config.json` for the Linux app, or next to `puenktli.pyw` when run
+`~/.config/Pünktli/config.json` for the Linux app, or in the `local/` folder when run
 from source. Besides your trips, it holds:
 
 | Key | Default | Meaning |
@@ -299,9 +305,18 @@ Pünktli has no account, no tracking and no analytics. It only talks to:
 ## Project structure
 
 ```
-puenktli.pyw          the app (widget, tray, settings, about)
-updater.py            self-update from GitHub
-icons.py              draws the app and tray icons
+puenktli.pyw          starts the app (run this)
+app/                  the app, one file per part:
+  base.py               where it runs, its files, constants, settings and log
+  lines.py              line names, badges and vehicle pictograms
+  stops.py              offline stop list and stop search
+  transit.py            timetable API, and what a trip shows and when
+  widget.py             the always-on-top window and the tray icon
+  settings.py           the Trips & routes window
+  about.py              the About window and the update check
+  updater.py            self-update from GitHub releases
+  icons.py              draws the app and tray icons
+local/                your settings and log when run from source (not in git)
 VERSION               current version number
 assets/               icon files
 data/stops.json       offline stop list for autocomplete
@@ -310,11 +325,13 @@ tools/build_exe.py    builds the app and its release archive (Windows: Nuitka, L
 tests/                unit tests (python -m unittest discover tests)
 .github/workflows/    CI: tests on every push; builds and attaches release files on each v* tag
 docs/                 screenshots
+REVISIONS.md          what changed in each revision, and what's still open
+build/, dist/         made by tools/build_exe.py (not in git); dist/Puenktli/ is the built app
 ```
 
 ## Known limitations
 
-- Developed and used daily on **Windows**. The Linux build (new in 0.3.0) is checked by CI under a virtual display only; macOS hasn't been tried.
+- Developed and used daily on **Windows**. The Linux build (new in 0.3.1) is checked by CI under a virtual display only; macOS hasn't been tried.
 - Only one trip is shown at a time. If two trip windows overlap, the first one in the list wins.
 - The journey planner may skip a departure when another option leaves later but arrives earlier.
 - Live predictions are only as good as the operators' data; some departures are timetable-only.

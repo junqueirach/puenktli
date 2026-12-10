@@ -4,8 +4,10 @@ Planned changes, collected between releases. Read this file at the start of a re
 tick items off as they ship, and move finished ones to the release notes.
 
 Current release: **v0.2.0** (published 2026-12-09).
-Next: **v0.3.0**, on branch `revision-0.3.0` (all four items below done in code;
-see "Status" under each).
+Next: **v0.3.1** (decided 2026-12-10). It holds everything below, items 1–6.
+0.3.0 was built as a draft but never published. The user chose to skip it and
+release 0.3.1, so users update once, to the newest code. The draft and the `v0.3.0`
+tag were deleted. The 0.3.0 checklist below is kept as a record.
 
 ## Release checklist for 0.3.0 (prepared 2026-12-09, for the user)
 
@@ -333,4 +335,38 @@ source.
   losing it; on screens under 900 px high the list is shorter so Save stays visible.
 - **To do:**
   - the user should try the new window on their own trips.
+
+---
+
+## 6. A tidier project folder, the code split by part (0.3.1, in progress, 2026-12-10)
+
+**Asked for:** organize the app folder so things are easy to find, keeping in mind that
+the code keeps being revised.
+
+**Done (branch `revision-0.3.1`):**
+- `puenktli.pyw` only starts the app. The code is in `app/`, one file per part:
+  `base` (where it runs, files, constants, settings, log), `lines` (names, badges,
+  pictograms), `stops` (stop list and search), `transit` (the API, and what a trip
+  shows and when), `widget` (the window and tray), `settings` (Trips & routes),
+  `about`, `updater` and `icons`. `app/__init__.py` lists them.
+- Nothing changes for users: same exe name, same `_internal/` data folder, same
+  settings place.
+- `VERSION` is 0.3.1 on this branch, so a local build can't be mistaken for the
+  0.3.0 release.
+- A copy run from source keeps its settings and log in `local/` (not in git); an
+  existing `config.json` / `app.log` next to `puenktli.pyw` moves there by itself.
+- Checks on this PC (2026-12-10):
+  - no undefined names in any part (checked per scope with `symtable`);
+  - 23 tests pass;
+  - from source: a 15-second run, and the settings and About windows, without errors;
+  - Nuitka build of 0.3.1 (`dist/Puenktli-0.3.1-windows.zip`, SHA-256
+    `4f9ef27a…6fff`; exe `cd61ab31…70a6`): first run with an empty `APPDATA` puts
+    `config.json` there, not in the app folder;
+  - update from a real 0.2.0 install: 0.2.0's own updater staged this zip
+    (`file://`, checksum checked), the new exe swapped the folder (now 0.3.1),
+    restarted, and left no `.new` / `.old` folders.
+- CI on the pushed branch (b57f6ab): tests and the start-up check pass on Linux
+  (Python 3.10 and 3.12) and Windows (3.13).
+- Don't merge into `main` before the 0.3.0 draft is published, or a re-tag would pick
+  this up.
 

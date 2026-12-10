@@ -1,4 +1,5 @@
-# personal settings (your stops, times, window position) and logs
+# personal settings (your stops, times, window position) and logs of a source copy
+local/
 config.json
 app.log
 __pycache__/

@@ -35,7 +35,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y xvfb
           xvfb-run -a timeout 15 python puenktli.pyw || [ $? -eq 124 ]
-          if [ -f app.log ]; then
-            cat app.log
-            if grep -v -e "network/API error" -e "no tray icon" app.log | grep -q .; then exit 1; fi
+          if [ -f local/app.log ]; then
+            cat local/app.log
+            if grep -v -e "network/API error" -e "no tray icon" local/app.log | grep -q .; then exit 1; fi
           fi
