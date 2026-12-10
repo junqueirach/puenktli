@@ -331,10 +331,12 @@ def parse_board(d, stop_name):
             "live": live, "arr": None, "arr_planned": None, "minutes": None, "transfers": 0}
 
 
-def fetch_trip(trip, times, limit, filtered=True):
+def fetch_trip(trip, times, limit, filtered=True, need=0):
     """All departures for a trip, for each start time, de-duplicated and sorted by real time.
     When one departure has several onward connections, the earliest arrival wins.
-    filtered: a stop board asks only for the kinds of vehicle its ticked lines are."""
+    filtered: a stop board asks only for the kinds of vehicle its ticked lines are.
+    need: a stop board with ticks reads further ahead (up to 3 pages) until it has this
+    many departures of its ticked lines at each stop, so a rare line still shows."""
     best = {}
 
     def add(p):
@@ -345,18 +347,28 @@ def fetch_trip(trip, times, limit, filtered=True):
         if old is None or (p["arr"] and old["arr"] and p["arr"] < old["arr"]):
             best[key] = p
 
-    modes = board_transportations(trip.get("watch") or []) if filtered else []
+    watch = set(trip.get("watch") or [])
+    modes = board_transportations(watch) if filtered else []
     for when in times:
         if trip["mode"] == "board":
             for stop in trip["stops"]:
-                params = {"station": stop, "limit": limit,
-                          "datetime": when.strftime("%Y-%m-%d %H:%M")}
-                if modes:
-                    params["transportations[]"] = modes
-                data = api_get("stationboard", params)
-                name = (data.get("station") or {}).get("name") or stop
-                for d in data.get("stationboard") or []:
-                    add(parse_board(d, name))
+                at = when
+                for _ in range(3 if need and watch else 1):
+                    params = {"station": stop, "limit": limit,
+                              "datetime": at.strftime("%Y-%m-%d %H:%M")}
+                    if modes:
+                        params["transportations[]"] = modes
+                    data = api_get("stationboard", params)
+                    name = (data.get("station") or {}).get("name") or stop
+                    deps = data.get("stationboard") or []
+                    for d in deps:
+                        add(parse_board(d, name))
+                    hits = sum(1 for p in best.values()
+                               if p.get("start") == name and watch_keys(p) & watch)
+                    last = ptime(((deps[-1] if deps else {}).get("stop") or {}).get("departure"))
+                    if hits >= need or len(deps) < limit * 0.9 or last is None:
+                        break
+                    at = last.astimezone().replace(tzinfo=None)  # the next stretch
         else:
             data = api_get("connections", {"from": trip["from"], "to": trip["to"],
                                            "limit": min(limit, 16),
@@ -372,6 +384,8 @@ def fetch_trip(trip, times, limit, filtered=True):
 # "Zürich HB | Bus 31 → Hegibachplatz" (one direction). 0.2.0 saved "Bus 31 → Hegibachplatz",
 # which still matches, at any stop.
 TRANSPORT = {"Bus": "bus", "Tram": "tram", "Boat": "ship", "Funicular": "cableway"}
+TRAIN_CATS = {"S", "SN", "R", "RE", "IR", "IC", "EC", "ICE", "ICN", "IRE", "EN", "NJ", "TGV",
+              "RJ", "RJX", "PE", "EXT", "RB", "D", "CNL", "GEX", "BEX", "VAE", "RX", "OGV"}
 
 
 def line_key(stop, line, dest=None):
@@ -386,8 +400,12 @@ def watch_keys(c):
 
 
 def line_mode(line):
-    """The API's kind of vehicle for a line name ("Bus 31" -> bus, "S11" -> train)."""
-    return TRANSPORT.get(line.split(" ")[0], "train")
+    """The API's kind of vehicle for a line name ("Bus 31" -> bus, "S11" -> train), or
+    "other" when the category is not one Pünktli knows (a cable car code, say)."""
+    first = line.split(" ")[0]
+    if first in TRANSPORT:
+        return TRANSPORT[first]
+    return "train" if re.match(r"[A-Z]*", line).group(0) in TRAIN_CATS else "other"
 
 
 def board_transportations(watch):
@@ -399,6 +417,8 @@ def board_transportations(watch):
         if " | " not in k:
             return []
         modes.add(line_mode(k.split(" | ", 1)[1].split(" → ")[0]))
+    if "other" in modes:  # not sure what the API calls it: no filter, so nothing is lost
+        return []
     return sorted(modes)
 
 
@@ -937,7 +957,8 @@ class App(tk.Tk):
                 times = [now_ - timedelta(minutes=30), now_]
             else:  # upcoming: what leaves from the moment the trip appears
                 times = [upcoming[0].replace(tzinfo=None)]
-            self.run_bg(lambda: fetch_trip(t, times, limit),
+            need = int(self.cfg.get("show", 3))
+            self.run_bg(lambda: fetch_trip(t, times, limit, need=need),
                         lambda res, err, k=key: self.got(k, res, err))
         self.render(trip, preview, now, upcoming)
         self.update_tray(trip)
@@ -1267,7 +1288,7 @@ def line_sort(line):
 
 
 MODE_TITLES = [("train", "Trains"), ("tram", "Trams"), ("bus", "Buses"), ("ship", "Boats"),
-               ("cableway", "Cable cars & funiculars")]
+               ("cableway", "Cable cars & funiculars"), ("other", "Other")]
 
 
 class ScrollList(ttk.Frame):
@@ -1322,6 +1343,9 @@ class Settings(tk.Toplevel):
         self.results = None     # (trip index, mode, start, end, departures) of the last search
         self._search_job = None
         self._loading = False
+        self._searched = None
+        self.cache = {}         # search key -> (mode, day, start, end, departures)
+        self.names = {n for n, _, _ in app.stops}  # the stop list, to know a finished name
         self.title(f"{APP_NAME} – trips & routes")
         self.attributes("-topmost", True)
         self.after(800, lambda: self.attributes("-topmost", False))
@@ -1406,7 +1430,8 @@ class Settings(tk.Toplevel):
         ttk.Button(bar, text="Search again", command=self.find).pack(side="right")
         self.info = ttk.Label(watch, foreground="#444", wraplength=560, justify="left")
         self.info.pack(anchor="w", padx=6, pady=(6, 4))
-        self.list = ScrollList(watch, height=230)
+        small = self.winfo_screenheight() < 900  # e.g. 1366×768: keep Save on screen
+        self.list = ScrollList(watch, height=150 if small else 230)
         self.list.pack(fill="both", expand=True)
 
         fine = ttk.LabelFrame(form, text=" Fine-tuning ", padding=6)
@@ -1428,7 +1453,8 @@ class Settings(tk.Toplevel):
             self.vars[k].trace_add("write", lambda *a: self.fields_changed())
         for k in ("from", "to"):
             self.vars[k].trace_add("write", lambda *a: self.stops_changed())
-        self.vars["filter"].trace_add("write", lambda *a: self.render_results())
+        self.vars["filter"].trace_add("write",
+                                      lambda *a: None if self._loading else self.render_results())
 
         self.refresh_list()
         if self.cfg["trips"]:
@@ -1502,6 +1528,7 @@ class Settings(tk.Toplevel):
     def load_trip_fields(self):
         t = self.cfg["trips"][self.cur]
         board = t["mode"] == "board"
+        self.results, self.tick_vars, self.line_dirs = None, {}, {}  # nothing of the last trip
         self._loading = True
         self.vars["name"].set(t["name"])
         self.vars["from"].set("; ".join(t["stops"]) if board else t["from"])
@@ -1514,10 +1541,13 @@ class Settings(tk.Toplevel):
         self.vars["filter"].set("")
         self._loading = False
         self.apply_mode_labels()
-        self.results = None
         self.show_saved()
         self.fields_changed()
-        if trip_ready(t):
+        cached = self.cache.get(self.search_key())
+        if cached is not None:  # searched before in this window: no new query
+            self.results = (self.cur, *cached)
+            self.render_results()
+        elif self.stops_complete():
             self.find()
 
     def apply_mode_labels(self):
@@ -1570,17 +1600,36 @@ class Settings(tk.Toplevel):
             self.after_cancel(self._search_job)
         self._search_job = self.after(delay, self._auto_search)
 
+    def search_key(self):
+        return (self.mode.get(), self.vars["from"].get().strip(),
+                self.vars["to"].get().strip() if self.mode.get() == "route" else "",
+                self.vars["time"].get().strip(), tuple(v.get() for v in self.dayvars),
+                self.vars["before"].get().strip(), self.vars["after"].get().strip())
+
+    def stops_complete(self):
+        """Only whole stop names from the list (half-typed text never starts a search).
+        Without a stop list, searching is left to the button."""
+        if self.mode.get() == "board":
+            parts = [p.strip() for p in self.vars["from"].get().split(";") if p.strip()]
+        else:
+            parts = [self.vars["from"].get().strip(), self.vars["to"].get().strip()]
+        return bool(parts) and all(parts) and all(p in self.names for p in parts)
+
     def _auto_search(self):
         self._search_job = None
-        if self.cur is None or not self.winfo_exists():
+        if self.cur is None or not self.winfo_exists() or not self.stops_complete():
             return
-        t = self.cfg["trips"][self.cur]
-        text = self.vars["from"].get().strip()
-        ready = bool(text) and (self.mode.get() == "board" or self.vars["to"].get().strip())
-        key = (self.mode.get(), text, self.vars["to"].get().strip(), self.vars["time"].get(),
-               tuple(v.get() for v in self.dayvars), self.vars["before"].get(),
-               self.vars["after"].get())
-        if ready and key != getattr(self, "_searched", None) and t is not None:
+        try:
+            parse_hhmm(self.vars["time"].get())
+        except ValueError:
+            return
+        key = self.search_key()
+        if key in self.cache:  # back to something searched before: no new query
+            self._searched = key
+            self.commit()
+            self.results = (self.cur, *self.cache[key])
+            self.render_results()
+        elif key != self._searched:
             self.find()
 
     def swap(self):
@@ -1661,10 +1710,7 @@ class Settings(tk.Toplevel):
         if not trip_ready(t):
             self.info.config(text="Fill in the stops: the options are searched by themselves.")
             return
-        self._searched = (t["mode"], self.vars["from"].get().strip(),
-                          self.vars["to"].get().strip(), self.vars["time"].get(),
-                          tuple(v.get() for v in self.dayvars), self.vars["before"].get(),
-                          self.vars["after"].get())
+        self._searched = key = self.search_key()
         today = datetime.now().date()
         day = next((today + timedelta(days=d) for d in range(7)
                     if not t["days"] or (today + timedelta(days=d)).weekday() in t["days"]), today)
@@ -1676,9 +1722,9 @@ class Settings(tk.Toplevel):
         else:  # a long board from the start of the window, so rare lines turn up too
             times, limit = [start], 300
         self.app.run_bg(lambda: fetch_trip(t, times, limit, filtered=False),
-                        lambda res, err: self.found(cur, mode, day, start, end, res, err))
+                        lambda res, err: self.found(cur, mode, day, start, end, res, err, key))
 
-    def found(self, cur, mode, day, start, end, res, err):
+    def found(self, cur, mode, day, start, end, res, err, key=None):
         if not self.winfo_exists() or cur != self.cur or mode != self.mode.get():
             return
         if err:
@@ -1688,6 +1734,7 @@ class Settings(tk.Toplevel):
                                   f"Could not search: {err}")
             return
         self.commit()  # keep what was ticked while searching
+        self.cache[key] = (mode, day, start, end, res)
         self.results = (cur, mode, day, start, end, res)
         self.render_results()
 

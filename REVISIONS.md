@@ -315,9 +315,17 @@ source.
 - **Minimise button** ("–", top right of the widget): hides it to the tray. Without a
   tray it goes to the taskbar, with a frame until it is restored. Both paths tested.
 - **API note:** during the many tests on 2026-12-10, transport.opendata.ch answered
-  "429 Too Many Requests" for a while, for connections only. Normal use stays far
-  below that.
+  "429 Too Many Requests" for a while, for connections only. To keep queries down,
+  settings search only once whole stop names are chosen (not while typing) and reuse
+  a search already made in the same window. The widget's own rate was not measured.
+- **Fixed after review:** removing a trip no longer passes its ticks to the next one;
+  a widget board with ticks reads up to 3 pages ahead until it has enough departures
+  of the ticked lines (checked: EC at Zürich HB, 2 pages); a ticked line of a kind
+  Pünktli doesn't know (a cable car code) turns the vehicle filter off rather than
+  losing it; on screens under 900 px high the list is shorter so Save stays visible.
 - **To do:**
+  - rebuild the exe and repeat the first-run test (empty `APPDATA`): the compiled app
+    has not opened the new window yet;
   - `docs/settings.png` still shows the old window;
   - the user should try the new window on their own trips.
 
