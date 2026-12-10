@@ -15,6 +15,12 @@ Everything below is committed on branch `revision-0.3.0`. Nothing has been pushe
 > button). The first-run test was repeated on this build. The 0.2.0 → 0.3.0 update
 > test was not: it is from the 2026-12-09 build. The updater and the folder layout
 > have not changed since. The Linux build is made only by CI (no Linux on this PC).
+>
+> **CI, 2026-12-10:** the first push showed the Linux app crashing at start
+> (`bad cursor spec "size_nw_se"`, a Windows-only cursor). Fixed in e3be1ed; the next
+> run passed on all three systems. After that: the trip summary updates as you tick,
+> and the README and its screenshots describe 0.3.0. The local exe in `dist/` is from
+> before these commits; the release uses CI's builds.
 
 **Ready and tested on this PC (Windows 11):**
 - All tests pass (`python -m unittest discover tests`, 22 tests).
@@ -326,6 +332,5 @@ source.
   Pünktli doesn't know (a cable car code) turns the vehicle filter off rather than
   losing it; on screens under 900 px high the list is shorter so Save stays visible.
 - **To do:**
-  - `docs/settings.png` still shows the old window;
   - the user should try the new window on their own trips.
 

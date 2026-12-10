@@ -48,20 +48,42 @@ afterwards. The scheduled time is still there, but only as a footnote.
 - ⏱️ **Real departure time first.** Live predictions from the operators; the timetable time sits below it with the delay in red: `sched. 18:09 +11`.
 - 🚦 **Tells you when to leave.** The countdown uses your walking time: 🟢 time to spare · 🟠 leave soon · 🔴 leave now (or run).
 - 🕒 **Lives next to the clock.** A tray icon shows the minutes left in the same colours; hover it for the line, real time and delay. Hide the widget completely if you like.
-- 🗺️ **Route trips (A → B).** Options are grouped by the first vehicle you board, e.g. *Tram 9*, *S11* or *Bus 31*. Pünktli picks the fastest change for each departure and shows the journey time.
-- 🚏 **Lines at a stop.** A stop's timetable cut down to the lines (and directions) you pick, at one or more stops.
+- 🗺️ **Route trips (A → B).** Options are grouped by the first vehicle you board, e.g. *Tram 9*, *S11* or *Bus 31*. Pünktli picks the fastest change for each departure and shows the journey time. Detours are left out, and *Direct connections only* keeps the ones without a change.
+- 🚏 **Lines at a stop.** A stop's timetable cut down to the lines you pick, and if you like to some of their directions, at one or more stops. Handy at big stations with dozens of lines.
+- 🧭 **Settings that explain themselves.** Each trip has a one-line summary; the options are searched as soon as the stops are filled in; a sentence says when the trip is live and what will be shown.
 - ⇅ **Swap button.** Turn the morning trip into the evening one in one click.
 - 📅 **Always ready.** Your next trip's departures are listed as soon as Pünktli starts; from *N* minutes before your leave time they update every minute, on the days you choose.
 - 🚦 **Lines as on the timetable.** A small mode tile (train, bus, tram, boat) and the line as sbb.ch shows it: `S11` framed, `B 485`, `IR 36` in red. Zürich trams in their VBZ line colours.
 - 🔎 **Offline stop autocomplete** for all 2,600+ stops in Canton Zürich. Tolerates typos and missing umlauts (`buelach`, `oerlikon nord`).
 - ↘️ **Resizable.** Drag the corner and the text scales with it. Drag anywhere else to move it.
+- ➖ **Minimise to the tray.** The **–** button hides the widget; click the tray icon to bring it back.
+- 🐧 **Windows and Linux.** A ready-to-run download for each; or run it from source with Python.
 - 🔄 **Self-updating.** *About → Check for updates* installs new versions in one click.
 
 ## Screenshots
 
-| Route trip | Choosing what to watch |
+| Route trip | Choosing what to watch: lines at a stop |
 |:---:|:---:|
-| <img src="docs/widget-route.png" width="345" alt="Route trip in the widget"> | <img src="docs/settings.png" width="460" alt="Trips and routes settings"> |
+| <img src="docs/widget-route.png" width="345" alt="Route trip in the widget: S2, S16, and S7 then IR 36 to Zürich Flughafen"> | <img src="docs/settings.png" width="520" alt="Trips and routes settings: Tram 4 at Zürich, Bellevue ticked, narrowed to the direction Rehalp"> |
+
+## What's new in 0.3.0
+
+- **Lines at a stop:** pick lines, then optionally their directions, at one or more stops.
+- **A clearer settings window:** sections *Where · When · What to watch · Fine-tuning*,
+  automatic search, a filter for long lists, and a summary for each trip.
+- **Always something to see:** the next trip's departures are listed as soon as Pünktli
+  starts, not only shortly before you leave.
+- **Lines look like on sbb.ch**, with a tile for the kind of vehicle; Zürich trams in
+  their VBZ colours.
+- **The delay goes with the scheduled time** (`sched. 18:09 +11`), so the big time is
+  always the real one.
+- **No more detours:** an option with a change is dropped when a direct one is as fast;
+  *Direct connections only* for routes.
+- **Minimise button**, and the widget can live in the tray only.
+- **Linux build**, and the Windows app is now compiled with Nuitka instead of
+  PyInstaller, whose exes antivirus scanners often flag by mistake.
+
+Your 0.2.0 settings keep working: ticked lines are taken over.
 
 ## Getting started (Windows)
 

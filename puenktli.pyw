@@ -1585,6 +1585,7 @@ class Settings(tk.Toplevel):
         """Say in words when the trip is live."""
         if self._loading or self.cur is None:
             return
+        self.after_idle(self.update_summary)
         t = self.form_trip()
         try:
             t["before"], t["after"] = int(t["before"]), int(t["after"])
@@ -1686,6 +1687,26 @@ class Settings(tk.Toplevel):
             return
         t["watch"] = self.ticked()
 
+    def tick_var(self, value):
+        """A tick; ticking it updates the trip's summary on the left at once."""
+        v = tk.BooleanVar(value=value)
+        v.trace_add("write", lambda *a: self.after_idle(self.update_summary))
+        return v
+
+    def update_summary(self):
+        if self.cur is None or not self.winfo_exists():
+            return
+        t = dict(self.cfg["trips"][self.cur], watch=self.ticked(),
+                 days=[i for i, v in enumerate(self.dayvars) if v.get()],
+                 name=self.vars["name"].get().strip() or "Trip", time=self.vars["time"].get())
+        line, _ = self.summary(t)
+        i = 2 * self.cur
+        self.lb.delete(i)
+        self.lb.insert(i, line)
+        self.lb.itemconfig(i, foreground="#B00000" if not t["days"] else "")
+        self.lb.selection_clear(0, "end")
+        self.lb.selection_set(i)
+
     def ticked(self):
         """The ticks to save. At a stop: a line with no direction ticked means every
         direction; with some ticked, just those."""
@@ -1704,7 +1725,7 @@ class Settings(tk.Toplevel):
         self.list.clear()
         self.tick_vars, self.line_dirs = {}, {}
         for k in self.cfg["trips"][self.cur]["watch"]:
-            self.tick_vars[k] = v = tk.BooleanVar(value=True)
+            self.tick_vars[k] = v = self.tick_var(value=True)
             ttk.Checkbutton(self.list.inner, text=k.replace(": ", " from "), variable=v).pack(
                 anchor="w", pady=2)
         if not self.cfg["trips"][self.cur]["watch"]:
@@ -1769,7 +1790,7 @@ class Settings(tk.Toplevel):
             ttk.Label(self.list.inner, text="Ticked earlier, not seen in this search:",
                       foreground="#666").pack(anchor="w", pady=(10, 2))
         for k in missing:
-            self.tick_vars[k] = v = tk.BooleanVar(value=True)
+            self.tick_vars[k] = v = self.tick_var(value=True)
             ttk.Checkbutton(self.list.inner, text=k.replace(": ", " from "), variable=v).pack(
                 anchor="w", padx=12, pady=2)
 
@@ -1798,7 +1819,7 @@ class Settings(tk.Toplevel):
                                       "then " + sig_text(p.split(" | ", 1)[1]))
                              for p in g["paths"])
             times = ", ".join(g["times"][:8]) + (" …" if len(g["times"]) > 8 else "")
-            self.tick_vars[g["sig"]] = v = tk.BooleanVar(value=g["sig"] in watched)
+            self.tick_vars[g["sig"]] = v = self.tick_var(value=g["sig"] in watched)
             cb = ttk.Checkbutton(self.list.inner, variable=v,
                                  text=f"{g['sig'].replace(': ', ' from ')}    journey {dur}\n"
                                       f"{ways}\nleaves {times}")
@@ -1856,7 +1877,7 @@ class Settings(tk.Toplevel):
         row = ttk.Frame(self.list.inner)
         if visible:
             row.pack(fill="x", anchor="w", padx=14)
-        self.tick_vars[lk] = v = tk.BooleanVar(value=on)
+        self.tick_vars[lk] = v = self.tick_var(value=on)
         times = sorted(t for ts in dirs.values() for t in ts)
         sub = ttk.Frame(row)
 
@@ -1867,7 +1888,7 @@ class Settings(tk.Toplevel):
                         ).pack(anchor="w")
         for d in sorted(dirs):
             k = dir_keys[d]
-            self.tick_vars[k] = dv = tk.BooleanVar(value=k in watched or d in old_hit)
+            self.tick_vars[k] = dv = self.tick_var(value=k in watched or d in old_hit)
             ttk.Checkbutton(sub, variable=dv, text=f"→ {short(d)}   ({len(dirs[d])}×)").pack(
                 anchor="w")
         self.line_dirs[lk] = list(dir_keys.values())
