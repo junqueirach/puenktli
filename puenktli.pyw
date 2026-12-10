@@ -635,10 +635,10 @@ class App(tk.Tk):
         # its frame back until it is restored.
         self.overrideredirect(False)
         self.iconify()
-        self.bind("<Map>", self._restored)
+        self.after(500, lambda: self.bind("<Map>", self._restored))  # after its own remap
 
     def _restored(self, e):
-        if e.widget is self:
+        if e.widget is self and self.state() == "normal":
             self.unbind("<Map>")
             self.overrideredirect(True)
             self.attributes("-topmost", True)
