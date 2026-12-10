@@ -388,6 +388,16 @@ TRAIN_CATS = {"S", "SN", "R", "RE", "IR", "IC", "EC", "ICE", "ICN", "IRE", "EN",
               "RJ", "RJX", "PE", "EXT", "RB", "D", "CNL", "GEX", "BEX", "VAE", "RX", "OGV"}
 
 
+def tray_text(text):
+    """Linux's X11 tray takes Latin-1 text only (no '–', '›' or '→'): swap those for
+    plain ones there, so the tooltip never stops the app."""
+    if WINDOWS:
+        return text
+    for a, b in (("–", "-"), ("—", "-"), ("›", ">"), ("→", "->"), ("…", "...")):
+        text = text.replace(a, b)
+    return text.encode("latin-1", "replace").decode("latin-1")
+
+
 def line_key(stop, line, dest=None):
     return f"{stop} | {line}" + (f" → {dest}" if dest else "")
 
@@ -684,8 +694,12 @@ class App(tk.Tk):
         if state != self.tray_state:
             self.tray_state = state
             self.tray.icon = icons.minutes_icon(*state) if state else icons.app_icon(64)
-        if self.tray.title != title[:120]:
-            self.tray.title = title[:120]
+        title = tray_text(title)[:120]
+        if self.tray.title != title:
+            try:
+                self.tray.title = title
+            except Exception as ex:  # a tray backend that can't take the text
+                log(f"tray title: {ex!r}")
 
     # ---- background work
     def run_bg(self, func, callback):
