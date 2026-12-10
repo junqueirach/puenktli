@@ -363,7 +363,8 @@ the code keeps being revised.
   - update from a real 0.2.0 install: 0.2.0's own updater staged this zip
     (`file://`, checksum checked), the new exe swapped the folder (now 0.3.1),
     restarted, and left no `.new` / `.old` folders.
-- Not yet: CI on Linux and Python 3.10 with the new layout (runs when the branch is
-  pushed). Don't merge into `main` before the 0.3.0 draft is published, or a re-tag
-  would pick this up.
+- CI on the pushed branch (b57f6ab): tests and the start-up check pass on Linux
+  (Python 3.10 and 3.12) and Windows (3.13).
+- Don't merge into `main` before the 0.3.0 draft is published, or a re-tag would pick
+  this up.
 
